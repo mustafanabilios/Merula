@@ -1,0 +1,156 @@
+AetherLibzvbi.framework 16.0
+AetherLibzvbi.framework 16.0
+AetherLibavutil.framework 16.0
+AetherLibavutil.framework 16.0
+AetherLibswscale.framework 16.0
+AetherLibswscale.framework 16.0
+AetherLibavcodec.framework 16.0
+AetherLibavcodec.framework 16.0
+AetherLibavformat.framework 16.0
+AetherLibavformat.framework 16.0
+AetherLibswresample.framework 16.0
+AetherLibswresample.framework 16.0
+ 26M	/Users/runner/Sahra.xcarchive/Products/Applications/Sahra.app
+/Users/runner/Sahra.xcarchive/Products/Applications/Sahra.app:
+Acknowledgements.txt
+AetherEngine_AetherEngine.bundle
+AppIcon60x60@2x.png
+AppIcon76x76@2x~ipad.png
+ar.lproj
+Assets.car
+en.lproj
+Frameworks
+Info.plist
+PkgInfo
+PrivacyInfo.xcprivacy
+Sahra
+
+/Users/runner/Sahra.xcarchive/Products/Applications/Sahra.app/Frameworks:
+AetherLibavcodec.framework
+AetherLibavfilter.framework
+AetherLibavformat.framework
+AetherLibavutil.framework
+AetherLibdav1d.framework
+AetherLibswresample.framework
+AetherLibswscale.framework
+AetherLibzimg.framework
+AetherLibzvbi.framework
+6.0M	/Users/runner/Sahra.xcarchive/Products/Applications/Sahra.app/Frameworks/AetherLibavcodec.framework
+760K	/Users/runner/Sahra.xcarchive/Products/Applications/Sahra.app/Frameworks/AetherLibavfilter.framework
+1.1M	/Users/runner/Sahra.xcarchive/Products/Applications/Sahra.app/Frameworks/AetherLibavformat.framework
+788K	/Users/runner/Sahra.xcarchive/Products/Applications/Sahra.app/Frameworks/AetherLibavutil.framework
+816K	/Users/runner/Sahra.xcarchive/Products/Applications/Sahra.app/Frameworks/AetherLibdav1d.framework
+176K	/Users/runner/Sahra.xcarchive/Products/Applications/Sahra.app/Frameworks/AetherLibswresample.framework
+1.1M	/Users/runner/Sahra.xcarchive/Products/Applications/Sahra.app/Frameworks/AetherLibswscale.framework
+304K	/Users/runner/Sahra.xcarchive/Products/Applications/Sahra.app/Frameworks/AetherLibzimg.framework
+524K	/Users/runner/Sahra.xcarchive/Products/Applications/Sahra.app/Frameworks/AetherLibzvbi.framework
+Non-fat file: /Users/runner/Sahra.xcarchive/Products/Applications/Sahra.app/Sahra is architecture: arm64
+AetherLibavcodec.framework 16.0 com.aetherengine.AetherLibavcodec
+AetherLibavfilter.framework 16.0 com.aetherengine.AetherLibavfilter
+AetherLibavformat.framework 16.0 com.aetherengine.AetherLibavformat
+AetherLibavutil.framework 16.0 com.aetherengine.AetherLibavutil
+AetherLibdav1d.framework 16.0 com.aetherengine.AetherLibdav1d
+AetherLibswresample.framework 16.0 com.aetherengine.AetherLibswresample
+AetherLibswscale.framework 16.0 com.aetherengine.AetherLibswscale
+AetherLibzimg.framework 16.0 com.aetherengine.AetherLibzimg
+AetherLibzvbi.framework 16.0 com.aetherengine.AetherLibzvbi
+{
+  "BuildMachineOSBuild" => "25G342"
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleDisplayName" => "Sahra"
+  "CFBundleDocumentTypes" => [
+    0 => {
+      "CFBundleTypeName" => "Video"
+      "CFBundleTypeRole" => "Viewer"
+      "LSHandlerRank" => "Alternate"
+      "LSItemContentTypes" => [
+        0 => "public.movie"
+        1 => "public.video"
+        2 => "public.audiovisual-content"
+        3 => "public.mpeg-4"
+        4 => "com.apple.quicktime-movie"
+        5 => "com.apple.m4v-video"
+        6 => "public.avi"
+        7 => "public.mpeg"
+        8 => "public.3gpp"
+        9 => "org.matroska.mkv"
+        10 => "org.webmproject.webm"
+        11 => "com.microsoft.windows-media-wmv"
+        12 => "com.microsoft.advanced-systems-format"
+        13 => "com.adobe.flash.video"
+        14 => "com.divx.divx"
+        15 => "public.mpeg-2-transport-stream"
+        16 => "com.mustafanabil.sahra.vob"
+        17 => "org.xiph.ogv"
+        18 => "com.real.realmedia"
+      ]
+    }
+    1 => {
+      "CFBundleTypeName" => "Audio"
+      "CFBundleTypeRole" => "Viewer"
+      "LSHandlerRank" => "Alternate"
+      "LSItemContentTypes" => [
+        0 => "public.audio"
+        1 => "public.mp3"
+        2 => "public.mpeg-4-audio"
+        3 => "org.xiph.flac"
+        4 => "org.matroska.mka"
+        5 => "org.xiph.ogg-audio"
+        6 => "org.xiph.opus"
+        7 => "com.microsoft.windows-media-wma"
+        8 => "com.mustafanabil.sahra.dts"
+      ]
+    }
+    2 => {
+      "CFBundleTypeName" => "Subtitle"
+      "CFBundleTypeRole" => "Viewer"
+      "LSHandlerRank" => "Alternate"
+      "LSItemContentTypes" => [
+        0 => "org.matroska.srt"
+        1 => "org.w3.webvtt"
+        2 => "com.mustafanabil.sahra.ass"
+      ]
+    }
+  ]
+  "CFBundleExecutable" => "Sahra"
+  "CFBundleIcons" => {
+    "CFBundlePrimaryIcon" => {
+      "CFBundleIconFiles" => [
+        0 => "AppIcon60x60"
+      ]
+      "CFBundleIconName" => "AppIcon"
+    }
+  }
+  "CFBundleIcons~ipad" => {
+    "CFBundlePrimaryIcon" => {
+      "CFBundleIconFiles" => [
+        0 => "AppIcon60x60"
+        1 => "AppIcon76x76"
+      ]
+      "CFBundleIconName" => "AppIcon"
+    }
+  }
+  "CFBundleIdentifier" => "com.mustafanabil.sahra"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleLocalizations" => [
+    0 => "en"
+    1 => "ar"
+  ]
+  "CFBundleName" => "Sahra"
+  "CFBundlePackageType" => "APPL"
+  "CFBundleShortVersionString" => "1.0"
+  "CFBundleSupportedPlatforms" => [
+    0 => "iPhoneOS"
+  ]
+  "CFBundleVersion" => "1"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+AetherLibavcodec.framework.dSYM
+AetherLibavfilter.framework.dSYM
+AetherLibavformat.framework.dSYM
+AetherLibavutil.framework.dSYM
+AetherLibdav1d.framework.dSYM
+AetherLibswresample.framework.dSYM
+AetherLibswscale.framework.dSYM
+AetherLibzimg.framework.dSYM
+AetherLibzvbi.framework.dSYM
+Sahra.app.dSYM
