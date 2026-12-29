@@ -1,0 +1,17 @@
+Test Case '-[SahraUITests.TourTests testArabic]' started.
+Test Case '-[SahraUITests.TourTests testArabic]' passed (198.280 seconds).
+Test Case '-[SahraUITests.TourTests testFirstVisit]' started.
+Test Case '-[SahraUITests.TourTests testFirstVisit]' passed (46.211 seconds).
+Test Case '-[SahraUITests.TourTests testLargeText]' started.
+Test Case '-[SahraUITests.TourTests testLargeText]' passed (43.982 seconds).
+Test Case '-[SahraUITests.TourTests testLibraryAndMusic]' started.
+Test Case '-[SahraUITests.TourTests testLibraryAndMusic]' passed (69.619 seconds).
+Test Case '-[SahraUITests.TourTests testSettings]' started.
+Test Case '-[SahraUITests.TourTests testSettings]' passed (67.909 seconds).
+Test Case '-[SahraUITests.TourTests testSubtitlesAndLandscape]' started.
+Test Case '-[SahraUITests.TourTests testSubtitlesAndLandscape]' passed (90.673 seconds).
+Test Case '-[SahraUITests.TourTests testTheOtherEngineShowsAPicture]' started.
+Test Case '-[SahraUITests.TourTests testTheOtherEngineShowsAPicture]' passed (335.822 seconds).
+Test Case '-[SahraUITests.TourTests testWatching]' started.
+Test Case '-[SahraUITests.TourTests testWatching]' passed (179.198 seconds).
+** TEST EXECUTE SUCCEEDED **

@@ -1,0 +1,7 @@
+app /Users/runner/dd/Build/Products/Debug-iphonesimulator/Sahra.app
+samples /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/PlugIns/SahraUITests.xctest/Samples
+install 0
+com.mustafanabil.sahra: 36558
+launch 0
+36558	0	UIKitApplication:com.mustafanabil.sahra[20be][rb-legacy]
+running 0
