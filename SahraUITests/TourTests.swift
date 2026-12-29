@@ -58,7 +58,7 @@ final class TourTests: XCTestCase {
         sleep(2)
         reveal(play)
         snap("\(device)-05-player")
-        app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.22)).tap()
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.22)).tap()
         sleep(2)
         snap("\(device)-06-player-calm")
         XCTAssertFalse(play.exists, "Hidden controls must not be offered to VoiceOver")
@@ -78,7 +78,7 @@ final class TourTests: XCTestCase {
         sleep(1)
 
         // Double tap on the right goes forward, a drag seeks, a hold doubles the speed.
-        let screen = app.windows.firstMatch
+        let screen: XCUIApplication = app
         reveal(play)
         screen.coordinate(withNormalizedOffset: CGVector(dx: 0.86, dy: 0.45)).doubleTap()
         usleep(250_000)
@@ -94,7 +94,7 @@ final class TourTests: XCTestCase {
     }
 
     @MainActor private func reveal(_ button: XCUIElement) {
-        if !button.exists || !button.isHittable { app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.22)).tap() }
+        if !button.exists || !button.isHittable { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.22)).tap() }
         _ = button.waitForExistence(timeout: 5)
         usleep(500_000)
     }
@@ -159,7 +159,7 @@ final class TourTests: XCTestCase {
         film.tap()
         XCTAssertTrue(app.buttons["player.playPause"].firstMatch.waitForExistence(timeout: 30))
         sleep(6)
-        app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.22)).tap()
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.22)).tap()
         sleep(1)
         snap("\(device)-20-film-with-subtitles")
         XCUIDevice.shared.orientation = .portrait
