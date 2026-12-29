@@ -196,8 +196,8 @@ private struct ShowGrid: View {
 
     private var shows: [(name: String, episodes: [MediaItem])] {
         Dictionary(grouping: episodes) { $0.seriesName ?? $0.title }
-            .map { ($0.key, $0.value.sorted { ($0.season ?? 0, $0.episode ?? 0) < ($1.season ?? 0, $1.episode ?? 0) }) }
-            .sorted { $0.0.localizedStandardCompare($1.0) == .orderedAscending }
+            .map { (name: $0.key, episodes: $0.value.sorted { ($0.season ?? 0, $0.episode ?? 0) < ($1.season ?? 0, $1.episode ?? 0) }) }
+            .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
 
     var body: some View {

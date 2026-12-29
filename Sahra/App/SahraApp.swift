@@ -42,12 +42,12 @@ final class AppModel {
     init(inMemory: Bool = LaunchOptions.usesTemporaryLibrary, subtitleService: SubtitleService = SubtitleService()) {
         let schema = Schema([MediaItem.self, LinkedFolder.self])
         do {
-            container = try ModelContainer(for: schema, configurations: ModelConfiguration(schema: schema, isStoredInMemoryOnly: inMemory))
+            container = try ModelContainer(for: schema, configurations: [ModelConfiguration(schema: schema, isStoredInMemoryOnly: inMemory)])
         } catch {
             // A damaged store must not lock people out of their films. The files themselves are untouched.
             Log.app.fault("The library store could not be opened: \(error.localizedDescription, privacy: .public)")
             Self.setAside(ModelConfiguration(schema: schema).url)
-            do { container = try ModelContainer(for: schema, configurations: ModelConfiguration(schema: schema)) } catch {
+            do { container = try ModelContainer(for: schema, configurations: [ModelConfiguration(schema: schema)]) } catch {
                 fatalError("No library store can be created: \(error)")
             }
         }

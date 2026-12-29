@@ -22,7 +22,7 @@ nonisolated struct TrackFact: Codable, Sendable, Equatable, Hashable {
 
 /// A subtitle file kept for a title.
 nonisolated struct StoredSubtitle: Codable, Sendable, Equatable, Hashable, Identifiable {
-    enum Origin: String, Codable, Sendable { case imported, sidecar, online }
+    nonisolated enum Origin: String, Codable, Sendable { case imported, sidecar, online }
     var id: UUID
     var fileName: String
     var name: String

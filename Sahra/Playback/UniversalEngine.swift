@@ -100,7 +100,7 @@ final class UniversalEngine: PlaybackEngine {
         options.prepareNativeSubtitles = true
         do {
             _ = try await engine.load(url: request.url, startPosition: request.startTime > 0 ? request.startTime : nil, options: options,
-                                      audioSourceStreamIndex: request.audioTrack.map(Int32.init))
+                                      audioSourceStreamIndex: request.audioTrack.map { Int32($0) })
         } catch is CancellationError {
             throw PlaybackFailure.cancelled
         } catch {

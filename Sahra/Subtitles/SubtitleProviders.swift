@@ -117,16 +117,16 @@ nonisolated struct OpenSubtitlesProvider: SubtitleProvider {
         }
     }
 
-    private struct Session: Decodable, Sendable { let token: String }
-    private struct Ticket: Decodable, Sendable { let link: String; let file_name: String? }
-    private struct Page: Decodable, Sendable { let data: [Entry] }
-    private struct Entry: Decodable, Sendable { let attributes: Attributes }
-    private struct File: Decodable, Sendable { let file_id: Int?; let file_name: String? }
-    private struct Feature: Decodable, Sendable {
+    private nonisolated struct Session: Decodable, Sendable { let token: String }
+    private nonisolated struct Ticket: Decodable, Sendable { let link: String; let file_name: String? }
+    private nonisolated struct Page: Decodable, Sendable { let data: [Entry] }
+    private nonisolated struct Entry: Decodable, Sendable { let attributes: Attributes }
+    private nonisolated struct File: Decodable, Sendable { let file_id: Int?; let file_name: String? }
+    private nonisolated struct Feature: Decodable, Sendable {
         let title: String?, parent_title: String?
         let year: Int?, season_number: Int?, episode_number: Int?
     }
-    private struct Attributes: Decodable, Sendable {
+    private nonisolated struct Attributes: Decodable, Sendable {
         let language: String?, release: String?
         let download_count: Int?
         let fps: Double?
@@ -189,9 +189,9 @@ nonisolated struct SubDLProvider: SubtitleProvider {
         }
     }
 
-    private struct Answer: Decodable { let status: Bool; let results: [Film]?; let subtitles: [Entry]? }
-    private struct Film: Decodable { let name: String?; let year: Int? }
-    private struct Entry: Decodable {
+    private nonisolated struct Answer: Decodable { let status: Bool; let results: [Film]?; let subtitles: [Entry]? }
+    private nonisolated struct Film: Decodable { let name: String?; let year: Int? }
+    private nonisolated struct Entry: Decodable {
         let release_name: String?, name: String?, lang: String?, language: String?
         let url: String
         let season: Int?, episode: Int?
@@ -203,7 +203,7 @@ nonisolated struct SubDLProvider: SubtitleProvider {
 
 /// Asks every configured provider at once, remembers answers, and leaves a provider alone after it says "too many".
 actor SubtitleService {
-    enum Failure: Error, Equatable, Sendable { case notConfigured, offline, limitReached, unavailable }
+    nonisolated enum Failure: Error, Equatable, Sendable { case notConfigured, offline, limitReached, unavailable }
 
     private let providers: [any SubtitleProvider]
     private var cache: [SubtitleQuery: [SubtitleCandidate]] = [:]
@@ -211,7 +211,7 @@ actor SubtitleService {
 
     init(providers: [any SubtitleProvider] = [OpenSubtitlesProvider(), SubDLProvider()]) { self.providers = providers }
 
-    nonisolated var isConfigured: Bool { providers.contains(where: \.isConfigured) }
+    nonisolated var isConfigured: Bool { providers.contains { $0.isConfigured } }
 
     func search(_ query: SubtitleQuery, framesPerSecond: Double?) async throws -> [RankedSubtitle] {
         let candidates: [SubtitleCandidate]

@@ -168,7 +168,7 @@ final class PlaybackCenter {
         let interval = Log.signposter.beginInterval("Start playback")
         defer { Log.signposter.endInterval("Start playback", interval) }
         do {
-            let next = try engine(kind)
+            let next = try makeEngine(kind)
             if let engine, engine !== next { engine.unload(); engine.onEvent = nil }
             use(next)
             let language = preferences.audio.language
@@ -201,7 +201,7 @@ final class PlaybackCenter {
         }
     }
 
-    private func engine(_ kind: EngineKind) throws -> any PlaybackEngine {
+    private func makeEngine(_ kind: EngineKind) throws -> any PlaybackEngine {
         switch kind {
         case .apple: return apple
         case .universal:

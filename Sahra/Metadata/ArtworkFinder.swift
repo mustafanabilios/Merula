@@ -3,7 +3,7 @@ import SahraCore
 
 /// Titles and pictures for films and series from TMDB, when a key is configured. Playback never waits for it.
 nonisolated struct ArtworkFinder: Sendable {
-    struct Match: Sendable {
+    nonisolated struct Match: Sendable {
         let title: String
         let year: Int?
         let overview: String?
@@ -35,12 +35,12 @@ nonisolated struct ArtworkFinder: Sendable {
         return Match(title: best.name, year: best.year, overview: best.overview, image: image)
     }
 
-    private struct Page: Decodable { let results: [Entry] }
-    private struct Entry: Decodable {
+    private nonisolated struct Page: Decodable { let results: [Entry] }
+    private nonisolated struct Entry: Decodable {
         let title: String?, original_title: String?, original_name: String?
         let overview: String?, release_date: String?, first_air_date: String?, backdrop_path: String?, poster_path: String?
         private let seriesName: String?
-        enum CodingKeys: String, CodingKey {
+        nonisolated enum CodingKeys: String, CodingKey {
             case title, original_title, original_name, overview, release_date, first_air_date, backdrop_path, poster_path
             case seriesName = "name"
         }

@@ -50,7 +50,7 @@ nonisolated enum AppFolders {
 
 /// Turns a stored location back into a readable file.
 nonisolated enum FileLocator {
-    struct Opened: Sendable {
+    nonisolated struct Opened: Sendable {
         let lease: FileLease
         /// A bookmark that aged and should be stored again.
         let refreshedBookmark: Data?

@@ -172,7 +172,7 @@ nonisolated enum MediaInspector {
     @concurrent
     static func thumbnail(of url: URL, facts: MediaFacts) async -> CGImage? {
         let moments = facts.duration > 0 ? [0.12, 0.25, 0.42].map { $0 * facts.duration } : [1]
-        var best: (image: CGImage, detail: Double)?
+        var best: (image: CGImage, contrast: Double)?
         let usesApple = facts.choice.primary == .apple
         let generator: AVAssetImageGenerator? = usesApple ? {
             let generator = AVAssetImageGenerator(asset: AVURLAsset(url: url))
@@ -190,16 +190,16 @@ nonisolated enum MediaInspector {
                 await extractor?.thumbnail(at: moment, maxWidth: 960)
             }
             guard let image else { continue }
-            let detail = detail(of: image)
-            if detail > (best?.detail ?? -1) { best = (image, detail) }
-            if detail > 0.12 { break }
+            let contrast = Self.contrast(of: image)
+            if contrast > (best?.contrast ?? -1) { best = (image, contrast) }
+            if contrast > 0.12 { break }
         }
         await extractor?.shutdown()
         return best?.image
     }
 
     /// Contrast of a tiny copy, 0 for a flat frame.
-    private static func detail(of image: CGImage) -> Double {
+    private static func contrast(of image: CGImage) -> Double {
         let side = 24
         var pixels = [UInt8](repeating: 0, count: side * side)
         let drawn = pixels.withUnsafeMutableBytes { buffer -> Bool in

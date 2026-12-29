@@ -38,7 +38,7 @@ nonisolated struct CaptionPicture: Equatable, @unchecked Sendable {
 
 /// Something to show over the video for a while.
 nonisolated struct DisplayedCaption: Identifiable, Equatable, Sendable {
-    enum Content: Equatable, Sendable {
+    nonisolated enum Content: Equatable, Sendable {
         case text(runs: [CaptionRun], placement: CaptionPlacement?)
         case picture(CaptionPicture)
     }

@@ -121,7 +121,7 @@ final class LibraryStore {
         var target = url
         if let path = AppFolders.ownPath(of: url), path.hasPrefix("Inbox/") {
             let print = try? await Self.fingerprint(url)
-            if let print, let known = item(fingerprint: print.fingerprint), (try? open(known)) != nil {
+            if let print, let known = self.item(fingerprint: print.fingerprint), (try? open(known)) != nil {
                 // The same video, shared again: keep the one that is already here.
                 try? FileManager.default.removeItem(at: url)
                 return known
@@ -145,7 +145,7 @@ final class LibraryStore {
             do { location = .bookmark(try FileLocator.bookmark(for: url)) } catch { throw ImportProblem.unreadable(name) }
         }
         let print = try? await Self.fingerprint(url)
-        if let print, let known = item(fingerprint: print.fingerprint) {
+        if let print, let known = self.item(fingerprint: print.fingerprint) {
             known.location = location
             known.isMissing = false
             if let folder { known.folderID = folder.id }
@@ -295,7 +295,7 @@ final class LibraryStore {
     func waitForInspection() async { await inspectionTask?.value }
 
     private func inspect(_ id: UUID) async {
-        guard let item = item(id), let lease = try? open(item) else { return }
+        guard let item = self.item(id), let lease = try? open(item) else { return }
         let interval = Log.signposter.beginInterval("Inspect")
         defer { Log.signposter.endInterval("Inspect", interval) }
         do {
@@ -338,7 +338,7 @@ final class LibraryStore {
     }
 
     private func findArtworkOnline(_ id: UUID) async {
-        guard preferences.library.findsArtworkOnline, artworkFinder.isConfigured, let item = item(id),
+        guard preferences.library.findsArtworkOnline, artworkFinder.isConfigured, let item = self.item(id),
               item.kind == .movie || item.kind == .episode, !item.onlineArtworkChecked else { return }
         guard let match = try? await artworkFinder.find(for: item.identity) else { return }
         guard let item = self.item(id) else { return }

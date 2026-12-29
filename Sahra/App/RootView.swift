@@ -33,7 +33,7 @@ struct RootView: View {
             }
         }
         .onChange(of: player.isPlayerPresented) { _, shown in if shown { model.sheet = nil } }
-        .alert(item: $library.problem)
+        .importAlert($library.problem)
         .task { await prepare() }
     }
 
@@ -44,7 +44,7 @@ struct RootView: View {
 }
 
 private extension View {
-    func alert(item: Binding<ImportProblem?>) -> some View {
+    func importAlert(_ item: Binding<ImportProblem?>) -> some View {
         alert(item.wrappedValue?.title ?? "", isPresented: Binding(get: { item.wrappedValue != nil }, set: { if !$0 { item.wrappedValue = nil } })) {
             Button("OK", role: .cancel) {}
         } message: {
