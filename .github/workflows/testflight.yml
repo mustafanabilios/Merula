@@ -1,0 +1,87 @@
+name: TestFlight
+# Builds Sahra, signs it and sends it to TestFlight. Start it by hand: Actions, TestFlight, Run workflow.
+# Secrets, with the same names as in the Barq repository: DIST_P12_B64, P12_PASSWORD, ASC_KEY_ID, ASC_ISSUER_ID, ASC_PRIVATE_KEY.
+# Optional, for online services: OPENSUBTITLES_API_KEY, SUBDL_API_KEY, TMDB_ACCESS_TOKEN.
+on:
+  workflow_dispatch:
+concurrency:
+  group: testflight
+permissions:
+  contents: read
+jobs:
+  upload:
+    runs-on: macos-26-intel
+    timeout-minutes: 90
+    env:
+      TEAM_ID: ${{ vars.TEAM_ID || '6725Y7P8X6' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the secrets
+        env:
+          DIST_P12_B64: ${{ secrets.DIST_P12_B64 }}
+          P12_PASSWORD: ${{ secrets.P12_PASSWORD }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          for NAME in DIST_P12_B64 P12_PASSWORD ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY; do [ -n "${!NAME}" ] || MISSING="$MISSING $NAME"; done
+          [ -z "$MISSING" ] || { echo "::error::Add these repository secrets first (Settings, Secrets and variables, Actions):$MISSING"; exit 1; }
+      - name: Xcode
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_2[67]*.app | grep -vi beta | sort -V | tail -1)"
+          xcodebuild -version
+      - name: Keys for online services
+        env:
+          OPENSUBTITLES_API_KEY: ${{ secrets.OPENSUBTITLES_API_KEY }}
+          SUBDL_API_KEY: ${{ secrets.SUBDL_API_KEY }}
+          TMDB_ACCESS_TOKEN: ${{ secrets.TMDB_ACCESS_TOKEN }}
+        run: |
+          for NAME in OPENSUBTITLES_API_KEY SUBDL_API_KEY TMDB_ACCESS_TOKEN; do
+            if [ -n "${!NAME}" ]; then echo "$NAME = ${!NAME}" >> Config/Secrets.xcconfig; else echo "::notice::No $NAME: people can still enter their own key in Settings."; fi
+          done
+      - name: Certificate
+        env:
+          DIST_P12_B64: ${{ secrets.DIST_P12_B64 }}
+          P12_PASSWORD: ${{ secrets.P12_PASSWORD }}
+        run: |
+          CHAIN="$RUNNER_TEMP/sahra.keychain-db"; PASS=$(uuidgen)
+          echo "$DIST_P12_B64" | base64 --decode > "$RUNNER_TEMP/dist.p12"
+          security create-keychain -p "$PASS" "$CHAIN" && security set-keychain-settings -lut 7200 "$CHAIN" && security unlock-keychain -p "$PASS" "$CHAIN"
+          security import "$RUNNER_TEMP/dist.p12" -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k "$CHAIN"
+          security set-key-partition-list -S apple-tool:,apple: -k "$PASS" "$CHAIN" > /dev/null
+          security list-keychains -d user -s "$CHAIN" login.keychain-db
+          rm "$RUNNER_TEMP/dist.p12"
+          echo "CERT_SERIAL=$(security find-certificate -a -c "Distribution" -p "$CHAIN" | openssl x509 -noout -serial | cut -d= -f2)" >> "$GITHUB_ENV"
+      - name: Profile and build number
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          PROFILE_OUT: ${{ runner.temp }}/sahra.mobileprovision
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv" && "$RUNNER_TEMP/venv/bin/pip" install -q pyjwt cryptography
+          "$RUNNER_TEMP/venv/bin/python" scripts/signing.py
+          ID=$(security cms -D -i "$PROFILE_OUT" | plutil -extract UUID raw -o - -)
+          for FOLDER in "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"; do
+            mkdir -p "$FOLDER"; cp "$PROFILE_OUT" "$FOLDER/$ID.mobileprovision"
+          done
+      - name: Build
+        run: scripts/archive.sh "$RUNNER_TEMP/Sahra.xcarchive" CURRENT_PROJECT_VERSION="$BUILD_NUMBER"
+      - name: Send to TestFlight
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          set -o pipefail
+          P="$RUNNER_TEMP/export.plist"
+          plutil -create xml1 "$P"
+          plutil -insert method -string app-store-connect "$P"; plutil -insert teamID -string "$TEAM_ID" "$P"
+          plutil -insert signingStyle -string manual "$P"; plutil -insert signingCertificate -string "Apple Distribution" "$P"
+          plutil -insert uploadSymbols -bool YES "$P"; plutil -insert manageAppVersionAndBuildNumber -bool NO "$P"
+          plutil -insert provisioningProfiles -json "{\"$BUNDLE_ID\": \"$PROFILE_NAME\"}" "$P"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Sahra.xcarchive" -exportPath "$RUNNER_TEMP/export" -exportOptionsPlist "$P" 2>&1 | tail -40
+          xcrun altool --upload-app -f "$RUNNER_TEMP"/export/*.ipa -t ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
+          echo "Build $BUILD_NUMBER is on its way. It appears in TestFlight once Apple has processed it." >> "$GITHUB_STEP_SUMMARY"
+      - name: Forget the keys
+        if: always()
+        run: rm -rf ~/.private_keys Config/Secrets.xcconfig; security delete-keychain "$RUNNER_TEMP/sahra.keychain-db" || true

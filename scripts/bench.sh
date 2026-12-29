@@ -32,8 +32,8 @@ ui)
     xcrun xcresulttool export attachments --path $HOME/ui.xcresult --output-path shots-ui > /dev/null 2>&1; python3 scripts/collect_shots.py; cp -R shots/. "$OUT/shots/"; rm -rf shots shots-ui; [ -z "$PUBLISH" ] || $PUBLISH "$OUT"
   done;;
 device)
-  xcodebuild build -project Sahra.xcodeproj -scheme Sahra -configuration Release -destination "generic/platform=iOS" -derivedDataPath $HOME/dd-device -clonedSourcePackagesDirPath $SPM CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO "${FLAGS[@]}" > $HOME/device.log 2>&1
-  echo "device $?" >> "$OUT/status.txt"; A=$HOME/dd-device/Build/Products/Release-iphoneos/Sahra.app
-  { grep -E "error:" $HOME/device.log | clean | sort -u | head -40; du -sh $A; ls $A $A/Frameworks; du -sh $A/Frameworks/*; lipo -info $A/Sahra; plutil -p $A/Info.plist | head -80; } > "$OUT/device.txt" 2>&1;;
+  rm -rf $HOME/Sahra.xcarchive; scripts/archive.sh $HOME/Sahra.xcarchive CODE_SIGNING_ALLOWED=NO > "$OUT/device.txt" 2>&1
+  echo "device $?" >> "$OUT/status.txt"; A=$HOME/Sahra.xcarchive/Products/Applications/Sahra.app
+  { du -sh $A; ls $A $A/Frameworks; du -sh $A/Frameworks/*; lipo -info $A/Sahra; for F in $A/Frameworks/*.framework; do echo "$(basename $F) $(plutil -extract MinimumOSVersion raw $F/Info.plist) $(plutil -extract CFBundleIdentifier raw $F/Info.plist)"; done; plutil -p $A/Info.plist | head -90; ls $HOME/Sahra.xcarchive/dSYMs; } >> "$OUT/device.txt" 2>&1;;
 esac; [ -z "$PUBLISH" ] || $PUBLISH "$OUT"; done
 cat "$OUT/status.txt"
