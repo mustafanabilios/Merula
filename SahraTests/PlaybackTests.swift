@@ -80,7 +80,7 @@ import Testing
     }
 
     /// Half an hour in, a film without sound, and slides with one picture a second.
-    @Test(.timeLimit(.minutes(4)), arguments: [("long-film.mkv", 756.0), ("silent.mkv", 8.0), ("slides.mkv", 500.0)])
+    @Test(.timeLimit(.minutes(4)), arguments: [("long-film.mkv", 756.0), ("silent.mkv", 8.0), ("slides.mkv", 500.0), ("low-rate-sound.mkv", 25.0)])
     func startsInTheMiddleOfUnusualFiles(file: String, position: Double) async throws {
         let model = AppModel.temporary()
         let player = model.player
