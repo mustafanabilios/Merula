@@ -1511,6 +1511,16 @@
     }
    }
   },
+  "Main Language": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اللغة الأساسية"
+     }
+    }
+   }
+  },
   "Make Artwork Again": {
    "localizations": {
     "ar": {
@@ -2655,6 +2665,16 @@
     }
    }
   },
+  "Subtitles found. Pick one under Subtitles.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "وجدنا ترجمات. اختر واحدة من «الترجمة»."
+     }
+    }
+   }
+  },
   "Subtitles inside": {
    "localizations": {
     "ar": {
@@ -2671,6 +2691,16 @@
      "stringUnit": {
       "state": "translated",
       "value": "أُوقفت الترجمة"
+     }
+    }
+   }
+  },
+  "Subtitles: %@": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الترجمة: %@"
      }
     }
    }
@@ -3071,6 +3101,16 @@
      "stringUnit": {
       "state": "translated",
       "value": "عندما ينتهي هذا"
+     }
+    }
+   }
+  },
+  "When a film opens, Sahra looks for the main language in the video, next to it and then online.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عند فتح الفيلم تبحث سهرة عن اللغة الأساسية داخل الفيديو، ثم بجانبه، ثم على الإنترنت."
      }
     }
    }

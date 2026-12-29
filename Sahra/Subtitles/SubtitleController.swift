@@ -201,20 +201,41 @@ final class SubtitleController {
         }
         guard wanted.turnsOnAutomatically else { return apply(.off) }
 
-        for language in wanted.languages {
-            if let track = bestEmbedded(language) { return finishAutomatic(.embedded(track.id)) }
-            if let file = files.first(where: { LanguageTag.matches($0.language, language) }) { return finishAutomatic(.file(file.id)) }
-        }
+        // The first language counts most: it is looked for everywhere, online too, before another one is good enough.
+        let main = wanted.languages.first ?? "en"
+        if let found = atHand(main) { return finishAutomatic(found) }
         await adoptSidecars()
         guard !Task.isCancelled else { return }
-        for language in wanted.languages {
-            if let file = files.first(where: { LanguageTag.matches($0.language, language) }) { return finishAutomatic(.file(file.id)) }
-        }
-        if let unnamed = files.first(where: { $0.language == nil }) { return finishAutomatic(.file(unnamed.id)) }
+        // A file beside the film that does not name its language was put there for a reason.
+        if let found = atHand(main) ?? files.first(where: { $0.language == nil }).map({ SubtitleChoice.file($0.id) }) { return finishAutomatic(found) }
 
+        // Until the first language arrives, the second one is on.
+        let standIn = wanted.languages.dropFirst().compactMap { atHand($0) }.first
         // Home videos have nothing to look up.
-        guard wanted.searchesOnline, service.isConfigured, item.kind == .movie || item.kind == .episode else { return }
-        await searchOnline(automatically: true)
+        guard wanted.searchesOnline, service.isConfigured, item.kind == .movie || item.kind == .episode else {
+            if let standIn { finishAutomatic(standIn) }
+            return
+        }
+        if let standIn { apply(standIn) }
+        await searchOnline(automatically: true, only: standIn == nil ? nil : main)
+        guard !Task.isCancelled, let standIn, choice == standIn else { return }
+        if status == .needsChoice || status == .nothingFound { status = .idle }
+        if let name = name(of: standIn) { onAnnouncement?(name) }
+    }
+
+    private func atHand(_ language: String) -> SubtitleChoice? {
+        if let track = bestEmbedded(language) { return .embedded(track.id) }
+        return files.first { LanguageTag.matches($0.language, language) }.map { SubtitleChoice.file($0.id) }
+    }
+
+    /// Another language was picked in the player: find it the same way as when the film opened.
+    func languageChanged() {
+        guard let item else { return }
+        work?.cancel()
+        item.subtitleChoice = .automatic
+        apply(.off)
+        status = .idle
+        work = Task { await chooseAutomatically() }
     }
 
     private func finishAutomatic(_ new: SubtitleChoice) {
@@ -259,7 +280,8 @@ final class SubtitleController {
 
     // MARK: Online
 
-    func searchOnline(automatically: Bool = false, title: String? = nil) async {
+    /// `only`: the single language that may be loaded without asking.
+    func searchOnline(automatically: Bool = false, only: String? = nil, title: String? = nil) async {
         guard let item else { return }
         guard service.isConfigured else {
             status = .failed(.notConfigured)
@@ -275,10 +297,11 @@ final class SubtitleController {
             let ranked = try await service.search(query, framesPerSecond: item.frameRate > 0 ? item.frameRate : nil)
             guard self.item?.id == item.id, !Task.isCancelled else { return }
             results = Array(ranked.prefix(40))
-            if automatically, let best = SubtitleMatcher.automaticChoice(ranked, languages: languages) {
+            if automatically, let best = SubtitleMatcher.automaticChoice(ranked, languages: only.map { [$0] } ?? languages) {
                 await download(best, automatically: true)
             } else {
                 status = results.isEmpty ? .nothingFound : automatically ? .needsChoice : .idle
+                if status == .needsChoice, only == nil { onAnnouncement?(String(localized: "Subtitles found. Pick one under Subtitles.")) }
             }
         } catch is CancellationError {
             status = .idle

@@ -176,6 +176,7 @@ private struct SubtitlePanel: View {
         let subtitles = player.subtitles
         return VStack(spacing: 0) {
             Rectangle().fill(.white.opacity(0.1)).frame(height: 0.5).padding(.horizontal, 22).padding(.vertical, 8)
+            languageMenu
             if subtitles.canSearchOnline {
                 action("Find Online", "magnifyingglass") { subtitles.search() }
                 action("Search by Title", "character.cursor.ibeam") {
@@ -189,6 +190,24 @@ private struct SubtitlePanel: View {
             }
             if subtitles.files.count + (subtitles.supportsTwoEmbedded ? subtitles.embedded.count : 0) > 1 || (subtitles.isOn && !subtitles.files.isEmpty) { secondMenu }
         }
+    }
+
+    private var languageMenu: some View {
+        @Bindable var preferences = preferences
+        return Menu {
+            LanguagePicker(title: "Main Language", none: "Same as Device", selection: $preferences.subtitles.primaryLanguage)
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "globe").frame(width: 20)
+                Text("Main Language")
+                Spacer()
+                Text(preferences.subtitles.languages.first.flatMap(SubtitleController.languageName) ?? "").foregroundStyle(.white.opacity(0.7))
+                Image(systemName: "chevron.up.chevron.down").font(.footnote).foregroundStyle(.white.opacity(0.5))
+            }
+            .foregroundStyle(Theme.Colors.accent)
+            .padding(.horizontal, 18).frame(minHeight: 50).contentShape(Rectangle())
+        }
+        .onChange(of: preferences.subtitles.primaryLanguage) { player.subtitles.languageChanged() }
     }
 
     private var secondMenu: some View {

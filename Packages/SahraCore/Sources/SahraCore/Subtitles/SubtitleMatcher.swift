@@ -44,25 +44,40 @@ public struct RankedSubtitle: Sendable, Hashable, Identifiable {
     public let candidate: SubtitleCandidate
     /// 0 to 100.
     public let score: Double
-    /// Safe to load without asking.
+    /// Certainly the right film or episode, so it can be loaded without asking. How well it fits the cut is what the score says.
     public let isReliable: Bool
     public var id: String { candidate.id }
 }
 
 /// Decides which subtitle belongs to a file, and whether the answer is safe enough to load on its own.
 public enum SubtitleMatcher {
-    public static let reliableScore = 60.0
-
     public static func rank(_ candidates: [SubtitleCandidate], for media: MediaIdentity, framesPerSecond: Double? = nil,
                             languages: [String]) -> [RankedSubtitle] {
         let order = languages.map(LanguageTag.base)
         func position(_ language: String) -> Int { order.firstIndex(of: language) ?? order.count }
-        return candidates.compactMap { evaluate($0, for: media, framesPerSecond: framesPerSecond) }.sorted {
+        let known = soleYear(of: candidates, for: media)
+        return candidates.compactMap { candidate in
+            var media = media
+            if let known, exactlyNamed(candidate, media) { media.year = known }
+            return evaluate(candidate, for: media, framesPerSecond: framesPerSecond)
+        }.sorted {
             let (a, b) = (position($0.candidate.language), position($1.candidate.language))
             if a != b { return a < b }
             if $0.score != $1.score { return $0.score > $1.score }
             return $0.candidate.downloads > $1.candidate.downloads
         }
+    }
+
+    /// "Caravan.mkv" does not say which Caravan. When every film of exactly that name comes from one year, there is only one it can be.
+    private static func soleYear(of candidates: [SubtitleCandidate], for media: MediaIdentity) -> Int? {
+        let vague: Set = ["movie", "film", "video", "sample", "فيلم", "فيديو"]
+        guard !media.isEpisode, media.year == nil, !vague.contains(FilenameParser.normalized(media.title)) else { return nil }
+        let years = Set(candidates.filter { exactlyNamed($0, media) }.compactMap { $0.year ?? FilenameParser.parse($0.releaseName).year })
+        return years.count == 1 ? years.first : nil
+    }
+
+    private static func exactlyNamed(_ candidate: SubtitleCandidate, _ media: MediaIdentity) -> Bool {
+        titleSimilarity(candidate.title ?? FilenameParser.parse(candidate.releaseName).title, media.title) == 1
     }
 
     /// The subtitle to load without asking: the first language wins whenever it has a reliable match.
@@ -117,8 +132,7 @@ public enum SubtitleMatcher {
         score = min(max(score, 0), 99)
 
         let identified = media.isEpisode ? episodeMatches : (yearMatches || (media.year == nil && sameCut))
-        return RankedSubtitle(candidate: candidate, score: score,
-                              isReliable: score >= reliableScore && similarity >= 0.8 && identified && !candidate.isMachineTranslated)
+        return RankedSubtitle(candidate: candidate, score: score, isReliable: similarity >= 0.8 && identified && !candidate.isMachineTranslated)
     }
 
     /// Word overlap (Dice), so "The Office US" and "The Office" stay close and unrelated titles do not.

@@ -113,6 +113,33 @@ import Testing
         #expect(item.subtitleFiles.first?.origin == .online)
     }
 
+    /// English lies next to the film, but Arabic comes first in Settings: English helps out until Arabic has arrived.
+    @Test(.timeLimit(.minutes(4))) func theMainLanguageFromOnlineReplacesTheSecondOne() async throws {
+        let good = SubtitleCandidate(provider: "Fake", reference: "3", language: "ar", releaseName: "Low.Tide.2024.BluRay-XYZ")
+        let model = AppModel.temporary(service: SubtitleService(providers: [FakeProvider(candidates: [good])]))
+        arabicFirst(model)
+        let video = try Fixture.copy("mkv-h264-aac.mkv", as: "Low.Tide.2024.1080p.WEB-DL.H264-ABC.mkv")
+        try Data("1\n00:00:00,000 --> 00:00:11,000\nGood evening\n".utf8).write(to: video.deletingPathExtension().appendingPathExtension("en.srt"))
+        let item = try await model.add(video)
+        item.kind = .movie
+        defer { model.player.stop() }
+        model.player.play(item)
+        #expect(await eventually { texts(model.player) == ["Low.Tide.2024.BluRay-XYZ"] }, "shown: \(texts(model.player))")
+        #expect(Set(item.subtitleFiles.compactMap(\.language)) == ["ar", "en"])
+    }
+
+    @Test(.timeLimit(.minutes(4))) func withoutAnAnswerTheSecondLanguageStays() async throws {
+        let model = AppModel.temporary(service: SubtitleService(providers: [FakeProvider(error: .offline)]))
+        arabicFirst(model)
+        let video = try Fixture.copy("mkv-h264-aac.mkv", as: "Low.Tide.2024.1080p.WEB-DL.H264-ABC.mkv")
+        try Data("1\n00:00:00,000 --> 00:00:11,000\nGood evening\n".utf8).write(to: video.deletingPathExtension().appendingPathExtension("en.srt"))
+        let item = try await model.add(video)
+        item.kind = .movie
+        defer { model.player.stop() }
+        model.player.play(item)
+        #expect(await eventually { texts(model.player) == ["Good evening"] })
+    }
+
     @Test(.timeLimit(.minutes(4))) func anUnsureMatchIsOfferedInstead() async throws {
         let other = SubtitleCandidate(provider: "Fake", reference: "2", language: "ar", releaseName: "High.Tide.1987.DVDRip")
         let model = AppModel.temporary(service: SubtitleService(providers: [FakeProvider(candidates: [other])]))

@@ -71,7 +71,7 @@ private struct PlaybackSettings: View {
     }
 }
 
-private struct LanguagePicker: View {
+struct LanguagePicker: View {
     let title: LocalizedStringKey
     let none: LocalizedStringKey
     @Binding var selection: String
@@ -98,9 +98,11 @@ private struct SubtitleSettings: View {
                 CaptionPreview(style: preferences.subtitles).listRowInsets(EdgeInsets())
             }
             Section {
-                LanguagePicker(title: "Language", none: "Same as Device", selection: $preferences.subtitles.primaryLanguage)
+                LanguagePicker(title: "Main Language", none: "Same as Device", selection: $preferences.subtitles.primaryLanguage)
                 LanguagePicker(title: "If Not Available", none: "None", selection: $preferences.subtitles.secondaryLanguage)
                 Toggle("Turn On Automatically", isOn: $preferences.subtitles.turnsOnAutomatically)
+            } footer: {
+                Text("When a film opens, Sahra looks for the main language in the video, next to it and then online.")
             }
             Section("Look") {
                 HStack {

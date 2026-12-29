@@ -275,6 +275,7 @@ private struct LibraryOverview: View {
 /// Before anything was added: one sentence and one button.
 private struct FirstVisit: View {
     @Environment(AppModel.self) private var model
+    @Environment(Preferences.self) private var preferences
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.verticalSizeClass) private var heightClass
     @State private var isLit = false
@@ -300,11 +301,33 @@ private struct FirstVisit: View {
                         .background(Theme.Colors.accent, in: Capsule())
                 }
                 .padding(.top, Theme.Spacing.s)
+                SubtitleLanguageMenu(preferences: preferences)
             }
             .frame(maxWidth: isLow ? 520 : 420)
             .padding(isLow ? Theme.Spacing.m : Theme.Spacing.xl)
         }
         .onAppear { withAnimation(reduceMotion ? nil : .easeOut(duration: 1.1).delay(0.15)) { isLit = true } }
+    }
+}
+
+/// The one question worth asking before the first film. Everything else has a sensible answer already.
+private struct SubtitleLanguageMenu: View {
+    @Bindable var preferences: Preferences
+
+    var body: some View {
+        Menu {
+            LanguagePicker(title: "Subtitles", none: "Same as Device", selection: $preferences.subtitles.primaryLanguage)
+        } label: {
+            HStack(spacing: 7) {
+                Image(systemName: "captions.bubble")
+                Text("Subtitles: \(preferences.subtitles.languages.first.flatMap(SubtitleController.languageName) ?? "")")
+                Image(systemName: "chevron.up.chevron.down").font(.caption)
+            }
+            .font(.subheadline.weight(.medium))
+            .foregroundStyle(Theme.Colors.secondaryText)
+            .padding(.horizontal, 14).frame(minHeight: 44).contentShape(Rectangle())
+        }
+        .accessibilityIdentifier("first.subtitles")
     }
 }
 

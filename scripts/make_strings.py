@@ -56,7 +56,8 @@ AR = {
 "Continue Where I Stopped":"المتابعة من حيث توقفت","Play the Next Episode":"تشغيل الحلقة التالية","Skip Buttons":"أزرار التخطي","Picture in Picture":"صورة داخل صورة","Keep Playing in the Background":"متابعة التشغيل في الخلفية",
 "Picture in Picture opens on its own when you leave Sahra during a video.":"تفتح النافذة الصغيرة تلقائيًا عندما تخرج من سهرة أثناء الفيديو.","Gestures":"الإيماءات","Swipe to Seek":"السحب للتنقل","Slow":"بطيء","Normal":"عادي","Fast":"سريع",
 "Hold for Double Speed":"اضغط مطوّلًا للسرعة المضاعفة","Remember Playback Speed":"تذكّر سرعة التشغيل","Show Playback Details":"إظهار تفاصيل التشغيل","Advanced":"متقدم","Details appear in the player under More, then About This Video.":"تظهر التفاصيل في المشغّل تحت «المزيد»، ثم «عن هذا الفيديو».",
-"Subtitles off":"أُوقفت الترجمة","%@ (signs only)":"%@ (اللافتات فقط)","%@ (with sounds)":"%@ (مع وصف الأصوات)","This subtitle file can’t be read":"لا يمكن قراءة ملف الترجمة هذا",
+"Subtitles off":"أُوقفت الترجمة","Main Language":"اللغة الأساسية","Subtitles: %@":"الترجمة: %@","Subtitles found. Pick one under Subtitles.":"وجدنا ترجمات. اختر واحدة من «الترجمة».",
+"When a film opens, Sahra looks for the main language in the video, next to it and then online.":"عند فتح الفيلم تبحث سهرة عن اللغة الأساسية داخل الفيديو، ثم بجانبه، ثم على الإنترنت.","%@ (signs only)":"%@ (اللافتات فقط)","%@ (with sounds)":"%@ (مع وصف الأصوات)","This subtitle file can’t be read":"لا يمكن قراءة ملف الترجمة هذا",
 }
 PLURAL = {
 "%lld episodes":({"one":"%lld episode","other":"%lld episodes"},{"zero":"لا حلقات","one":"حلقة واحدة","two":"حلقتان","few":"%lld حلقات","many":"%lld حلقة","other":"%lld حلقة"}),

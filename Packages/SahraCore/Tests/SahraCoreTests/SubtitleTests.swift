@@ -218,6 +218,19 @@ import Testing
         #expect(SubtitleMatcher.automaticChoice(ranked, languages: ["ar"]) == nil)
     }
 
+    @Test func theRightFilmFromAnotherCutIsBetterThanNothing() {
+        let ranked = SubtitleMatcher.rank([candidate("Dune.Part.Two.2024.BluRay.x264-ABC")], for: movie, framesPerSecond: 24, languages: ["ar"])
+        #expect(SubtitleMatcher.automaticChoice(ranked, languages: ["ar"]) != nil)
+    }
+
+    @Test func aFileWithoutAYearIsSafeOnlyWhenTheNameIsUnique() {
+        let film = FilenameParser.parse("Caravan.mp4")
+        let one = SubtitleMatcher.rank([candidate("Caravan.2023.WEB-DL-ABC"), candidate("Caravan.2023.BluRay"), candidate("Night.Caravan.1987.DVDRip")], for: film, languages: ["ar"])
+        #expect(SubtitleMatcher.automaticChoice(one, languages: ["ar"])?.candidate.releaseName.hasPrefix("Caravan.2023") == true)
+        let two = SubtitleMatcher.rank([candidate("Caravan.2023.WEB-DL-ABC"), candidate("Caravan.1971.DVDRip")], for: film, languages: ["ar"])
+        #expect(SubtitleMatcher.automaticChoice(two, languages: ["ar"]) == nil)
+    }
+
     @Test func theWrongEpisodeIsDropped() {
         let show = FilenameParser.parse("Severance.S02E07.1080p.WEB-DL.mkv")
         let ranked = SubtitleMatcher.rank([candidate("Severance.S02E06.WEB"), candidate("Severance.S01E07.WEB"), candidate("Severance.S02E07.WEB")],
