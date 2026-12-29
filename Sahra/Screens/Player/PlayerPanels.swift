@@ -184,6 +184,9 @@ private struct SubtitlePanel: View {
                 }
             }
             action("Choose a File", "doc.badge.plus") { isImporting = true }
+            if !subtitles.canSearchOnline, subtitles.files.isEmpty, subtitles.embedded.isEmpty {
+                message("Online subtitles need a key. Add one in Settings, under Subtitles.")
+            }
             if subtitles.files.count + (subtitles.supportsTwoEmbedded ? subtitles.embedded.count : 0) > 1 || (subtitles.isOn && !subtitles.files.isEmpty) { secondMenu }
         }
     }
