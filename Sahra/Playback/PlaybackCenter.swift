@@ -72,7 +72,9 @@ final class PlaybackCenter {
     @ObservationIgnored private var resumeAfterInterruption = false
     @ObservationIgnored private var sleepTask: Task<Void, Never>?
     @ObservationIgnored private var observers = Set<AnyCancellable>()
-    @ObservationIgnored private var hasSwitchedMidway = false
+    /// How often this title broke while playing, and when it last did.
+    @ObservationIgnored private var breaks = 0
+    @ObservationIgnored private var lastBreak: ContinuousClock.Instant?
 
     @ObservationIgnored private let library: LibraryStore
     @ObservationIgnored private let preferences: Preferences
@@ -130,7 +132,7 @@ final class PlaybackCenter {
         subtitles.end()
         let previous = engine
         previous?.onEvent = nil
-        hasSwitchedMidway = false
+        (breaks, lastBreak) = (0, nil)
         self.item = item
         failure = nil
         phase = .loading
@@ -172,7 +174,7 @@ final class PlaybackCenter {
     }
 
     /// Tries engines in order from the same position. People only see a slightly longer start.
-    private func tryNextEngine(url: URL, at time: Double, autoplay: Bool, after earlier: PlaybackFailure? = nil) async {
+    private func tryNextEngine(url: URL, at time: Double, autoplay: Bool, after earlier: PlaybackFailure? = nil, isContinuing: Bool = false) async {
         guard let item else { return }
         guard !remainingAttempts.isEmpty else { return fail(earlier ?? .unsupported) }
         let kind = remainingAttempts.removeFirst()
@@ -193,12 +195,12 @@ final class PlaybackCenter {
             Log.playback.info("Started with \(kind.rawValue, privacy: .public) in \(self.metrics.timeToFirstFrame ?? 0, format: .fixed(precision: 2)) s")
             if item.provenEngine != kind { item.provenEngine = kind }
             item.lastPlayedAt = Date()
-            item.playCount += 1
+            if !isContinuing { item.playCount += 1 }
             if item.isWatched { item.isWatched = false }
             refresh()
             if item.duration <= 0, next.duration > 0 { item.duration = next.duration }
             library.save()
-            subtitles.begin(item, engine: next, fileURL: url)
+            if isContinuing { subtitles.moveTo(next) } else { subtitles.begin(item, engine: next, fileURL: url) }
             startTicking()
             nowPlaying.update(for: self)
         } catch is CancellationError {
@@ -209,7 +211,7 @@ final class PlaybackCenter {
             Log.playback.notice("\(kind.rawValue, privacy: .public) could not start: \(String(describing: reason), privacy: .public)")
             // Another engine cannot bring back a missing file, a connection or a licence.
             guard [.unsupported, .serverProblem].contains(reason) else { return fail(reason) }
-            await tryNextEngine(url: url, at: time, autoplay: autoplay, after: reason)
+            await tryNextEngine(url: url, at: time, autoplay: autoplay, after: reason, isContinuing: isContinuing)
         }
     }
 
@@ -257,12 +259,20 @@ final class PlaybackCenter {
         case .changed: refresh()
         case .ended: finished()
         case .failed(let reason):
-            // Broke in the middle: go on with the other engine from the same moment.
-            guard let lease, reason == .unsupported, let other = engineKind?.other, !hasSwitchedMidway else { return fail(reason) }
-            hasSwitchedMidway = true
-            Log.playback.notice("Playback broke at \(self.clock.time, format: .fixed(precision: 1)) s, switching engines")
-            remainingAttempts = [other]
-            loading = Task { await tryNextEngine(url: lease.url, at: clock.time, autoplay: true, after: reason) }
+            // Broke in the middle. It played until here, so the file is opened again at the same moment, and only then by the other engine.
+            // Ten good seconds in between make it a new incident.
+            if let lastBreak, ContinuousClock.now - lastBreak > .seconds(10) { breaks = 0 }
+            guard let lease, reason == .unsupported, let kind = engineKind, breaks < 3 else { return fail(reason) }
+            breaks += 1
+            lastBreak = .now
+            Log.playback.notice("Playback broke at \(self.clock.time, format: .fixed(precision: 1)) s, opening the file again")
+            remainingAttempts = breaks == 1 ? [kind, kind.other] : [kind.other, kind]
+            let wasPlaying = engine?.signals.wantsPlayback ?? true
+            isSeeking = false
+            seekGeneration += 1
+            phase = .loading
+            loading?.cancel()
+            loading = Task { await tryNextEngine(url: lease.url, at: clock.time, autoplay: wasPlaying, after: reason, isContinuing: true) }
         }
     }
 
