@@ -98,7 +98,7 @@ private struct SubtitleSettings: View {
                 CaptionPreview(style: preferences.subtitles).listRowInsets(EdgeInsets())
             }
             Section {
-                LanguagePicker(title: "Language", none: "Same as iPhone", selection: $preferences.subtitles.primaryLanguage)
+                LanguagePicker(title: "Language", none: "Same as Device", selection: $preferences.subtitles.primaryLanguage)
                 LanguagePicker(title: "If Not Available", none: "None", selection: $preferences.subtitles.secondaryLanguage)
                 Toggle("Turn On Automatically", isOn: $preferences.subtitles.turnsOnAutomatically)
             }
@@ -107,7 +107,7 @@ private struct SubtitleSettings: View {
                     Text("Size")
                     Slider(value: $preferences.subtitles.size, in: 0.6...2, step: 0.1) { Text("Size") }
                 }
-                Picker("Colour", selection: $preferences.subtitles.tint) {
+                Picker("Color", selection: $preferences.subtitles.tint) {
                     ForEach(CaptionTint.allCases) { Text($0.title).tag($0) }
                 }
                 Toggle("Bold", isOn: $preferences.subtitles.isBold)
@@ -227,7 +227,7 @@ private struct AppearanceSettings: View {
         @Bindable var preferences = preferences
         Form {
             Picker("Appearance", selection: $preferences.appearance) {
-                Text("Same as iPhone").tag(AppAppearance.system)
+                Text("Same as Device").tag(AppAppearance.system)
                 Text("Light").tag(AppAppearance.light)
                 Text("Dark").tag(AppAppearance.dark)
             }

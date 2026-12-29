@@ -1,0 +1,3170 @@
+{
+ "sourceLanguage": "en",
+ "strings": {
+  "%@ (signs only)": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ (اللافتات فقط)"
+     }
+    }
+   }
+  },
+  "%@ (with sounds)": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ (مع وصف الأصوات)"
+     }
+    }
+   }
+  },
+  "%@ left": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "باقي %@"
+     }
+    }
+   }
+  },
+  "%@ of %@": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ من %@"
+     }
+    }
+   }
+  },
+  "%@ seconds": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ ثانية"
+     }
+    }
+   }
+  },
+  "%lld episodes": {
+   "localizations": {
+    "en": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld episode"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld episodes"
+        }
+       }
+      }
+     }
+    },
+    "ar": {
+     "variations": {
+      "plural": {
+       "zero": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "لا حلقات"
+        }
+       },
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "حلقة واحدة"
+        }
+       },
+       "two": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "حلقتان"
+        }
+       },
+       "few": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld حلقات"
+        }
+       },
+       "many": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld حلقة"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld حلقة"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "%lld minutes": {
+   "localizations": {
+    "en": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld minute"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld minutes"
+        }
+       }
+      }
+     }
+    },
+    "ar": {
+     "variations": {
+      "plural": {
+       "zero": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld دقيقة"
+        }
+       },
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "دقيقة واحدة"
+        }
+       },
+       "two": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "دقيقتان"
+        }
+       },
+       "few": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld دقائق"
+        }
+       },
+       "many": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld دقيقة"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld دقيقة"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "%lld seconds": {
+   "localizations": {
+    "en": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld second"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld seconds"
+        }
+       }
+      }
+     }
+    },
+    "ar": {
+     "variations": {
+      "plural": {
+       "zero": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld ثانية"
+        }
+       },
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "ثانية واحدة"
+        }
+       },
+       "two": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "ثانيتان"
+        }
+       },
+       "few": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld ثوانٍ"
+        }
+       },
+       "many": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld ثانية"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld ثانية"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "A free account allows more subtitles each day. Your password isn’t stored.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الحساب المجاني يتيح ترجمات أكثر كل يوم. لا نحفظ كلمة مرورك."
+     }
+    }
+   }
+  },
+  "About": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حول"
+     }
+    }
+   }
+  },
+  "About This Video": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عن هذا الفيديو"
+     }
+    }
+   }
+  },
+  "Acknowledgements": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "شكر وتقدير"
+     }
+    }
+   }
+  },
+  "Add": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إضافة"
+     }
+    }
+   }
+  },
+  "Add Videos": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أضف فيديو"
+     }
+    }
+   }
+  },
+  "Add a Folder": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أضف مجلدًا"
+     }
+    }
+   }
+  },
+  "Add a video from your phone, a drive or a server. It stays where it is, and Sahra remembers where you stopped.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أضف فيديو من هاتفك أو من قرص أو من خادم. يبقى في مكانه، وسهرة تتذكر أين توقفت."
+     }
+    }
+   }
+  },
+  "Add to Favorites": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أضف إلى المفضلة"
+     }
+    }
+   }
+  },
+  "Add to Queue": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أضف إلى قائمة الانتظار"
+     }
+    }
+   }
+  },
+  "Added": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أُضيف"
+     }
+    }
+   }
+  },
+  "Added to the queue": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أُضيف إلى قائمة الانتظار"
+     }
+    }
+   }
+  },
+  "Adding %lld of %lld": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إضافة %lld من %lld"
+     }
+    }
+   }
+  },
+  "Advanced": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "متقدم"
+     }
+    }
+   }
+  },
+  "All": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الكل"
+     }
+    }
+   }
+  },
+  "Appearance": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المظهر"
+     }
+    }
+   }
+  },
+  "Artwork": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الصور"
+     }
+    }
+   }
+  },
+  "Ascending": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تصاعدي"
+     }
+    }
+   }
+  },
+  "Audio": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الصوت"
+     }
+    }
+   }
+  },
+  "Audio %lld": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الصوت %lld"
+     }
+    }
+   }
+  },
+  "Back": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "رجوع"
+     }
+    }
+   }
+  },
+  "Back %lld seconds": {
+   "localizations": {
+    "en": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Back %lld second"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Back %lld seconds"
+        }
+       }
+      }
+     }
+    },
+    "ar": {
+     "variations": {
+      "plural": {
+       "zero": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "رجوع %lld ثانية"
+        }
+       },
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "رجوع ثانية"
+        }
+       },
+       "two": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "رجوع ثانيتين"
+        }
+       },
+       "few": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "رجوع %lld ثوانٍ"
+        }
+       },
+       "many": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "رجوع %lld ثانية"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "رجوع %lld ثانية"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "Background": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الخلفية"
+     }
+    }
+   }
+  },
+  "Bold": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "خط عريض"
+     }
+    }
+   }
+  },
+  "Cancel": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إلغاء"
+     }
+    }
+   }
+  },
+  "Change Picture Size": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "غيّر حجم الصورة"
+     }
+    }
+   }
+  },
+  "Choose Files": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اختر ملفات"
+     }
+    }
+   }
+  },
+  "Choose a File": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اختر ملفًا"
+     }
+    }
+   }
+  },
+  "Choose a video, a song, or a subtitle that belongs to a video in your library.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اختر فيديو أو أغنية، أو ترجمة تخص فيديو في مكتبتك."
+     }
+    }
+   }
+  },
+  "Clear Watch History": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مسح سجل المشاهدة"
+     }
+    }
+   }
+  },
+  "Clear your watch history?": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مسح سجل المشاهدة؟"
+     }
+    }
+   }
+  },
+  "Clears the saved pictures and creates fresh ones.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يمسح الصور المحفوظة وينشئ غيرها."
+     }
+    }
+   }
+  },
+  "Close": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إغلاق"
+     }
+    }
+   }
+  },
+  "Color": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اللون"
+     }
+    }
+   }
+  },
+  "Color range": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مدى الألوان"
+     }
+    }
+   }
+  },
+  "Connect to the internet and try again. Your place is saved.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اتصل بالإنترنت وحاول مجددًا. مكانك محفوظ."
+     }
+    }
+   }
+  },
+  "Continue Watching": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أكمل المشاهدة"
+     }
+    }
+   }
+  },
+  "Continue Where I Stopped": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المتابعة من حيث توقفت"
+     }
+    }
+   }
+  },
+  "Copy the whole address of the video, starting with https://": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "انسخ عنوان الفيديو كاملًا، بدءًا من https://"
+     }
+    }
+   }
+  },
+  "Couldn’t reach OpenSubtitles. Try again.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تعذّر الوصول إلى OpenSubtitles. حاول مجددًا."
+     }
+    }
+   }
+  },
+  "Cream": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كريمي"
+     }
+    }
+   }
+  },
+  "Dark": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "داكن"
+     }
+    }
+   }
+  },
+  "Date Added": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تاريخ الإضافة"
+     }
+    }
+   }
+  },
+  "Delay": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "التأخير"
+     }
+    }
+   }
+  },
+  "Delete Subtitle": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حذف الترجمة"
+     }
+    }
+   }
+  },
+  "Delete the File Too": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "احذف الملف أيضًا"
+     }
+    }
+   }
+  },
+  "Descending": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تنازلي"
+     }
+    }
+   }
+  },
+  "Details": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "التفاصيل"
+     }
+    }
+   }
+  },
+  "Details appear in the player under More, then About This Video.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تظهر التفاصيل في المشغّل تحت «المزيد»، ثم «عن هذا الفيديو»."
+     }
+    }
+   }
+  },
+  "Done": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تم"
+     }
+    }
+   }
+  },
+  "Earlier by %@ seconds": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تقديم %@ ثانية"
+     }
+    }
+   }
+  },
+  "Episode %lld": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الحلقة %lld"
+     }
+    }
+   }
+  },
+  "Every video will start from the beginning. This can’t be undone.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سيبدأ كل فيديو من أوله. لا يمكن التراجع عن هذا."
+     }
+    }
+   }
+  },
+  "Everything stays on your device. There’s no account, no ads and no tracking.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كل شيء يبقى على جهازك. لا حساب ولا إعلانات ولا تتبّع."
+     }
+    }
+   }
+  },
+  "Fast": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سريع"
+     }
+    }
+   }
+  },
+  "Favorite": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مفضّل"
+     }
+    }
+   }
+  },
+  "Favorites": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المفضلة"
+     }
+    }
+   }
+  },
+  "File Size": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حجم الملف"
+     }
+    }
+   }
+  },
+  "File name": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اسم الملف"
+     }
+    }
+   }
+  },
+  "File not found": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الملف غير موجود"
+     }
+    }
+   }
+  },
+  "File type": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "نوع الملف"
+     }
+    }
+   }
+  },
+  "Files in Sahra’s Folder": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الملفات في مجلد سهرة"
+     }
+    }
+   }
+  },
+  "Fill the screen": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ملء الشاشة"
+     }
+    }
+   }
+  },
+  "Films, series, music": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أفلام، مسلسلات، موسيقى"
+     }
+    }
+   }
+  },
+  "Find Artwork Online": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "البحث عن الصور على الإنترنت"
+     }
+    }
+   }
+  },
+  "Find Online": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ابحث على الإنترنت"
+     }
+    }
+   }
+  },
+  "Find Subtitles Online": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "البحث عن ترجمات على الإنترنت"
+     }
+    }
+   }
+  },
+  "Find anything in your library": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اعثر على أي شيء في مكتبتك"
+     }
+    }
+   }
+  },
+  "Find the File": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حدّد مكان الملف"
+     }
+    }
+   }
+  },
+  "Finding subtitles sends a title and a file fingerprint, only if you leave it on.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "البحث عن الترجمة يرسل العنوان وبصمة الملف، فقط إذا تركته مفعّلًا."
+     }
+    }
+   }
+  },
+  "First picture after": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أول صورة بعد"
+     }
+    }
+   }
+  },
+  "Folders": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المجلدات"
+     }
+    }
+   }
+  },
+  "For films and series, Sahra sends the title and a short fingerprint of the file to the subtitle service. Never the video itself.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "للأفلام والمسلسلات، ترسل سهرة العنوان وبصمة قصيرة من الملف إلى خدمة الترجمة. ولا ترسل الفيديو نفسه أبدًا."
+     }
+    }
+   }
+  },
+  "Forgets what you played and where you stopped. Your library stays.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ينسى ما شغّلته وأين توقفت. وتبقى مكتبتك كما هي."
+     }
+    }
+   }
+  },
+  "Forward": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تقديم"
+     }
+    }
+   }
+  },
+  "Forward %lld seconds": {
+   "localizations": {
+    "en": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Forward %lld second"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Forward %lld seconds"
+        }
+       }
+      }
+     }
+    },
+    "ar": {
+     "variations": {
+      "plural": {
+       "zero": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "تقديم %lld ثانية"
+        }
+       },
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "تقديم ثانية"
+        }
+       },
+       "two": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "تقديم ثانيتين"
+        }
+       },
+       "few": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "تقديم %lld ثوانٍ"
+        }
+       },
+       "many": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "تقديم %lld ثانية"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "تقديم %lld ثانية"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "Found Online": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "على الإنترنت"
+     }
+    }
+   }
+  },
+  "Frame by Frame": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "صورة بصورة"
+     }
+    }
+   }
+  },
+  "Frames per second": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الصور في الثانية"
+     }
+    }
+   }
+  },
+  "Free Space": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المساحة المتاحة"
+     }
+    }
+   }
+  },
+  "Gestures": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الإيماءات"
+     }
+    }
+   }
+  },
+  "Getting the subtitle…": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "نحضر الترجمة…"
+     }
+    }
+   }
+  },
+  "Grid": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "شبكة"
+     }
+    }
+   }
+  },
+  "Height": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الارتفاع"
+     }
+    }
+   }
+  },
+  "Hides the picture and saves battery": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يخفي الصورة ويوفر البطارية"
+     }
+    }
+   }
+  },
+  "Hold for Double Speed": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اضغط مطوّلًا للسرعة المضاعفة"
+     }
+    }
+   }
+  },
+  "Home": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الرئيسية"
+     }
+    }
+   }
+  },
+  "If Not Available": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إن لم تتوفر"
+     }
+    }
+   }
+  },
+  "Ignores touches until you unlock": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يتجاهل اللمس حتى تفتح القفل"
+     }
+    }
+   }
+  },
+  "In the Files app. Anything you put there shows up here.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "في تطبيق الملفات. كل ما تضعه فيه يظهر هنا."
+     }
+    }
+   }
+  },
+  "In the video": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "داخل الفيديو"
+     }
+    }
+   }
+  },
+  "Interruptions": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "التقطعات"
+     }
+    }
+   }
+  },
+  "It can only be played in the app or store it came from.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يعمل إلا في التطبيق أو المتجر الذي جاء منه."
+     }
+    }
+   }
+  },
+  "It was moved, renamed or deleted, or its drive isn’t connected. Show Sahra where it is and you’ll continue from the same spot.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "نُقل أو تغيّر اسمه أو حُذف، أو أن القرص غير موصول. دلّ سهرة على مكانه لتكمل من النقطة نفسها."
+     }
+    }
+   }
+  },
+  "Its files stay where they are.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تبقى ملفاته في مكانها."
+     }
+    }
+   }
+  },
+  "Keep Playing in the Background": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "متابعة التشغيل في الخلفية"
+     }
+    }
+   }
+  },
+  "Kept up to date": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "محدّث دائمًا"
+     }
+    }
+   }
+  },
+  "Kind": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "النوع"
+     }
+    }
+   }
+  },
+  "Language": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اللغة"
+     }
+    }
+   }
+  },
+  "Last Played": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "آخر تشغيل"
+     }
+    }
+   }
+  },
+  "Last jump took": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "آخر انتقال استغرق"
+     }
+    }
+   }
+  },
+  "Later by %@ seconds": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تأخير %@ ثانية"
+     }
+    }
+   }
+  },
+  "Layout": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "العرض"
+     }
+    }
+   }
+  },
+  "Length": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المدة"
+     }
+    }
+   }
+  },
+  "Library": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المكتبة"
+     }
+    }
+   }
+  },
+  "Light": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "فاتح"
+     }
+    }
+   }
+  },
+  "Light Blue": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أزرق فاتح"
+     }
+    }
+   }
+  },
+  "Lines too early? Press plus. Too late? Press minus.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الترجمة تسبق الكلام؟ اضغط زائد. متأخرة؟ اضغط ناقص."
+     }
+    }
+   }
+  },
+  "List": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "قائمة"
+     }
+    }
+   }
+  },
+  "Live": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مباشر"
+     }
+    }
+   }
+  },
+  "Loading": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "جارٍ التحميل"
+     }
+    }
+   }
+  },
+  "Lock Screen": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "قفل الشاشة"
+     }
+    }
+   }
+  },
+  "Look": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المظهر"
+     }
+    }
+   }
+  },
+  "Look for New Files": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ابحث عن ملفات جديدة"
+     }
+    }
+   }
+  },
+  "Looking for subtitles…": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "نبحث عن ترجمة…"
+     }
+    }
+   }
+  },
+  "Make Artwork Again": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أعد إنشاء الصور"
+     }
+    }
+   }
+  },
+  "Make sure it has finished downloading, then add it again.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تأكد من اكتمال تنزيله، ثم أضفه مرة أخرى."
+     }
+    }
+   }
+  },
+  "Mark as Not Watched": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لم أشاهده"
+     }
+    }
+   }
+  },
+  "Mark as Watched": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "شاهدته"
+     }
+    }
+   }
+  },
+  "More": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المزيد"
+     }
+    }
+   }
+  },
+  "Movie": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "فيلم"
+     }
+    }
+   }
+  },
+  "Movies": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أفلام"
+     }
+    }
+   }
+  },
+  "Next": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "التالي"
+     }
+    }
+   }
+  },
+  "Next Frame": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الصورة التالية"
+     }
+    }
+   }
+  },
+  "No favorites yet": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا توجد مفضلات بعد"
+     }
+    }
+   }
+  },
+  "No folders yet": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا توجد مجلدات بعد"
+     }
+    }
+   }
+  },
+  "No music yet": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا توجد موسيقى بعد"
+     }
+    }
+   }
+  },
+  "No subtitles found. Try searching by another title.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لم نجد ترجمة. جرّب البحث بعنوان آخر."
+     }
+    }
+   }
+  },
+  "None": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "بلا"
+     }
+    }
+   }
+  },
+  "None of these is a sure match. Pick the one closest to your file.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا تطابق مؤكدًا بينها. اختر الأقرب إلى اسم ملفك."
+     }
+    }
+   }
+  },
+  "Normal": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عادي"
+     }
+    }
+   }
+  },
+  "Nothing here yet": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا شيء هنا بعد"
+     }
+    }
+   }
+  },
+  "Nothing is waiting. Touch and hold a title in your library, then choose Add to Queue.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا شيء في الانتظار. المس أي عنوان في مكتبتك مطوّلًا، ثم اختر «أضف إلى قائمة الانتظار»."
+     }
+    }
+   }
+  },
+  "Now playing: %@": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يُشغَّل الآن: %@"
+     }
+    }
+   }
+  },
+  "OK": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حسنًا"
+     }
+    }
+   }
+  },
+  "Off": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "بلا"
+     }
+    }
+   }
+  },
+  "Online": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الإنترنت"
+     }
+    }
+   }
+  },
+  "Online subtitles need a key. Add one in Settings, under Subtitles.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تحتاج الترجمة من الإنترنت إلى مفتاح. أضفه من الإعدادات، ثم الترجمة."
+     }
+    }
+   }
+  },
+  "Open a Link": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "افتح رابطًا"
+     }
+    }
+   }
+  },
+  "OpenSubtitles Account": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حساب OpenSubtitles"
+     }
+    }
+   }
+  },
+  "OpenSubtitles key": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مفتاح OpenSubtitles"
+     }
+    }
+   }
+  },
+  "Optional. Free keys come from opensubtitles.com and subdl.com. They stay in this device’s Keychain.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اختيارية. تحصل عليها مجانًا من opensubtitles.com و subdl.com، وتبقى في سلسلة مفاتيح هذا الجهاز."
+     }
+    }
+   }
+  },
+  "Order": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الاتجاه"
+     }
+    }
+   }
+  },
+  "Original": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الأصلية"
+     }
+    }
+   }
+  },
+  "Password": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كلمة المرور"
+     }
+    }
+   }
+  },
+  "Pause": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إيقاف مؤقت"
+     }
+    }
+   }
+  },
+  "Pick the file again to give Sahra permission.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اختر الملف مرة أخرى لتمنح سهرة الإذن."
+     }
+    }
+   }
+  },
+  "Picture": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الصورة"
+     }
+    }
+   }
+  },
+  "Picture Size": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حجم الصورة"
+     }
+    }
+   }
+  },
+  "Picture in Picture": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "صورة داخل صورة"
+     }
+    }
+   }
+  },
+  "Picture in Picture opens on its own when you leave Sahra during a video.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تفتح النافذة الصغيرة تلقائيًا عندما تخرج من سهرة أثناء الفيديو."
+     }
+    }
+   }
+  },
+  "Play": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تشغيل"
+     }
+    }
+   }
+  },
+  "Play %@": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "شغّل %@"
+     }
+    }
+   }
+  },
+  "Play Next": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "شغّله بعد هذا"
+     }
+    }
+   }
+  },
+  "Play or Pause": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تشغيل أو إيقاف مؤقت"
+     }
+    }
+   }
+  },
+  "Play the Next Episode": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تشغيل الحلقة التالية"
+     }
+    }
+   }
+  },
+  "Playback": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "التشغيل"
+     }
+    }
+   }
+  },
+  "Player": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المشغّل"
+     }
+    }
+   }
+  },
+  "Plays next": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سيُشغَّل بعد هذا"
+     }
+    }
+   }
+  },
+  "Position": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الموضع"
+     }
+    }
+   }
+  },
+  "Preferred Language": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اللغة المفضلة"
+     }
+    }
+   }
+  },
+  "Previous": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "السابق"
+     }
+    }
+   }
+  },
+  "Previous Frame": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الصورة السابقة"
+     }
+    }
+   }
+  },
+  "Privacy": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الخصوصية"
+     }
+    }
+   }
+  },
+  "Recently Added": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أُضيف مؤخرًا"
+     }
+    }
+   }
+  },
+  "Recently Played": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "شُغّل مؤخرًا"
+     }
+    }
+   }
+  },
+  "Remember Playback Speed": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تذكّر سرعة التشغيل"
+     }
+    }
+   }
+  },
+  "Remove": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إزالة"
+     }
+    }
+   }
+  },
+  "Remove %lld titles?": {
+   "localizations": {
+    "en": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Remove %lld title?"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Remove %lld titles?"
+        }
+       }
+      }
+     }
+    },
+    "ar": {
+     "variations": {
+      "plural": {
+       "zero": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "إزالة %lld عنوان؟"
+        }
+       },
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "إزالة عنوان واحد؟"
+        }
+       },
+       "two": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "إزالة عنوانين؟"
+        }
+       },
+       "few": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "إزالة %lld عناوين؟"
+        }
+       },
+       "many": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "إزالة %lld عنوانًا؟"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "إزالة %lld عنوان؟"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "Remove Folder": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إزالة المجلد"
+     }
+    }
+   }
+  },
+  "Remove from Favorites": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أزل من المفضلة"
+     }
+    }
+   }
+  },
+  "Remove from Library": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أزل من المكتبة"
+     }
+    }
+   }
+  },
+  "Remove this folder?": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إزالة هذا المجلد؟"
+     }
+    }
+   }
+  },
+  "Remove “%@”?": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إزالة «%@»؟"
+     }
+    }
+   }
+  },
+  "Removing a folder never deletes its files.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إزالة المجلد لا تحذف ملفاته أبدًا."
+     }
+    }
+   }
+  },
+  "Removing keeps the file in Sahra’s folder. Deleting it can’t be undone.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الإزالة تُبقي الملف في مجلد سهرة. أما الحذف فلا رجعة فيه."
+     }
+    }
+   }
+  },
+  "Repeat": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تكرار"
+     }
+    }
+   }
+  },
+  "Repeat from Here": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كرّر من هنا"
+     }
+    }
+   }
+  },
+  "Repeat until Here": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كرّر إلى هنا"
+     }
+    }
+   }
+  },
+  "Resets to zero": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يعيده إلى الصفر"
+     }
+    }
+   }
+  },
+  "Resume": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أكمل"
+     }
+    }
+   }
+  },
+  "Resume %@": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أكمل %@"
+     }
+    }
+   }
+  },
+  "Rotate": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تدوير"
+     }
+    }
+   }
+  },
+  "Rotate Freely": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تدوير حر"
+     }
+    }
+   }
+  },
+  "Sahra": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سهرة"
+     }
+    }
+   }
+  },
+  "Sahra can’t open this file": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا تستطيع سهرة فتح هذا الملف"
+     }
+    }
+   }
+  },
+  "Sahra’s Folder": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مجلد سهرة"
+     }
+    }
+   }
+  },
+  "Same as Device": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مثل الجهاز"
+     }
+    }
+   }
+  },
+  "Saved for this video.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حُفظ لهذا الفيديو."
+     }
+    }
+   }
+  },
+  "Screen locked": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الشاشة مقفلة"
+     }
+    }
+   }
+  },
+  "Search": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "بحث"
+     }
+    }
+   }
+  },
+  "Search by Title": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ابحث بالعنوان"
+     }
+    }
+   }
+  },
+  "Search by title, series, singer or file name.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ابحث بالعنوان أو المسلسل أو المغني أو اسم الملف."
+     }
+    }
+   }
+  },
+  "Season %lld": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الموسم %lld"
+     }
+    }
+   }
+  },
+  "Second Subtitle": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ترجمة ثانية"
+     }
+    }
+   }
+  },
+  "See you tonight?": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "نلتقي الليلة؟"
+     }
+    }
+   }
+  },
+  "Select": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تحديد"
+     }
+    }
+   }
+  },
+  "Sends the title of a film or series to TMDB to get its picture and description.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يرسل عنوان الفيلم أو المسلسل إلى TMDB ليحضر صورته ووصفه."
+     }
+    }
+   }
+  },
+  "Series": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المسلسل"
+     }
+    }
+   }
+  },
+  "Settings": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الإعدادات"
+     }
+    }
+   }
+  },
+  "Show Playback Details": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إظهار تفاصيل التشغيل"
+     }
+    }
+   }
+  },
+  "Shuffle": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عشوائي"
+     }
+    }
+   }
+  },
+  "Sign In": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تسجيل الدخول"
+     }
+    }
+   }
+  },
+  "Sign Out": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تسجيل الخروج"
+     }
+    }
+   }
+  },
+  "Signed in": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الحساب"
+     }
+    }
+   }
+  },
+  "Size": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الحجم"
+     }
+    }
+   }
+  },
+  "Skip Buttons": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أزرار التخطي"
+     }
+    }
+   }
+  },
+  "Skipped frames": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الصور المتروكة"
+     }
+    }
+   }
+  },
+  "Sleep Timer": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مؤقت النوم"
+     }
+    }
+   }
+  },
+  "Slow": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "بطيء"
+     }
+    }
+   }
+  },
+  "Songs and recordings you add appear here.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تظهر هنا الأغاني والتسجيلات التي تضيفها."
+     }
+    }
+   }
+  },
+  "Sort By": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الترتيب حسب"
+     }
+    }
+   }
+  },
+  "Sound": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الصوت"
+     }
+    }
+   }
+  },
+  "Sound Only": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الصوت فقط"
+     }
+    }
+   }
+  },
+  "Sound only": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الصوت فقط"
+     }
+    }
+   }
+  },
+  "Speed": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "السرعة"
+     }
+    }
+   }
+  },
+  "Start from the Beginning": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ابدأ من الأول"
+     }
+    }
+   }
+  },
+  "Stop": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إيقاف"
+     }
+    }
+   }
+  },
+  "Stop Repeating": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أوقف التكرار"
+     }
+    }
+   }
+  },
+  "Storage": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "التخزين"
+     }
+    }
+   }
+  },
+  "Stretch": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تمديد"
+     }
+    }
+   }
+  },
+  "SubDL key": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مفتاح SubDL"
+     }
+    }
+   }
+  },
+  "Subtitle Services": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "خدمات الترجمة"
+     }
+    }
+   }
+  },
+  "Subtitles": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الترجمة"
+     }
+    }
+   }
+  },
+  "Subtitles inside": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الترجمات داخله"
+     }
+    }
+   }
+  },
+  "Subtitles off": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أُوقفت الترجمة"
+     }
+    }
+   }
+  },
+  "Swipe to Seek": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "السحب للتنقل"
+     }
+    }
+   }
+  },
+  "TV Episode": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حلقة"
+     }
+    }
+   }
+  },
+  "TV Shows": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مسلسلات"
+     }
+    }
+   }
+  },
+  "Text Size": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حجم الخط"
+     }
+    }
+   }
+  },
+  "The daily limit is reached. Try again tomorrow, or add a file.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "وصلنا إلى الحد اليومي. حاول غدًا، أو أضف ملفًا."
+     }
+    }
+   }
+  },
+  "The direct address of a video or a stream you’re allowed to watch.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "العنوان المباشر لفيديو أو بث يحق لك مشاهدته."
+     }
+    }
+   }
+  },
+  "The file may be damaged or not fully downloaded. Try again, or add a fresh copy.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "قد يكون الملف تالفًا أو لم يكتمل تنزيله. حاول مجددًا، أو أضف نسخة جديدة."
+     }
+    }
+   }
+  },
+  "The original file stays where it is.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يبقى الملف الأصلي في مكانه."
+     }
+    }
+   }
+  },
+  "The server is busy or the link has expired. Try again in a moment, or open a new link.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الخادم مشغول أو انتهت صلاحية الرابط. حاول بعد قليل، أو افتح رابطًا جديدًا."
+     }
+    }
+   }
+  },
+  "The subtitle service isn’t answering. Try again in a moment.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "خدمة الترجمة لا تستجيب. حاول بعد قليل."
+     }
+    }
+   }
+  },
+  "The user name or password isn’t right.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اسم المستخدم أو كلمة المرور غير صحيحة."
+     }
+    }
+   }
+  },
+  "The video isn’t answering": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الفيديو لا يستجيب"
+     }
+    }
+   }
+  },
+  "This file can’t be played": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يمكن تشغيل هذا الملف"
+     }
+    }
+   }
+  },
+  "This file has moved": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "انتقل هذا الملف من مكانه"
+     }
+    }
+   }
+  },
+  "This link doesn’t work": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "هذا الرابط لا يعمل"
+     }
+    }
+   }
+  },
+  "This link doesn’t work. Copy the whole address of the video, starting with https://": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "هذا الرابط لا يعمل. انسخ عنوان الفيديو كاملًا، بدءًا من https://"
+     }
+    }
+   }
+  },
+  "This subtitle file can’t be read": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يمكن قراءة ملف الترجمة هذا"
+     }
+    }
+   }
+  },
+  "This video has no sound.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يوجد صوت في هذا الفيديو."
+     }
+    }
+   }
+  },
+  "This video is protected": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "هذا الفيديو محمي"
+     }
+    }
+   }
+  },
+  "Timing": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "التوقيت"
+     }
+    }
+   }
+  },
+  "Title": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "العنوان"
+     }
+    }
+   }
+  },
+  "Touch and hold any title, then choose Add to Favorites.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المس أي عنوان مطوّلًا، ثم اختر «أضف إلى المفضلة»."
+     }
+    }
+   }
+  },
+  "Try Again": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حاول مجددًا"
+     }
+    }
+   }
+  },
+  "Turn On Automatically": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تشغيلها تلقائيًا"
+     }
+    }
+   }
+  },
+  "Unlock": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "فتح القفل"
+     }
+    }
+   }
+  },
+  "Up Next": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "التالي"
+     }
+    }
+   }
+  },
+  "Used when a video has more than one sound track. A track you pick in the player is remembered for that video.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تُستخدم عندما يحوي الفيديو أكثر من مسار صوتي. والمسار الذي تختاره في المشغّل يُحفظ لذلك الفيديو."
+     }
+    }
+   }
+  },
+  "User name": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اسم المستخدم"
+     }
+    }
+   }
+  },
+  "Version %@": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الإصدار %@"
+     }
+    }
+   }
+  },
+  "Video": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "فيديو"
+     }
+    }
+   }
+  },
+  "Video format": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "صيغة الفيديو"
+     }
+    }
+   }
+  },
+  "Videos": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "فيديوهات"
+     }
+    }
+   }
+  },
+  "Videos you add appear here on their own.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تظهر هنا الفيديوهات التي تضيفها تلقائيًا."
+     }
+    }
+   }
+  },
+  "Videos you add from other places aren’t copied, so they don’t count here.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الفيديوهات التي تضيفها من أماكن أخرى لا تُنسخ، لذلك لا تُحسب هنا."
+     }
+    }
+   }
+  },
+  "View Options": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "خيارات العرض"
+     }
+    }
+   }
+  },
+  "Watch Again": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "شاهد مجددًا"
+     }
+    }
+   }
+  },
+  "Watched": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "شوهد"
+     }
+    }
+   }
+  },
+  "We couldn’t play this video": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لم نتمكن من تشغيل هذا الفيديو"
+     }
+    }
+   }
+  },
+  "What are we watching tonight?": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ماذا نشاهد الليلة؟"
+     }
+    }
+   }
+  },
+  "When This Ends": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عندما ينتهي هذا"
+     }
+    }
+   }
+  },
+  "White": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أبيض"
+     }
+    }
+   }
+  },
+  "Whole picture": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الصورة كاملة"
+     }
+    }
+   }
+  },
+  "Yellow": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أصفر"
+     }
+    }
+   }
+  },
+  "Your Library": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مكتبتك"
+     }
+    }
+   }
+  },
+  "Your Own Keys": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مفاتيحك الخاصة"
+     }
+    }
+   }
+  },
+  "Your videos are never uploaded.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "فيديوهاتك لا تُرفع إلى أي مكان."
+     }
+    }
+   }
+  },
+  "You’re offline": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أنت غير متصل بالإنترنت"
+     }
+    }
+   }
+  },
+  "You’re offline. Subtitles you already have still work.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أنت غير متصل. الترجمات الموجودة لديك ما زالت تعمل."
+     }
+    }
+   }
+  },
+  "“%@” can’t be opened": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يمكن فتح «%@»"
+     }
+    }
+   }
+  },
+  "“%@” isn’t a video or sound file": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "«%@» ليس ملف فيديو أو صوت"
+     }
+    }
+   }
+  }
+ },
+ "version": "1.0"
+}

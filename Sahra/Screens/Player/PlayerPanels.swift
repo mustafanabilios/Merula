@@ -499,7 +499,7 @@ enum MediaDetails {
         if item.duration > 0 { rows.append((String(localized: "Length"), TimeText.clock(item.duration))) }
         if item.width > 0 { rows.append((String(localized: "Picture"), "\(quality(item)) · \(item.width) × \(item.height)")) }
         if item.frameRate > 1 { rows.append((String(localized: "Frames per second"), item.frameRate.formatted(.number.precision(.fractionLength(0...3))))) }
-        if let range = item.dynamicRange { rows.append((String(localized: "Colour range"), range)) }
+        if let range = item.dynamicRange { rows.append((String(localized: "Color range"), range)) }
         if let codec = item.videoCodec { rows.append((String(localized: "Video format"), codec)) }
         if item.container != .unknown { rows.append((String(localized: "File type"), item.container.displayName)) }
         if !item.audioTracks.isEmpty { rows.append((String(localized: "Sound"), item.audioTracks.map(track).joined(separator: "\n"))) }

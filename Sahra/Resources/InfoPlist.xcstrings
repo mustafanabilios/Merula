@@ -1,0 +1,38 @@
+{
+ "sourceLanguage": "en",
+ "strings": {
+  "CFBundleDisplayName": {
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sahra"
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سهرة"
+     }
+    }
+   }
+  },
+  "NSLocalNetworkUsageDescription": {
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sahra plays videos from addresses on your own network when you open one."
+     }
+    },
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تشغّل سهرة الفيديوهات من عناوين على شبكتك عندما تفتح واحدًا منها."
+     }
+    }
+   }
+  }
+ },
+ "version": "1.0"
+}
