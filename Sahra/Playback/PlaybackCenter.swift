@@ -567,8 +567,8 @@ final class PlaybackCenter {
             return
         }
         guard let since = stuckSince else { return stuckSince = .now }
-        // The first push costs nothing, so it comes early.
-        guard ContinuousClock.now - since > .seconds(nudges == 0 ? 1.2 : 3), nudges < 3 else { return }
+        // An engine that says it is filling its buffer gets time. One that claims to play does not need it.
+        guard ContinuousClock.now - since > .seconds(phase == .buffering ? 6 : nudges == 0 ? 1.2 : 3), nudges < 3 else { return }
         stuckSince = nil
         nudges += 1
         metrics.nudges += 1
