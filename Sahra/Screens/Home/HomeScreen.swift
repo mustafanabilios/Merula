@@ -212,7 +212,8 @@ struct Shelf: View {
                 LazyHStack(alignment: .top, spacing: 14) {
                     ForEach(items) { item in
                         MediaCell(item: item) { player.play(item, among: style == .resume ? [] : Self.neighbours(of: item, in: items)) }
-                            .frame(width: min(width, 320))
+                            // Covers are square, and as high as the films next to them.
+                            .frame(width: min(width, 320) * (item.isAudio ? 9 / 16 : 1))
                     }
                 }
                 .scrollTargetLayout()

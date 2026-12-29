@@ -115,7 +115,7 @@ struct PlayerScreen: View {
             levels.restoreBrightness()
             AppDelegate.hold(.allButUpsideDown, in: UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         }
-        .onChange(of: player.phase) { _, phase in if phase == .paused || phase == .ended { interface.keep() } else if phase == .playing { interface.reveal() } }
+        .onChange(of: player.phase) { _, phase in if phase == .paused || phase == .ended { interface.keep() } else if phase == .playing, interface.showsControls { interface.reveal() } }
         .onChange(of: player.item?.id) { interface.panel = nil }
         .accessibilityAction(.escape) { player.closePlayer() }
         .accessibilityAction(.magicTap) { player.togglePlayPause() }

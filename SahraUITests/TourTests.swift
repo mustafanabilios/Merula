@@ -104,7 +104,7 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(app.buttons["resume"].firstMatch.waitForExistence(timeout: 90))
         sleep(3)
         snap("\(device)-10-home-light")
-        if device == "iphone" { app.tabBars.buttons["Library"].tap() } else { app.buttons["All"].firstMatch.tap() }
+        if device == "iphone" { app.tabBars.buttons["Library"].tap() } else { app.buttons["Library"].firstMatch.tap() }
         sleep(2)
         snap("\(device)-11-library")
         let song = app.buttons["item.After Midnight.mp3"].firstMatch
@@ -158,7 +158,8 @@ final class TourTests: XCTestCase {
         if !film.isHittable { app.swipeUp() }
         film.tap()
         XCTAssertTrue(app.buttons["player.playPause"].firstMatch.waitForExistence(timeout: 30))
-        sleep(6)
+        // The sample shows one picture a second, so its first one takes a while.
+        sleep(15)
         app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.22)).tap()
         sleep(1)
         snap("\(device)-20-film-with-subtitles")
@@ -168,7 +169,7 @@ final class TourTests: XCTestCase {
     /// The tests in SahraTests listen to the clock. This one looks: MKV and WebM have to put a moving picture on the screen.
     @MainActor func testTheOtherEngineShowsAPicture() throws {
         let clips = try XCTUnwrap(Bundle(for: TourTests.self).url(forResource: "Clips", withExtension: nil))
-        for (index, name) in ["Clip One.mkv", "Clip Two.webm"].enumerated() {
+        for (index, name) in ["Clip One.mkv", "Clip Two.webm", "Clip Three.mkv"].enumerated() {
             app = XCUIApplication()
             app.launchArguments = ["-SahraTemporaryLibrary", "-SahraSamples", clips.path, "-AppleLanguages", "(en)", "-SahraAppearance", "dark"]
             app.launch()
@@ -178,7 +179,7 @@ final class TourTests: XCTestCase {
             film.tap()
             sleep(8)
             let first = middle()
-            snap("\(device)-2\(index + 1)-\(name.suffix(4).filter(\.isLetter))")
+            snap("\(device)-2\(index + 1)-clip")
             sleep(2)
             let second = middle()
             XCTAssertGreaterThan(first.max() ?? 0, 60, "\(name) stays black")
