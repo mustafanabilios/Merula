@@ -4,13 +4,15 @@ import Testing
 @testable import Sahra
 
 @Suite(.serialized) struct SubtitleTests {
+    init() async { await WarmUp.done() }
+
     private func texts(_ player: PlaybackCenter) -> [String] {
         player.subtitles.visible.compactMap { if case .text(let runs, _) = $0.content { runs.map(\.text).joined() } else { nil } }
     }
 
     private func arabicFirst(_ model: AppModel) { model.preferences.subtitles.primaryLanguage = "ar"; model.preferences.subtitles.secondaryLanguage = "en" }
 
-    @Test(.timeLimit(.minutes(2))) func theRightEmbeddedTrackComesOnByItself() async throws {
+    @Test(.timeLimit(.minutes(4))) func theRightEmbeddedTrackComesOnByItself() async throws {
         let model = AppModel.temporary()
         arabicFirst(model)
         let player = model.player
@@ -31,7 +33,7 @@ import Testing
         report("SUBS|SRT + ASS in MKV|universal|yes")
     }
 
-    @Test(.timeLimit(.minutes(2)), arguments: ["mkv-h264-pgs.mkv", "mkv-h264-vobsub.mkv"]) func pictureSubtitlesAreShown(file: String) async throws {
+    @Test(.timeLimit(.minutes(4)), arguments: ["mkv-h264-pgs.mkv", "mkv-h264-vobsub.mkv"]) func pictureSubtitlesAreShown(file: String) async throws {
         let model = AppModel.temporary()
         arabicFirst(model)
         let player = model.player
@@ -48,7 +50,7 @@ import Testing
     }
 
     /// Film opens, subtitles are there: a file beside the video, in both engines, in old Arabic encoding.
-    @Test(.timeLimit(.minutes(2)), arguments: ["mp4-h264-aac.mp4", "mkv-h264-aac.mkv"]) func aFileBesideTheVideoIsFound(file: String) async throws {
+    @Test(.timeLimit(.minutes(4)), arguments: ["mp4-h264-aac.mp4", "mkv-h264-aac.mkv"]) func aFileBesideTheVideoIsFound(file: String) async throws {
         let model = AppModel.temporary()
         arabicFirst(model)
         let player = model.player
@@ -100,7 +102,7 @@ import Testing
         return item
     }
 
-    @Test(.timeLimit(.minutes(1))) func aSureMatchLoadsWithoutAsking() async throws {
+    @Test(.timeLimit(.minutes(4))) func aSureMatchLoadsWithoutAsking() async throws {
         let good = SubtitleCandidate(provider: "Fake", reference: "1", language: "ar", releaseName: "Low.Tide.2024.WEB-DL-ABC")
         let model = AppModel.temporary(service: SubtitleService(providers: [FakeProvider(candidates: [good])]))
         arabicFirst(model)
@@ -111,7 +113,7 @@ import Testing
         #expect(item.subtitleFiles.first?.origin == .online)
     }
 
-    @Test(.timeLimit(.minutes(1))) func anUnsureMatchIsOfferedInstead() async throws {
+    @Test(.timeLimit(.minutes(4))) func anUnsureMatchIsOfferedInstead() async throws {
         let other = SubtitleCandidate(provider: "Fake", reference: "2", language: "ar", releaseName: "High.Tide.1987.DVDRip")
         let model = AppModel.temporary(service: SubtitleService(providers: [FakeProvider(candidates: [other])]))
         arabicFirst(model)

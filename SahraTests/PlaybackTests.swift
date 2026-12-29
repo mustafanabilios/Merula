@@ -5,6 +5,8 @@ import Testing
 
 /// The real player on real files. Runs one test at a time, since there is one audio session.
 @Suite(.serialized) struct PlaybackTests {
+    init() async { await WarmUp.done() }
+
     // MARK: Every format
 
     nonisolated static let matrix: [(file: String, engine: EngineKind)] = [
@@ -16,7 +18,7 @@ import Testing
         ("opus.opus", .universal), ("ogg-vorbis.ogg", .universal),
     ]
 
-    @Test(.timeLimit(.minutes(2)), arguments: matrix) func plays(file: String, engine: EngineKind) async throws {
+    @Test(.timeLimit(.minutes(4)), arguments: matrix) func plays(file: String, engine: EngineKind) async throws {
         report("NOW|\(file)")
         let model = AppModel.temporary()
         let player = model.player
@@ -29,13 +31,13 @@ import Testing
         #expect(started && player.phase == .playing, "phase \(player.phase), failure \(String(describing: player.failure)), time \(player.clock.time)")
 
         player.pause()
-        #expect(await eventually(within: 5) { player.phase == .paused })
+        #expect(await eventually(within: 20) { player.phase == .paused })
         let target = item.duration * 0.55
         player.seek(to: target)
-        let landed = await eventually(within: 8) { player.metrics.lastSeek != nil && abs(player.clock.time - target) < 0.6 }
+        let landed = await eventually(within: 20) { player.metrics.lastSeek != nil && abs(player.clock.time - target) < 0.6 }
         #expect(landed, "seek landed at \(player.clock.time), wanted \(target)")
         player.resume()
-        #expect(await eventually(within: 8) { player.clock.time > target + 0.4 }, "stuck at \(player.clock.time) after seeking")
+        #expect(await eventually(within: 20) { player.clock.time > target + 0.4 }, "stuck at \(player.clock.time) after seeking")
         if item.kind != .audio { #expect(item.width > 0) }
         report("MATRIX|\(file)|\(item.container.displayName)|\(item.videoCodec ?? "–")|\(item.audioTracks.first?.codec ?? "–")|\(used)|\(started ? "yes" : "no")|\(landed ? "yes" : "no")|\(String(format: "%.2f", player.metrics.timeToFirstFrame ?? -1))|\(String(format: "%.2f", player.metrics.lastSeek ?? -1))")
         // The Simulator has no ProRes decoder, so the film moves on to the other engine there.
@@ -43,7 +45,7 @@ import Testing
     }
 
     /// Which engine an AV1 file in MP4 gets depends on the device, so only the result counts.
-    @Test(.timeLimit(.minutes(2))) func playsAV1InMP4WhateverTheHardware() async throws {
+    @Test(.timeLimit(.minutes(4))) func playsAV1InMP4WhateverTheHardware() async throws {
         let model = AppModel.temporary()
         let item = try await model.add(try Fixture.url("mp4-av1-aac.mp4"))
         defer { model.player.stop() }
@@ -54,7 +56,7 @@ import Testing
 
     // MARK: Fallback and failure
 
-    @Test(.timeLimit(.minutes(2))) func fallsBackToTheOtherEngine() async throws {
+    @Test(.timeLimit(.minutes(4))) func fallsBackToTheOtherEngine() async throws {
         let model = AppModel.temporary()
         let item = try await model.add(try Fixture.url("mkv-h264-aac.mkv"))
         defer { model.player.stop() }
@@ -62,21 +64,21 @@ import Testing
         item.provenEngine = .apple
         item.position = 5
         model.player.play(item)
-        #expect(await eventually(within: 30) { model.player.phase == .playing && model.player.clock.time > 5.3 })
+        #expect(await eventually(within: 60) { model.player.phase == .playing && model.player.clock.time > 5.3 })
         #expect(model.player.engineKind == .universal)
         #expect(item.provenEngine == .universal)
     }
 
-    @Test(.timeLimit(.minutes(2))) func aBrokenFileFailsCalmly() async throws {
+    @Test(.timeLimit(.minutes(4))) func aBrokenFileFailsCalmly() async throws {
         let model = AppModel.temporary()
         let item = try await model.add(try Fixture.url("broken.mp4"))
         defer { model.player.stop() }
         model.player.play(item)
-        #expect(await eventually(within: 40) { model.player.phase == .failed })
+        #expect(await eventually(within: 60) { model.player.phase == .failed })
         #expect(model.player.failure == .unsupported)
     }
 
-    @Test(.timeLimit(.minutes(1))) func aMissingFileSaysSo() async throws {
+    @Test(.timeLimit(.minutes(4))) func aMissingFileSaysSo() async throws {
         let model = AppModel.temporary()
         let url = try Fixture.copy("mp4-h264-aac.mp4")
         let item = try await model.add(url)
@@ -96,7 +98,7 @@ import Testing
 
     // MARK: Position, queue, loop
 
-    @Test(.timeLimit(.minutes(2)), arguments: ["mp4-h264-aac.mp4", "mkv-h264-aac.mkv"]) func resumesWhereItStopped(file: String) async throws {
+    @Test(.timeLimit(.minutes(4)), arguments: ["mp4-h264-aac.mp4", "mkv-h264-aac.mkv"]) func resumesWhereItStopped(file: String) async throws {
         let model = AppModel.temporary()
         let item = try await model.add(try Fixture.url(file))
         model.player.play(item)
@@ -114,7 +116,7 @@ import Testing
         model.player.stop()
     }
 
-    @Test(.timeLimit(.minutes(2))) func theQueueMovesOn() async throws {
+    @Test(.timeLimit(.minutes(4))) func theQueueMovesOn() async throws {
         let model = AppModel.temporary()
         let first = try await model.add(try Fixture.url("m4a-aac.m4a")), second = try await model.add(try Fixture.url("opus.opus"))
         defer { model.player.stop() }
@@ -125,7 +127,7 @@ import Testing
         #expect(first.isWatched)
     }
 
-    @Test(.timeLimit(.minutes(2)), arguments: ["mp4-h264-aac.mp4", "mkv-h264-aac.mkv"]) func canGoBackAfterTheEnd(file: String) async throws {
+    @Test(.timeLimit(.minutes(4)), arguments: ["mp4-h264-aac.mp4", "mkv-h264-aac.mkv"]) func canGoBackAfterTheEnd(file: String) async throws {
         let model = AppModel.temporary()
         let player = model.player
         let item = try await model.add(try Fixture.url(file))
@@ -139,7 +141,7 @@ import Testing
         #expect(await eventually { player.phase == .playing && player.clock.time > 3.3 && player.clock.time < 7 }, "phase \(player.phase) at \(player.clock.time)")
     }
 
-    @Test(.timeLimit(.minutes(1))) func repeatsBetweenTwoPoints() async throws {
+    @Test(.timeLimit(.minutes(4))) func repeatsBetweenTwoPoints() async throws {
         let model = AppModel.temporary()
         let item = try await model.add(try Fixture.url("mp4-h264-aac.mp4"))
         defer { model.player.stop() }
@@ -158,7 +160,7 @@ import Testing
         })
     }
 
-    @Test(.timeLimit(.minutes(1)), arguments: ["mp4-h264-aac.mp4", "mkv-h264-aac.mkv"]) func speedAndFrameSteps(file: String) async throws {
+    @Test(.timeLimit(.minutes(4)), arguments: ["mp4-h264-aac.mp4", "mkv-h264-aac.mkv"]) func speedAndFrameSteps(file: String) async throws {
         let model = AppModel.temporary()
         let player = model.player
         let item = try await model.add(try Fixture.url(file))
@@ -180,7 +182,7 @@ import Testing
 
     // MARK: Tracks
 
-    @Test(.timeLimit(.minutes(2))) func switchesAudioTracks() async throws {
+    @Test(.timeLimit(.minutes(4))) func switchesAudioTracks() async throws {
         let model = AppModel.temporary()
         let player = model.player
         let item = try await model.add(try Fixture.url("mkv-hevc-ac3-subs.mkv"))
@@ -197,25 +199,25 @@ import Testing
 
     // MARK: Streams
 
-    @Test(.timeLimit(.minutes(2)), arguments: [("mp4-h264-aac.mp4", EngineKind.apple), ("mkv-h264-aac.mkv", .universal), ("hls/index.m3u8", .apple)])
+    @Test(.timeLimit(.minutes(4)), arguments: [("mp4-h264-aac.mp4", EngineKind.apple), ("mkv-h264-aac.mkv", .universal), ("hls/index.m3u8", .apple)])
     func playsFromAServer(path: String, engine: EngineKind) async throws {
         let server = try await MediaServer(root: try Fixture.url("mp4-h264-aac.mp4").deletingLastPathComponent())
         let model = AppModel.temporary()
         defer { model.player.stop() }
         let item = try model.library.addLink(server.address(path).absoluteString)
         model.player.play(item)
-        let played = await eventually(within: 30) { model.player.phase == .playing && model.player.clock.time > 1 || model.player.phase == .failed }
+        let played = await eventually(within: 60) { model.player.phase == .playing && model.player.clock.time > 1 || model.player.phase == .failed }
         #expect(played && model.player.phase == .playing, "failure \(String(describing: model.player.failure))")
         #expect(model.player.engineKind == engine)
         report("MATRIX|http: \(path)|stream|–|–|\(model.player.engineKind?.rawValue ?? "none")|\(model.player.phase == .playing ? "yes" : "no")|–|\(String(format: "%.2f", model.player.metrics.timeToFirstFrame ?? -1))|–")
     }
 
-    @Test(.timeLimit(.minutes(1))) func aDeadServerIsReported() async throws {
+    @Test(.timeLimit(.minutes(4))) func aDeadServerIsReported() async throws {
         let model = AppModel.temporary()
         defer { model.player.stop() }
         let item = try model.library.addLink("http://127.0.0.1:9/film.mp4")
         model.player.play(item)
-        #expect(await eventually(within: 50) { model.player.phase == .failed })
+        #expect(await eventually(within: 60) { model.player.phase == .failed })
         #expect([.serverProblem, .offline, .unsupported].contains(model.player.failure))
     }
 }

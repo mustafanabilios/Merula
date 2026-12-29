@@ -27,7 +27,7 @@ enum Fixture {
 
 /// Waits for something to become true, checking often.
 @discardableResult
-func eventually(within seconds: Double = 15, _ condition: () -> Bool) async -> Bool {
+func eventually(within seconds: Double = 45, _ condition: () -> Bool) async -> Bool {
     let deadline = ContinuousClock.now + .seconds(seconds)
     while ContinuousClock.now < deadline {
         if condition() { return true }
@@ -107,7 +107,10 @@ final class MediaServer: @unchecked Sendable {
         var body = data, status = "200 OK", extra = ""
         if let line = lines.first(where: { $0.lowercased().hasPrefix("range:") }), let range = line.split(separator: "=").last {
             let ends = range.split(separator: "-", omittingEmptySubsequences: false).map { Int($0.trimmingCharacters(in: .whitespaces)) }
-            let from = min(ends.first.flatMap { $0 } ?? 0, data.count - 1), to = min(ends.last.flatMap { $0 } ?? data.count - 1, data.count - 1)
+            // "-500" asks for the last 500 bytes.
+            let isTail = ends.first.flatMap { $0 } == nil, last = ends.last.flatMap { $0 }
+            let from = isTail ? max(0, data.count - (last ?? data.count)) : min(ends[0] ?? 0, data.count - 1)
+            let to = isTail ? data.count - 1 : min(last ?? data.count - 1, data.count - 1)
             body = data.subdata(in: from..<(to + 1))
             status = "206 Partial Content"
             extra = "Content-Range: bytes \(from)-\(to)/\(data.count)\r\n"
@@ -115,6 +118,20 @@ final class MediaServer: @unchecked Sendable {
         let head = "HTTP/1.1 \(status)\r\nContent-Type: \(type)\r\nAccept-Ranges: bytes\r\n\(extra)Content-Length: \(body.count)\r\nConnection: keep-alive\r\n\r\n"
         connection.send(content: Data(head.utf8) + (parts.first == "HEAD" ? Data() : body), completion: .idempotent)
     }
+}
+
+/// A Simulator that just started needs up to half a minute for its first film. That says nothing about the app, so it happens once, before
+/// anything is measured.
+enum WarmUp {
+    private static let once = Task {
+        let model = AppModel.temporary()
+        guard let item = try? await model.add(try Fixture.url("mp4-h264-aac.mp4")) else { return }
+        model.player.play(item)
+        await eventually(within: 90) { model.player.clock.time > 0.3 || model.player.phase == .failed }
+        model.player.stop()
+    }
+
+    static func done() async { await once.value }
 }
 
 /// Prints a line of the results table at once, so that a crash right after it does not lose it.

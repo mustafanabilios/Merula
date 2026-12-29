@@ -8,12 +8,13 @@ final class TourTests: XCTestCase {
 
     @MainActor private func launch(language: String = "en", dark: Bool = true, extra: [String] = []) throws {
         let samples = try XCTUnwrap(Bundle(for: TourTests.self).url(forResource: "Samples", withExtension: nil))
-        XCUIDevice.shared.orientation = .portrait
         app = XCUIApplication()
         app.launchArguments = ["-SahraTemporaryLibrary", "-SahraSamples", samples.path, "-AppleLanguages", "(\(language))",
                                "-AppleLocale", language == "ar" ? "ar" : "en_US",
                                "-SahraKeepsControls", "-SahraAppearance", dark ? "dark" : "light"] + extra
         app.launch()
+        // Has no effect without an app on screen.
+        XCUIDevice.shared.orientation = .portrait
     }
 
     @MainActor private func snap(_ name: String) {
@@ -27,10 +28,11 @@ final class TourTests: XCTestCase {
     @MainActor private var device: String { UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone" }
 
     @MainActor func testFirstVisit() throws {
-        XCUIDevice.shared.orientation = .portrait
         app = XCUIApplication()
         app.launchArguments = ["-SahraTemporaryLibrary", "-AppleLanguages", "(en)", "-SahraAppearance", "dark"]
         app.launch()
+        // Has no effect without an app on screen.
+        XCUIDevice.shared.orientation = .portrait
         XCTAssertTrue(app.staticTexts["What are we watching tonight?"].waitForExistence(timeout: 20))
         sleep(2)
         snap("\(device)-01-first-visit")
@@ -135,6 +137,7 @@ final class TourTests: XCTestCase {
         snap("\(device)-16-arabic-home")
         resume.tap()
         XCTAssertTrue(app.buttons["player.playPause"].firstMatch.waitForExistence(timeout: 20))
+        sleep(3)
         snap("\(device)-17-arabic-controls")
         app.buttons["player.subtitles"].firstMatch.tap()
         XCTAssertTrue(app.buttons["panel.close"].firstMatch.waitForExistence(timeout: 10))
