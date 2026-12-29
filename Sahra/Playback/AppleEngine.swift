@@ -24,7 +24,6 @@ final class AppleEngine: NSObject, PlaybackEngine {
     private var audioGroup: AVMediaSelectionGroup?
     private var subtitleGroup: AVMediaSelectionGroup?
     private var fallbackAudio: [EngineTrack] = []
-    private var generator: AVAssetImageGenerator?
 
     private let captionOutput = AVPlayerItemLegibleOutput()
     private lazy var captionReceiver = CaptionReceiver()
@@ -254,15 +253,16 @@ final class AppleEngine: NSObject, PlaybackEngine {
 
     func thumbnail(at time: Double) async -> CGImage? {
         guard let asset, asset.url.isFileURL else { return nil }
-        let generator = generator ?? {
-            let new = AVAssetImageGenerator(asset: asset)
-            new.appliesPreferredTrackTransform = true
-            new.maximumSize = CGSize(width: 360, height: 360)
-            new.requestedTimeToleranceBefore = CMTime(seconds: 2, preferredTimescale: 600)
-            new.requestedTimeToleranceAfter = CMTime(seconds: 2, preferredTimescale: 600)
-            return new
-        }()
-        self.generator = generator
+        return await Self.still(from: asset, at: time)
+    }
+
+    @concurrent
+    private nonisolated static func still(from asset: AVURLAsset, at time: Double) async -> CGImage? {
+        let generator = AVAssetImageGenerator(asset: asset)
+        generator.appliesPreferredTrackTransform = true
+        generator.maximumSize = CGSize(width: 360, height: 360)
+        generator.requestedTimeToleranceBefore = CMTime(seconds: 2, preferredTimescale: 600)
+        generator.requestedTimeToleranceAfter = CMTime(seconds: 2, preferredTimescale: 600)
         return try? await generator.image(at: CMTime(seconds: time, preferredTimescale: 600)).image
     }
 
@@ -275,8 +275,6 @@ final class AppleEngine: NSObject, PlaybackEngine {
 
     func unload() {
         itemObservers.removeAll()
-        generator?.cancelAllCGImageGeneration()
-        generator = nil
         item?.remove(captionOutput)
         player.pause()
         player.replaceCurrentItem(with: nil)
@@ -332,6 +330,7 @@ final class PlayerLayerView: UIView {
 }
 
 /// Collects the captions AVFoundation reads out of a file, a few seconds ahead of time.
+@MainActor
 private final class CaptionReceiver: NSObject, AVPlayerItemLegibleOutputPushDelegate {
     private struct Entry { let time: Double; let runs: [CaptionRun] }
     private var entries: [Entry] = []
@@ -345,7 +344,7 @@ private final class CaptionReceiver: NSObject, AVPlayerItemLegibleOutputPushDele
                                  content: .text(runs: entries[index].runs, placement: nil))]
     }
 
-    func legibleOutput(_ output: AVPlayerItemLegibleOutput, didOutputAttributedStrings strings: [NSAttributedString],
+    nonisolated func legibleOutput(_ output: AVPlayerItemLegibleOutput, didOutputAttributedStrings strings: [NSAttributedString],
                        nativeSampleBuffers: [Any], forItemTime itemTime: CMTime) {
         guard let time = itemTime.seconds.finite else { return }
         var runs: [CaptionRun] = []
@@ -357,6 +356,12 @@ private final class CaptionReceiver: NSObject, AVPlayerItemLegibleOutputPushDele
                                        italic: isOn(kCMTextMarkupAttribute_ItalicStyle), underline: isOn(kCMTextMarkupAttribute_UnderlineStyle)))
             }
         }
+        let found = runs
+        // The output was given the main queue.
+        MainActor.assumeIsolated { add(found, at: time) }
+    }
+
+    private func add(_ runs: [CaptionRun], at time: Double) {
         entries.removeAll { $0.time >= time }
         entries.append(Entry(time: time, runs: runs))
         if entries.count > 60 { entries.removeFirst(20) }
