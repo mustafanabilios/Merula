@@ -1,0 +1,28 @@
+name: App Store page
+# Fills the draft of the App Store page from the folder store. It never submits anything for review.
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { description: "check only reads. fill writes the draft.", type: choice, options: [check, fill], default: check }
+concurrency:
+  group: store
+permissions:
+  contents: read
+jobs:
+  page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Page
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          BACKUP: ${{ runner.temp }}/before.json
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv" && "$RUNNER_TEMP/venv/bin/pip" install -q pyjwt cryptography
+          "$RUNNER_TEMP/venv/bin/python" -u scripts/store.py "${{ inputs.mode }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: texts-before, path: "${{ runner.temp }}/before.json", if-no-files-found: ignore }
