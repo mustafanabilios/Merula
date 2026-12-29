@@ -36,14 +36,20 @@ final class StoreTests: XCTestCase {
                                "-SahraStore", "-SahraAppearance", dark ? "dark" : "light"] + extra
         app.launch()
         XCUIDevice.shared.orientation = .portrait
+        isWide = false
         XCTAssertTrue(app.buttons["resume"].firstMatch.waitForExistence(timeout: 120))
         sleep(5)
     }
 
+    private var device: String {
+        let name = ProcessInfo.processInfo.environment["SIMULATOR_DEVICE_NAME"] ?? ""
+        return name.contains("iPad") ? "ipad" : name.contains("Duo") ? "duo" : "iphone"
+    }
+    @MainActor private var isWide = false
+
     @MainActor private func snap(_ name: String, _ language: String) {
         let picture = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        let device = (ProcessInfo.processInfo.environment["SIMULATOR_DEVICE_NAME"] ?? "").contains("iPad") ? "ipad" : (ProcessInfo.processInfo.environment["SIMULATOR_DEVICE_NAME"] ?? "").contains("Duo") ? "duo" : "iphone"
-        picture.name = "store-\(device)-\(language)-\(name)" + (XCUIDevice.shared.orientation.isLandscape ? "-wide" : "")
+        picture.name = "store-\(device)-\(language)-\(name)" + (isWide ? "-wide" : "")
         picture.lifetime = .keepAlways
         add(picture)
     }
@@ -62,6 +68,24 @@ final class StoreTests: XCTestCase {
         usleep(400_000)
     }
 
+    /// Controls hide by themselves, so a button may have to be called back first.
+    @MainActor private func press(_ id: String) {
+        let button = app.buttons[id].firstMatch
+        for _ in 0..<4 {
+            if button.exists, button.isHittable { return button.tap() }
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25)).tap()
+            _ = button.waitForExistence(timeout: 4)
+        }
+        button.tap()
+    }
+
+    /// The Simulator turns iPhone Duo only by hand, so there the player's own button does it.
+    @MainActor private func turn(wide: Bool) {
+        if device == "duo" { press("player.rotate") } else { XCUIDevice.shared.orientation = wide ? .landscapeLeft : .portrait }
+        isWide = wide
+        sleep(3)
+    }
+
     @MainActor private func openFilm(_ title: String) {
         let film = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "item." + title)).firstMatch
         for _ in 0..<4 where !film.isHittable { app.swipeUp() }
@@ -75,34 +99,30 @@ final class StoreTests: XCTestCase {
         snap("home", language)
         app.buttons["resume"].firstMatch.tap()
         XCTAssertTrue(app.buttons["player.playPause"].firstMatch.waitForExistence(timeout: 30))
-        XCUIDevice.shared.orientation = .landscapeLeft
-        sleep(3)
+        turn(wide: true)
         calm()
         snap("film", language)
         reveal()
         snap("controls", language)
-        app.buttons["player.subtitles"].firstMatch.tap()
+        press("player.subtitles")
         _ = app.buttons["panel.close"].firstMatch.waitForExistence(timeout: 10)
         sleep(1)
         snap("subtitles", language)
         app.buttons["panel.close"].firstMatch.tap()
-        XCUIDevice.shared.orientation = .portrait
-        sleep(2)
+        turn(wide: false)
+        calm()
         reveal()
         snap("upright", language)
-        app.buttons["player.close"].firstMatch.tap()
+        press("player.close")
         sleep(2)
         let others = isArabic ? ["القافلة", "أضواء الميناء S01E02"] : ["Caravan", "Harbour.Lights.S01E02"]
         for index in others.indices {
             openFilm(others[index])
-            XCUIDevice.shared.orientation = .landscapeLeft
-            sleep(3)
+            turn(wide: true)
             calm()
             snap("film-\(index + 2)", language)
-            XCUIDevice.shared.orientation = .portrait
-            sleep(1)
-            reveal()
-            app.buttons["player.close"].firstMatch.tap()
+            turn(wide: false)
+            press("player.close")
             sleep(2)
         }
         app.terminate()

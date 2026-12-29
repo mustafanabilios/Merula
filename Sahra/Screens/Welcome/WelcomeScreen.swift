@@ -67,7 +67,6 @@ struct WelcomeScreen: View {
             // That page explained it, and the switch on it was left on or turned off.
             if old == .subtitles { preferences.subtitles.knowsAboutOnline = true }
         }
-        .accessibilityIdentifier("welcome")
     }
 
     @ViewBuilder private func view(of shown: Page, isWide: Bool) -> some View {
@@ -190,7 +189,9 @@ private struct FormatsArt: View {
                 let wave = sin(Double(index) * 2.4) * size.height * 0.30
                 let place = CGPoint(x: Curve.mix(size.width + 60, mouth.x, way), y: mouth.y + wave * pow(1 - progress, 0.8))
                 let scale = progress > 0.8 ? 1 - Curve.part(progress, 0.8, 1) * 0.72 : 1
-                chip(Self.names[index % Self.names.count], at: place, scale: scale, opacity: 1 - Curve.part(progress, 0.93, 1), in: context)
+                // They come out of thin air, so nothing looks cut off where the page ends before the screen does.
+                let near = Curve.part(size.width - place.x, 34, 90)
+                chip(Self.names[index % Self.names.count], at: place, scale: scale, opacity: near * (1 - Curve.part(progress, 0.93, 1)), in: context)
             }
             var bird = context
             bird.translateBy(x: head.x, y: head.y)

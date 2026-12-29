@@ -167,6 +167,7 @@ private struct RotateButton: View {
             let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first { $0.activationState == .foregroundActive }
             AppDelegate.hold(isHeld ? .landscape : .allButUpsideDown, in: scene)
         }
+        .accessibilityIdentifier("player.rotate")
     }
 }
 
