@@ -10,7 +10,7 @@ clean() { sed "s#$PWD/##g"; }
 for STEP in $STEPS; do case $STEP in
 core) swift test --package-path Packages/SahraCore > "$OUT/core.txt" 2>&1; echo "core $?" >> "$OUT/status.txt";;
 build)
-  xcodebuild build-for-testing $P -destination "generic/platform=iOS Simulator" -clonedSourcePackagesDirPath $SPM ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO "${FLAGS[@]}" > $HOME/build.log 2>&1
+  xcodebuild build-for-testing $P -destination "generic/platform=iOS Simulator" -clonedSourcePackagesDirPath $SPM ARCHS=$(uname -m) COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO "${FLAGS[@]}" > $HOME/build.log 2>&1
   R=$?; echo "build $R" >> "$OUT/status.txt"
   { grep -E "error:" $HOME/build.log | grep -v "^ *|" | clean | sort -u | head -150; echo ---; grep -E "$PWD/.*warning:" $HOME/build.log | clean | sort -u | head -80; echo ---; tail -4 $HOME/build.log; } > "$OUT/build.txt"
   [ $R = 0 ] || break;;

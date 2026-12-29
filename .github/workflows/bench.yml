@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       minutes: { description: "Longest session", default: "170" }
-      runner: { description: "xcode-27 or macos-26", default: "xcode-27" }
+      runner: { description: "macos-26-intel or macos-15-intel: the Apple silicon ones have no capacity", default: "macos-26-intel" }
 concurrency:
   group: bench-${{ inputs.runner }}
   cancel-in-progress: false
@@ -20,7 +20,8 @@ jobs:
       - name: Work
         env: { TOKEN: "${{ github.token }}" }
         run: |
-          for X in 27.2 26.6; do [ -d /Applications/Xcode_$X.app ] && sudo xcode-select -s /Applications/Xcode_$X.app && break; done; xcodebuild -version
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_2[67]*.app | grep -vi beta | sort -V | tail -1)"; xcodebuild -version; uname -m; sysctl -n hw.ncpu hw.memsize
+          xcrun simctl list devices available | grep -E "^--|iPhone 17 |iPad Pro 11" | head -20
           URL="https://x-access-token:$TOKEN@github.com/${{ github.repository }}"
           END=$((SECONDS + ${{ inputs.minutes }} * 60)); LAST=; IDLE=$SECONDS
           while [ $SECONDS -lt $END ] && [ $((SECONDS - IDLE)) -lt 2400 ]; do
