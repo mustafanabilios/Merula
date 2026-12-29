@@ -123,6 +123,7 @@ nonisolated enum LaunchOptions {
     static var sampleFolder: String? { value("-SahraSamples") }
     /// "light" or "dark", for screenshots.
     static var appearance: AppAppearance? { value("-SahraAppearance").flatMap(AppAppearance.init) }
+    static var isForStore: Bool { arguments.contains("-SahraStore") }
     /// Slow test machines need more than a few seconds to find a button.
     static var keepsControls: Bool { arguments.contains("-SahraKeepsControls") }
     static var temporaryDefaults: UserDefaults {

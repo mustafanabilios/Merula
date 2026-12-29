@@ -16,6 +16,9 @@ for manifest in glob.glob("shots-*/manifest.json"):
         for shot in test.get("attachments", []):
             name = re.sub(r"_\d+_[0-9A-F-]{36}\.\w+$", "", shot.get("suggestedHumanReadableName", shot["exportedFileName"]))
             source = os.path.join(folder, shot["exportedFileName"])
-            if source.lower().endswith((".png", ".heic", ".jpg", ".jpeg")) and re.match(r"(iphone|ipad)-", name):
+            if source.lower().endswith((".png", ".heic", ".jpg", ".jpeg")) and name.startswith("store-"):
+                # Raw material for the App Store pictures: every pixel counts.
+                subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "93", *turn(name, source), source, "--out", f"shots/{name}.jpg"], capture_output=True)
+            elif source.lower().endswith((".png", ".heic", ".jpg", ".jpeg")) and re.match(r"(iphone|ipad)-", name):
                 subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "80", "-Z", "1400", *turn(name, source), source, "--out", f"shots/{name}.jpg"], capture_output=True)
 print(sorted(os.listdir("shots")))

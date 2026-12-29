@@ -10,7 +10,7 @@ P="-project Sahra.xcodeproj -scheme Sahra -derivedDataPath $HOME/dd"
 udid() { xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for k in sorted((k for k in d if 'iOS' in k),reverse=True) for x in d[k] if x['name'].startswith(sys.argv[1])))" "$1"; }
 # tour name udid [prefix for the pictures]
 tour() {
-  xcrun simctl boot $2 2>/dev/null; xcrun simctl bootstatus $2 -b > /dev/null 2>&1; xcrun simctl status_bar $2 override --time 21:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+  xcrun simctl boot $2 2>/dev/null; xcrun simctl bootstatus $2 -b > /dev/null 2>&1; xcrun simctl status_bar $2 override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
   rm -rf $HOME/ui.xcresult shots-ui; xcodebuild test-without-building $P -destination "id=$2" -only-testing:${UI:-SahraUITests} -parallel-testing-enabled NO -resultBundlePath $HOME/ui.xcresult > $HOME/ui.log 2>&1
   echo "ui $1 $?" >> "$OUT/status.txt"; grep -E "error:|Test Case|TEST " $HOME/ui.log | clean | cut -c1-500 >> "$OUT/ui.txt"
   grep -q "Test Case" $HOME/ui.log || tail -c 6000 $HOME/ui.log >> "$OUT/ui.txt"
@@ -35,7 +35,11 @@ unit)
   find $HOME/Library/Logs/DiagnosticReports $HOME/Library/Logs/CrashReporter -name "Sahra*" -mmin -20 -exec cp {} "$OUT/" \; 2>/dev/null;;
 ui)
   IFS=, read -ra NAMES <<< "$DEVICES"
-  for N in "${NAMES[@]}"; do tour "$N" "$(udid "$N")"; done;;
+  for N in "${NAMES[@]}"; do UI=${UI:-SahraUITests/TourTests} tour "$N" "$(udid "$N")"; done;;
+store)
+  # Pictures for the App Store page.
+  IFS=, read -ra NAMES <<< "$DEVICES"
+  for N in "${NAMES[@]}"; do UI=${STORE:-SahraUITests/StoreTests} tour "$N" "$(udid "$N")"; done;;
 ios18)
   # The oldest system Sahra supports.
   xcrun simctl list runtimes | grep -q "iOS 18" || xcodebuild -downloadPlatform iOS -buildVersion 18.6 > $HOME/platform.log 2>&1 || tail -5 $HOME/platform.log > "$OUT/platform.txt"
