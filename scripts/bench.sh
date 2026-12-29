@@ -41,7 +41,17 @@ ios18)
   xcrun simctl list runtimes | grep -q "iOS 18" || xcodebuild -downloadPlatform iOS -buildVersion 18.6 > $HOME/platform.log 2>&1 || tail -5 $HOME/platform.log > "$OUT/platform.txt"
   OLD=$(xcrun simctl list runtimes -j | python3 -c "import json,sys;print(next((r['identifier'] for r in json.load(sys.stdin)['runtimes'] if r['version'].startswith('18.') and r['isAvailable']),''))")
   xcrun simctl list runtimes > "$OUT/runtimes.txt"
-  [ -n "$OLD" ] && tour "iOS 18" "$(xcrun simctl create "Older iPhone" com.apple.CoreSimulator.SimDeviceType.iPhone-16 $OLD)" old- || echo "ios18 missing" >> "$OUT/status.txt";;
+  if [ -n "$OLD" ]; then
+    D=$(xcrun simctl list devices available | grep "Older iPhone" | grep -oE "[0-9A-F-]{36}" | head -1); [ -n "$D" ] || D=$(xcrun simctl create "Older iPhone" com.apple.CoreSimulator.SimDeviceType.iPhone-16 $OLD)
+    xcrun simctl boot $D 2>/dev/null; xcrun simctl bootstatus $D -b > /dev/null 2>&1; sleep 60
+    # First without the test tool, which can fail to start on a new Simulator: does the app open, and does it stay open?
+    APP=$(find $HOME -maxdepth 8 -path "*Debug-iphonesimulator/Sahra.app" -type d 2>/dev/null | head -1); CLIPS=$(find $HOME -maxdepth 12 -path "*SahraUITests.xctest/Samples" -type d 2>/dev/null | head -1)
+    { echo "app $APP"; echo "samples $CLIPS"; xcrun simctl install $D "$APP"; echo "install $?"
+      xcrun simctl launch $D com.mustafanabil.sahra -SahraTemporaryLibrary -SahraSamples "$CLIPS" -SahraAppearance dark -AppleLanguages "(ar)"; echo "launch $?"; sleep 60
+      xcrun simctl spawn $D launchctl list | grep -i sahra; echo "running $?"; } > "$OUT/plain.txt" 2>&1
+    xcrun simctl io $D screenshot --type=jpeg "$OUT/shots/old-plain.jpg" > /dev/null 2>&1; [ -z "$PUBLISH" ] || $PUBLISH "$OUT"
+    for TRY in 1 2 3; do tour "iOS 18" $D old-; grep -q "Test Case" $HOME/ui.log && break; done
+  else echo "ios18 missing" >> "$OUT/status.txt"; fi;;
 device)
   rm -rf $HOME/Sahra.xcarchive; scripts/archive.sh $HOME/Sahra.xcarchive CODE_SIGNING_ALLOWED=NO > "$OUT/device.txt" 2>&1
   echo "device $?" >> "$OUT/status.txt"; A=$HOME/Sahra.xcarchive/Products/Applications/Sahra.app
