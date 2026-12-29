@@ -38,6 +38,7 @@ struct RootView: View {
     }
 
     private func prepare() async {
+        library.restore(PlaybackCheckpoint.read())
         library.refresh()
         if let folder = LaunchOptions.sampleFolder { await Samples.load(from: folder, into: library) }
     }

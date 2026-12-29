@@ -97,6 +97,18 @@ import Testing
         #expect(Set(model.library.items().compactMap(\.episode)) == [1, 2])
     }
 
+    @Test func aCrashDoesNotLoseThePosition() async throws {
+        let model = AppModel.temporary()
+        let item = try await model.add(try Fixture.url("mp4-h264-aac.mp4"))
+        let name = "test-\(UUID())"
+        let store = try #require(UserDefaults(suiteName: name))
+        defer { store.removePersistentDomain(forName: name) }
+        PlaybackCheckpoint(id: item.id, position: 7.5, duration: 12, date: Date()).store(in: store)
+        model.library.restore(PlaybackCheckpoint.read(from: store))
+        #expect(item.position == 7.5)
+        #expect(item.isInProgress)
+    }
+
     @Test func settingsSurviveAnUpdateThatAddsNewOnes() throws {
         let name = "test-\(UUID())"
         let store = try #require(UserDefaults(suiteName: name))

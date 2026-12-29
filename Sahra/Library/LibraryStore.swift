@@ -60,6 +60,16 @@ final class LibraryStore {
         do { try context.save() } catch { Log.library.error("Saving failed: \(error.localizedDescription, privacy: .public)") }
     }
 
+    /// Applies the position of a session that never got to close properly.
+    func restore(_ checkpoint: PlaybackCheckpoint?) {
+        guard let checkpoint, let item = self.item(checkpoint.id), checkpoint.position > item.position || checkpoint.date > (item.lastPlayedAt ?? .distantPast) else { return }
+        item.position = checkpoint.position
+        item.lastPlayedAt = checkpoint.date
+        if checkpoint.duration > 0 { item.duration = checkpoint.duration }
+        save()
+        PlaybackCheckpoint.clear()
+    }
+
     func open(_ item: MediaItem) throws -> FileLease {
         guard let location = item.location else { throw FileAccessError.missing }
         do {

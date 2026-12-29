@@ -123,6 +123,20 @@ import Testing
         #expect(first.isWatched)
     }
 
+    @Test(.timeLimit(.minutes(2)), arguments: ["mp4-h264-aac.mp4", "mkv-h264-aac.mkv"]) func canGoBackAfterTheEnd(file: String) async throws {
+        let model = AppModel.temporary()
+        let player = model.player
+        let item = try await model.add(try Fixture.url(file))
+        defer { player.stop() }
+        player.play(item)
+        #expect(await eventually { player.phase == .playing })
+        player.seek(to: item.duration - 0.7)
+        #expect(await eventually { player.phase == .ended })
+        #expect(item.isWatched)
+        player.seek(to: 3)
+        #expect(await eventually { player.phase == .playing && player.clock.time > 3.3 && player.clock.time < 7 }, "phase \(player.phase) at \(player.clock.time)")
+    }
+
     @Test(.timeLimit(.minutes(1))) func repeatsBetweenTwoPoints() async throws {
         let model = AppModel.temporary()
         let item = try await model.add(try Fixture.url("mp4-h264-aac.mp4"))

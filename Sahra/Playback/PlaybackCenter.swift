@@ -100,7 +100,7 @@ final class PlaybackCenter {
             return resume()
         }
         let shuffled = queue.isShuffled, mode = queue.repeatMode
-        var next = PlayQueue(items.isEmpty ? [item.id] : items.map(\.id), startingAt: item.id)
+        var next = PlayQueue(surroundings(of: item, among: items), startingAt: item.id)
         next.repeatMode = item.isAudio ? mode : .off
         if item.isAudio, shuffled { next.setShuffled(true) }
         queue = next
@@ -108,11 +108,18 @@ final class PlaybackCenter {
         start(item, fromStart: fromStart)
     }
 
+    /// Episodes bring their whole series, wherever they were tapped. A film stands alone.
+    private func surroundings(of item: MediaItem, among items: [MediaItem]) -> [UUID] {
+        guard item.kind == .episode, let series = item.seriesName else { return items.isEmpty ? [item.id] : items.map(\.id) }
+        return library.items(#Predicate { $0.seriesName == series }).filter { $0.kind == .episode }
+            .sorted { ($0.season ?? 0, $0.episode ?? 0) < ($1.season ?? 0, $1.episode ?? 0) }.map(\.id)
+    }
+
     private func present(_ item: MediaItem) {
         if item.isAudio { isListeningPresented = true } else { isPlayerPresented = true }
     }
 
-    private func start(_ item: MediaItem, fromStart: Bool = false) {
+    private func start(_ item: MediaItem, fromStart: Bool = false, at chosen: Double? = nil) {
         savePosition()
         loading?.cancel()
         subtitles.end()
@@ -129,8 +136,8 @@ final class PlaybackCenter {
         audioTracks = []
         pictureSize = nil
         let sinceLast = item.lastPlayedAt.map { Date().timeIntervalSince($0) }
-        let start = fromStart || !preferences.playback.resumes || item.isWatched ? 0
-            : ResumePolicy.start(position: item.position, duration: item.duration, sinceLastPlayed: sinceLast)
+        let start = chosen ?? (fromStart || !preferences.playback.resumes || item.isWatched ? 0
+            : ResumePolicy.start(position: item.position, duration: item.duration, sinceLastPlayed: sinceLast))
         clock.time = start
         clock.duration = item.duration
         clock.buffered = start
@@ -274,7 +281,13 @@ final class PlaybackCenter {
 
     private func finished() {
         guard let item else { return }
-        if loop.isComplete, let start = loop.start { seek(to: start); return resume() }
+        if loop.isComplete, let start = loop.start {
+            Task {
+                await engine?.seek(to: start, precisely: true)
+                resume()
+            }
+            return
+        }
         item.position = 0
         item.isWatched = true
         library.save()
@@ -331,11 +344,14 @@ final class PlaybackCenter {
         engine?.pause()
         refresh()
         savePosition()
+        if item?.isAudio == true { stopTicking() }
     }
 
     func seek(to time: Double, precisely: Bool = true) {
         guard let engine, failure == nil else { return }
         let target = min(max(0, time), clock.duration > 0 ? clock.duration : .greatestFiniteMagnitude)
+        // An engine that reached the end has let go of the file.
+        if phase == .ended, let item { return start(item, at: target) }
         seekGeneration += 1
         let generation = seekGeneration
         isSeeking = true
@@ -482,6 +498,7 @@ final class PlaybackCenter {
     func savePosition() {
         guard let item, engine != nil, failure == nil, phase != .loading, phase != .ended, phase != .idle, clock.time.isFinite else { return }
         lastSave = Date()
+        PlaybackCheckpoint.clear()
         item.position = clock.time
         if clock.duration > 0 {
             item.duration = clock.duration
@@ -516,7 +533,11 @@ final class PlaybackCenter {
             subtitles.update(at: time)
         }
         if let start = loop.jump(at: time) { return seek(to: start) }
-        if phase == .playing, Date().timeIntervalSince(lastSave) > 5 { savePosition() }
+        if phase == .playing, Date().timeIntervalSince(lastSave) > 5, let item {
+            // The library is written on pause and close. In between a tiny note is enough, and no list has to redraw.
+            lastSave = Date()
+            PlaybackCheckpoint(id: item.id, position: time, duration: clock.duration, date: Date()).store()
+        }
         if let dropped = (engine as? AppleEngine)?.droppedFrames, preferences.playback.showsDetails, metrics.droppedFrames != dropped { metrics.droppedFrames = dropped }
     }
 
@@ -578,6 +599,22 @@ final class PlaybackCenter {
             self.pause()
         }.store(in: &observers)
         center.publisher(for: UIApplication.willTerminateNotification).sink { [weak self] _ in self?.savePosition() }.store(in: &observers)
+    }
+}
+
+/// The last known moment of the running title. It brings the position back after a crash or a flat battery.
+nonisolated struct PlaybackCheckpoint: Codable, Equatable {
+    let id: UUID
+    let position: Double
+    let duration: Double
+    let date: Date
+
+    private static let key = "playback.checkpoint"
+
+    func store(in defaults: UserDefaults = .standard) { defaults.set(try? JSONEncoder().encode(self), forKey: Self.key) }
+    static func clear(in defaults: UserDefaults = .standard) { defaults.removeObject(forKey: key) }
+    static func read(from defaults: UserDefaults = .standard) -> PlaybackCheckpoint? {
+        defaults.data(forKey: key).flatMap { try? JSONDecoder().decode(PlaybackCheckpoint.self, from: $0) }
     }
 }
 

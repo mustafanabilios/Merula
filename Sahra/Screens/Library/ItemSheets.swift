@@ -17,7 +17,10 @@ struct AddLinkSheet: View {
                         .keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled().textContentType(.URL)
                         .submitLabel(.go).focused($isFocused).onSubmit(open)
                         .environment(\.layoutDirection, .leftToRight)
-                    PasteButton(payloadType: String.self) { texts in link = texts.first ?? "" }
+                    PasteButton(payloadType: String.self) { @Sendable texts in
+                        let text = texts.first ?? ""
+                        Task { @MainActor in link = text }
+                    }
                 } footer: {
                     Text(isWrong ? "This link doesn’t work. Copy the whole address of the video, starting with https://" : "The direct address of a video or a stream you’re allowed to watch.")
                         .foregroundStyle(isWrong ? Theme.Colors.error : Theme.Colors.secondaryText)
