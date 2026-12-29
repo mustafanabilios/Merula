@@ -123,7 +123,7 @@ final class MediaServer: @unchecked Sendable {
 /// A Simulator that just started needs up to half a minute for its first film. That says nothing about the app, so it happens once, before
 /// anything is measured.
 enum WarmUp {
-    private static let once = Task {
+    private static let once: Task<Void, Never> = Task { @MainActor in
         let model = AppModel.temporary()
         guard let item = try? await model.add(try Fixture.url("mp4-h264-aac.mp4")) else { return }
         model.player.play(item)
