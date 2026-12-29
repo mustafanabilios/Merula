@@ -92,8 +92,9 @@ final class StoreTests: XCTestCase {
         snap("upright", language)
         app.buttons["player.close"].firstMatch.tap()
         sleep(2)
-        for (index, title) in (isArabic ? ["القافلة", "أضواء الميناء S01E02"] : ["Caravan", "Harbour.Lights.S01E02"]).enumerated() {
-            openFilm(title)
+        let others = isArabic ? ["القافلة", "أضواء الميناء S01E02"] : ["Caravan", "Harbour.Lights.S01E02"]
+        for index in others.indices {
+            openFilm(others[index])
             XCUIDevice.shared.orientation = .landscapeLeft
             sleep(3)
             calm()
