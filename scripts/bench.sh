@@ -65,7 +65,8 @@ duo)
   look() { for V in primary primary-1; do xcrun simctl io $D screenshot --display=$V --type=jpeg "$OUT/shots/duo-$1-$V.jpg" >> "$OUT/duo.txt" 2>&1; done; }
   start() { xcrun simctl terminate $D com.mustafanabil.sahra 2>/dev/null; xcrun simctl launch $D com.mustafanabil.sahra -SahraTemporaryLibrary -SahraSamples "$CLIPS" "$@" >> "$OUT/duo.txt" 2>&1; sleep 25; }
   start -SahraAppearance dark; look home; [ -z "$PUBLISH" ] || $PUBLISH "$OUT"
-  open "$(xcode-select -p)/Applications/Device Hub.app" 2>> "$OUT/duo.txt" || open -a Simulator; sleep 25
+  X=$(dirname "$(dirname "$(xcode-select -p)")"); find "$X" /Applications /System/Applications -maxdepth 7 \( -iname "*Device*Hub*" -o -iname "Simulator*.app" \) >> "$OUT/duo.txt" 2>/dev/null
+  HUB=$(find "$X" -maxdepth 7 -iname "*Device*Hub*.app" | head -1); { [ -n "$HUB" ] && open "$HUB" || open -a "Device Hub" || open -a Simulator; } 2>> "$OUT/duo.txt"; sleep 25
   screencapture -x "$OUT/shots/duo-desk.png" 2>> "$OUT/duo.txt"
   perl -e 'alarm 30; exec @ARGV' osascript -e 'tell application "System Events" to get name of every process whose background only is false' >> "$OUT/duo.txt" 2>&1
   for P2 in "Device Hub" DeviceHub Simulator; do perl -e 'alarm 90; exec @ARGV' osascript -e "tell application \"System Events\" to tell process \"$P2\"
@@ -79,6 +80,17 @@ duo)
     set AppleScript's text item delimiters to linefeed
     return (answer as text) & linefeed & (name of every menu item of every menu of every menu bar item of menu bar 1 as text)
   end tell" >> "$OUT/duo.txt" 2>&1; done;;
+load)
+  # How busy is the app while nobody touches it? A screen at rest should cost next to nothing.
+  APP=$(find $HOME/dd -path "*Debug-iphonesimulator/Sahra.app" -type d | head -1); CLIPS=$(find $HOME/dd -path "*SahraUITests.xctest/Samples" -type d | head -1)
+  IFS=, read -ra NAMES <<< "$DEVICES"
+  for N in "${NAMES[@]}"; do D=$(udid "$N"); T=${N// /-}; xcrun simctl boot $D 2>/dev/null; xcrun simctl bootstatus $D -b > /dev/null 2>&1; xcrun simctl install $D "$APP"
+    for LOOK in dark light large; do
+      EXTRA=(-SahraAppearance $LOOK); [ $LOOK = large ] && EXTRA=(-UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL)
+      xcrun simctl terminate $D com.mustafanabil.sahra 2>/dev/null; PID=$(xcrun simctl launch $D com.mustafanabil.sahra -SahraTemporaryLibrary -SahraSamples "$CLIPS" "${EXTRA[@]}" | grep -oE "[0-9]+$"); sleep 60
+      for I in 1 2 3; do echo "$N $LOOK cpu $(ps -o %cpu= -p $PID)" >> "$OUT/load.txt"; sleep 2; done
+      sample $PID 4 -file "$OUT/sample-$T-$LOOK.txt" > /dev/null 2>&1; xcrun simctl io $D screenshot --type=jpeg "$OUT/shots/load-$T-$LOOK.jpg" > /dev/null 2>&1
+    done; xcrun simctl shutdown $D; done;;
 device)
   rm -rf $HOME/Sahra.xcarchive; scripts/archive.sh $HOME/Sahra.xcarchive CODE_SIGNING_ALLOWED=NO > "$OUT/device.txt" 2>&1
   echo "device $?" >> "$OUT/status.txt"; A=$HOME/Sahra.xcarchive/Products/Applications/Sahra.app
