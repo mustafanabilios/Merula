@@ -16,8 +16,9 @@ public struct PlayQueue: Sendable, Equatable, Codable {
 
     public init(_ items: [UUID] = [], startingAt id: UUID? = nil) {
         var seen = Set<UUID>()
-        self.items = items.filter { seen.insert($0).inserted }
-        index = id.flatMap { self.items.firstIndex(of: $0) } ?? 0
+        let unique = items.filter { seen.insert($0).inserted }
+        self.items = unique
+        index = id.flatMap { unique.firstIndex(of: $0) } ?? 0
     }
 
     public var current: UUID? { items.indices.contains(index) ? items[index] : nil }
