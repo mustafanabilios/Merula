@@ -64,11 +64,11 @@ duo)
   xcrun simctl install $D "$APP"
   look() { for V in primary primary-1; do xcrun simctl io $D screenshot --display=$V --type=jpeg "$OUT/shots/duo-$1-$V.jpg" >> "$OUT/duo.txt" 2>&1; done; }
   start() { xcrun simctl terminate $D com.mustafanabil.sahra 2>/dev/null; xcrun simctl launch $D com.mustafanabil.sahra -SahraTemporaryLibrary -SahraSamples "$CLIPS" "$@" >> "$OUT/duo.txt" 2>&1; sleep 25; }
-  start -SahraAppearance dark; look home
+  start -SahraAppearance dark; look home; [ -z "$PUBLISH" ] || $PUBLISH "$OUT"
   open "$(xcode-select -p)/Applications/Device Hub.app" 2>> "$OUT/duo.txt" || open -a Simulator; sleep 25
   screencapture -x "$OUT/shots/duo-desk.png" 2>> "$OUT/duo.txt"
-  osascript -e 'tell application "System Events" to get name of every process whose background only is false' >> "$OUT/duo.txt" 2>&1
-  for P2 in "Device Hub" DeviceHub Simulator; do osascript -e "tell application \"System Events\" to tell process \"$P2\"
+  perl -e 'alarm 30; exec @ARGV' osascript -e 'tell application "System Events" to get name of every process whose background only is false' >> "$OUT/duo.txt" 2>&1
+  for P2 in "Device Hub" DeviceHub Simulator; do perl -e 'alarm 90; exec @ARGV' osascript -e "tell application \"System Events\" to tell process \"$P2\"
     set frontmost to true
     set answer to {}
     repeat with e in (entire contents of window 1)
