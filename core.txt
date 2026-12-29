@@ -1,0 +1,154 @@
+[0/1] Planning build
+Building for debugging...
+[0/2] Write swift-version-7974D3F7F03D5E95.txt
+Build complete! (4.56s)
+Test Suite 'All tests' started at 2026-12-29 20:05:52.629.
+Test Suite 'All tests' passed at 2026-12-29 20:05:52.730.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.101) seconds
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: x86_64-apple-macos14.0
+◇ Suite GestureTests started.
+◇ Suite ZipReaderTests started.
+◇ Suite ResumePolicyTests started.
+◇ Suite FingerprintTests started.
+◇ Suite LoopRangeTests started.
+◇ Suite TimeTextTests started.
+◇ Suite SubtitleParserTests started.
+◇ Suite SubtitleMatcherTests started.
+◇ Suite PlayerPhaseTests started.
+◇ Suite EngineChooserTests started.
+◇ Suite FilenameParserTests started.
+◇ Suite SubtitleTextTests started.
+◇ Suite CaptionTimelineTests started.
+◇ Suite ContainerSnifferTests started.
+◇ Test zones() started.
+◇ Test seekDistanceGrowsWithTheDrag() started.
+◇ Suite PlayQueueTests started.
+◇ Test refusesOtherFiles() started.
+◇ Test readsDeflatedAndStoredEntries() started.
+◇ Test finishedTitlesStartOver() started.
+◇ Test resumesWhereItStopped() started.
+◇ Test movieHashMatchesAReferenceImplementation() started.
+◇ Test fingerprintSurvivesARename() started.
+◇ Test oneButtonWalksThroughTheSteps() started.
+◇ Test formats() started.
+◇ Test advancedSubStation() started.
+◇ Test webVTT() started.
+◇ Test microDVD() started.
+◇ Test fontColours() started.
+◇ Test subRip() started.
+◇ Test subRipWithoutBlankLinesOrCounters() started.
+◇ Test dragsAreToldApart() started.
+◇ Test fallsBackToTheSecondLanguage() started.
+◇ Test theRightFilmFromAnotherCutIsBetterThanNothing() started.
+◇ Test rubbishIsRefused() started.
+◇ Test wrongTitlesAndMachineTranslationsAreNeverAutomatic() started.
+◇ Test theSameReleaseWins() started.
+◇ Test theFirstLanguageWinsOverABetterScore() started.
+◇ Test aFileWithoutAYearIsSafeOnlyWhenTheNameIsUnique() started.
+◇ Test sidecars() started.
+◇ Test theWrongEpisodeIsDropped() started.
+◇ Test signalsReduceToOnePhase() started.
+◇ Test appleFilesUseTheSystemPlayer() started.
+◇ Test foreignContainersUseTheUniversalPlayer() started.
+◇ Test streamsAndProtectedMedia() started.
+◇ Test aForeignCodecInAnAppleContainerIsCaught() started.
+◇ Test animeNamesKeepTheirGroup() started.
+◇ Test releaseDetails() started.
+◇ Test movies(name:title:year:) started.
+◇ Test timedText() started.
+◇ Test episodes(name:title:season:episode:) started.
+◇ Test homeVideosStayVideos() started.
+◇ Test unicodeVariants() started.
+◇ Test westernFilesAreNotReadAsArabic() started.
+◇ Test direction() started.
+◇ Test languageTags() started.
+◇ Test oldArabicFiles(language:) started.
+◇ Test aWrongExtensionDoesNotMatter() started.
+◇ Test recognisesContainersBySignature() started.
+◇ Test recognisesTransportStreams() started.
+◇ Test offsetMovesCaptionsLater() started.
+◇ Test findsOverlappingCaptions() started.
+◇ Test case passing 3 arguments name → "The.Grand.Budapest.Hotel.2014.1080p.BluRay.x264-SPARKS.mkv", title → "The Grand Budapest Hotel", year → 2014 to movies(name:title:year:) started.
+◇ Test case passing 3 arguments name → "Mr. Nobody (2009) [1080p].mp4", title → "Mr. Nobody", year → 2009 to movies(name:title:year:) started.
+◇ Test case passing 3 arguments name → "1917.2019.2160p.WEB-DL.mkv", title → "1917", year → 2019 to movies(name:title:year:) started.
+◇ Test case passing 1 argument language → "ar" to oldArabicFiles(language:) started.
+◇ Test case passing 3 arguments name → "Blade.Runner.2049.2017.1080p.BluRay.mkv", title → "Blade Runner 2049", year → 2017 to movies(name:title:year:) started.
+◇ Test case passing 3 arguments name → "باب الحديد 1958 720p.mkv", title → "باب الحديد", year → 1958 to movies(name:title:year:) started.
+◇ Test case passing 1 argument language → nil to oldArabicFiles(language:) started.
+◇ Test case passing 4 arguments name → "Severance.S02E07.Chikhai.Bardo.1080p.WEB-DL.mkv", title → "Severance", season → 2, episode → 7 to episodes(name:title:season:episode:) started.
+◇ Test case passing 4 arguments name → "the office 3x05 initiation.avi", title → "the office", season → 3, episode → 5 to episodes(name:title:season:episode:) started.
+◇ Test case passing 4 arguments name → "Dark Season 1 Episode 10.mp4", title → "Dark", season → 1, episode → 10 to episodes(name:title:season:episode:) started.
+◇ Test case passing 4 arguments name → "التغريبة الفلسطينية الموسم 1 الحلقة ٥.mp4", title → "التغريبة الفلسطينية", season → 1, episode → 5 to episodes(name:title:season:episode:) started.
+◇ Test repeatModes() started.
+◇ Test movesForwardAndBack() started.
+◇ Test editing() started.
+◇ Test shuffleKeepsTheCurrentItemAndCanBeUndone() started.
+✔ Test seekDistanceGrowsWithTheDrag() passed after 0.852 seconds.
+✔ Test refusesOtherFiles() passed after 0.851 seconds.
+✔ Test finishedTitlesStartOver() passed after 0.854 seconds.
+✔ Test resumesWhereItStopped() passed after 0.856 seconds.
+✔ Test zones() passed after 0.865 seconds.
+✔ Test readsDeflatedAndStoredEntries() passed after 0.865 seconds.
+✔ Test oneButtonWalksThroughTheSteps() passed after 0.865 seconds.
+✔ Test formats() passed after 0.865 seconds.
+✔ Test advancedSubStation() passed after 0.872 seconds.
+✔ Test webVTT() passed after 0.874 seconds.
+✔ Test microDVD() passed after 0.879 seconds.
+✔ Test fontColours() passed after 0.879 seconds.
+✔ Test subRip() passed after 0.879 seconds.
+✔ Test subRipWithoutBlankLinesOrCounters() passed after 0.879 seconds.
+✔ Test dragsAreToldApart() passed after 0.879 seconds.
+✔ Test fallsBackToTheSecondLanguage() passed after 0.879 seconds.
+✔ Test theRightFilmFromAnotherCutIsBetterThanNothing() passed after 0.880 seconds.
+✔ Test rubbishIsRefused() passed after 0.880 seconds.
+✔ Test wrongTitlesAndMachineTranslationsAreNeverAutomatic() passed after 0.880 seconds.
+✔ Test theSameReleaseWins() passed after 0.880 seconds.
+✔ Test theFirstLanguageWinsOverABetterScore() passed after 0.882 seconds.
+✔ Test theWrongEpisodeIsDropped() passed after 0.882 seconds.
+✔ Test sidecars() passed after 0.882 seconds.
+✔ Test signalsReduceToOnePhase() passed after 0.882 seconds.
+✔ Test appleFilesUseTheSystemPlayer() passed after 0.882 seconds.
+✔ Test foreignContainersUseTheUniversalPlayer() passed after 0.882 seconds.
+✔ Test streamsAndProtectedMedia() passed after 0.885 seconds.
+✔ Test aForeignCodecInAnAppleContainerIsCaught() passed after 0.885 seconds.
+✔ Test animeNamesKeepTheirGroup() passed after 0.885 seconds.
+✔ Test releaseDetails() passed after 0.885 seconds.
+✔ Test movies(name:title:year:) with 5 test cases passed after 0.885 seconds.
+✔ Test timedText() passed after 0.884 seconds.
+✔ Test movieHashMatchesAReferenceImplementation() passed after 0.889 seconds.
+✔ Test aFileWithoutAYearIsSafeOnlyWhenTheNameIsUnique() passed after 0.887 seconds.
+✔ Test unicodeVariants() passed after 0.883 seconds.
+✔ Test westernFilesAreNotReadAsArabic() passed after 0.882 seconds.
+✔ Test direction() passed after 0.882 seconds.
+✔ Test languageTags() passed after 0.882 seconds.
+✔ Test homeVideosStayVideos() passed after 0.884 seconds.
+✔ Test oldArabicFiles(language:) with 2 test cases passed after 0.882 seconds.
+✔ Test episodes(name:title:season:episode:) with 4 test cases passed after 0.885 seconds.
+✔ Test aWrongExtensionDoesNotMatter() passed after 0.834 seconds.
+✔ Test offsetMovesCaptionsLater() passed after 0.825 seconds.
+✔ Test findsOverlappingCaptions() passed after 0.807 seconds.
+✔ Test repeatModes() passed after 0.058 seconds.
+✔ Test movesForwardAndBack() passed after 0.056 seconds.
+✔ Test editing() passed after 0.054 seconds.
+✔ Test shuffleKeepsTheCurrentItemAndCanBeUndone() passed after 0.052 seconds.
+✔ Suite GestureTests passed after 0.918 seconds.
+✔ Suite ZipReaderTests passed after 0.908 seconds.
+✔ Suite ResumePolicyTests passed after 0.908 seconds.
+✔ Suite LoopRangeTests passed after 0.908 seconds.
+✔ Suite TimeTextTests passed after 0.908 seconds.
+✔ Suite SubtitleParserTests passed after 0.907 seconds.
+✔ Suite SubtitleMatcherTests passed after 0.908 seconds.
+✔ Suite PlayerPhaseTests passed after 0.908 seconds.
+✔ Suite EngineChooserTests passed after 0.908 seconds.
+✔ Suite FilenameParserTests passed after 0.908 seconds.
+✔ Suite SubtitleTextTests passed after 0.908 seconds.
+✔ Suite CaptionTimelineTests passed after 0.908 seconds.
+✔ Suite PlayQueueTests passed after 0.899 seconds.
+✔ Test recognisesContainersBySignature() passed after 1.031 seconds.
+✔ Test recognisesTransportStreams() passed after 1.034 seconds.
+✔ Suite ContainerSnifferTests passed after 1.105 seconds.
+✔ Test fingerprintSurvivesARename() passed after 1.434 seconds.
+✔ Suite FingerprintTests passed after 1.446 seconds.
+✔ Test run with 51 tests in 15 suites passed after 1.480 seconds.
