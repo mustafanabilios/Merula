@@ -24,7 +24,7 @@ build)
   R=$?; echo "build $R" >> "$OUT/status.txt"
   { grep -E "error:" $HOME/build.log | grep -v "^ *|" | clean | sort -u | head -150; echo ---; grep -E "$PWD/.*warning:" $HOME/build.log | clean | sort -u | head -80; echo ---; grep -niE "error|fatal|crash|unable|failed" $HOME/build.log | grep -v "^[0-9]*: *\(cd\|/Applications\|builtin\)" | clean | cut -c1-500 | tail -40; echo ---; tail -60 $HOME/build.log | clean | cut -c1-400; } > "$OUT/build.txt"
   grep -nE -A14 "Stack dump|LLVM ERROR|Please submit a bug" $HOME/build.log | clean | cut -c1-700 > "$OUT/crash.txt"
-  [ $R = 0 ] || break;;
+  [ $R = 0 ] || { [ -z "$PUBLISH" ] || $PUBLISH "$OUT"; break; };;
 unit)
   D=$(udid "iPhone 17"); xcrun simctl boot $D 2>/dev/null; rm -rf $HOME/unit.xcresult
   xcodebuild test-without-building $P -destination "id=$D" -only-testing:"${UNIT:-SahraTests}" -parallel-testing-enabled NO -resultBundlePath $HOME/unit.xcresult > $HOME/unit.log 2>&1
