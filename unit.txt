@@ -1,0 +1,29 @@
+◇ Test run started.
+MATRIX|mp4-h264-aac.mp4|MP4|H.264|AAC|apple|yes|yes|0.69|0.09
+MATRIX|mov-h264-alac.mov|QuickTime|H.264|ALAC|apple|yes|yes|3.97|0.16
+MATRIX|mov-prores-pcm.mov|QuickTime|ProRes|PCM|universal|yes|yes|0.47|0.87
+✘ Test plays(file:engine:) recorded an issue with 2 arguments file → "mov-prores-pcm.mov", engine → .apple at PlaybackTests.swift:40:9: Expectation failed: (used → "universal") == (engine.rawValue → "apple")
+MATRIX|mkv-h264-aac.mkv|MKV|H.264|AAC|universal|yes|yes|0.73|0.04
+MATRIX|mkv-hevc-ac3-subs.mkv|MKV|HEVC|Dolby Digital|universal|yes|yes|0.39|0.03
+MATRIX|mkv-h264-dts.mkv|MKV|H.264|DTS|universal|yes|yes|0.46|0.04
+MATRIX|mkv-h264-truehd.mkv|MKV|H.264|Dolby TrueHD|universal|yes|yes|0.54|0.08
+MATRIX|mkv-av1-opus.mkv|MKV|AV1|Opus|universal|yes|yes|0.33|0.06
+MATRIX|webm-vp9-opus.webm|WebM|VP9|Opus|universal|yes|yes|0.90|0.40
+MATRIX|avi-mpeg4-mp3.avi|AVI|MPEG-4|MP3FLOAT|universal|yes|yes|4.90|0.05
+MATRIX|ts-mpeg2-mp2.ts|MPEG-TS|MPEG-2|MP2|universal|yes|yes|0.11|0.04
+MATRIX|vob-mpeg2-ac3.vob|MPEG|MPEG-2|Dolby Digital|universal|yes|yes|0.38|0.07
+MATRIX|wmv-wmv2-wmav2.wmv|WMV|WMV 8|WMA|universal|yes|yes|0.40|0.05
+MATRIX|flv-flv1-mp3.flv|FLV|Sorenson|MP3FLOAT|universal|yes|yes|0.19|0.03
+MATRIX|ogv-theora-vorbis.ogv|Ogg|Theora|Vorbis|universal|yes|yes|0.48|0.03
+MATRIX|mp3.mp3|MP3|–|MP3|apple|yes|yes|0.14|0.00
+MATRIX|flac.flac|FLAC|–|FLAC|apple|yes|yes|0.15|0.01
+MATRIX|m4a-aac.m4a|MP4|–|AAC|apple|yes|yes|0.19|0.01
+MATRIX|m4a-alac.m4a|MP4|–|ALAC|apple|yes|yes|0.16|0.01
+MATRIX|wav.wav|WAV|–|PCM|apple|yes|yes|0.10|0.00
+MATRIX|aiff.aiff|AIFF|–|PCM|apple|yes|yes|0.09|0.00
+MATRIX|opus.opus|Ogg|–|Opus|universal|yes|yes|0.04|0.04
+MATRIX|ogg-vorbis.ogg|Ogg|–|Vorbis|universal|yes|yes|0.06|0.03
+​✘ Test plays(file:engine:) with 23 test cases failed after 98.932 seconds with 1 issue.
+✘ Suite PlaybackTests failed after 98.952 seconds with 1 issue.
+✘ Test run with 1 test in 1 suite failed after 98.958 seconds with 1 issue.
+** TEST EXECUTE FAILED **

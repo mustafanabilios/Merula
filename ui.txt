@@ -1,0 +1,14 @@
+Test Case '-[SahraUITests.TourTests testArabic]' started.
+Test Case '-[SahraUITests.TourTests testArabic]' passed (105.675 seconds).
+Test Case '-[SahraUITests.TourTests testFirstVisit]' started.
+Test Case '-[SahraUITests.TourTests testFirstVisit]' passed (34.517 seconds).
+Test Case '-[SahraUITests.TourTests testLargeText]' started.
+Test Case '-[SahraUITests.TourTests testLargeText]' passed (64.481 seconds).
+Test Case '-[SahraUITests.TourTests testLibraryAndMusic]' started.
+Test Case '-[SahraUITests.TourTests testLibraryAndMusic]' passed (83.334 seconds).
+Test Case '-[SahraUITests.TourTests testSettings]' started.
+Test Case '-[SahraUITests.TourTests testSettings]' passed (52.827 seconds).
+Test Case '-[SahraUITests.TourTests testWatching]' started.
+SahraUITests/TourTests.swift:64: error: -[SahraUITests.TourTests testWatching] : Failed to tap "panel.close" Button: No matches found for first query match sequence: `Descendants matching type Button` -> `Elements matching predicate '"panel.close" IN identifiers'`, given input App element pid: 95569
+Test Case '-[SahraUITests.TourTests testWatching]' failed (113.419 seconds).
+** TEST EXECUTE FAILED **
