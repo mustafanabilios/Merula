@@ -5,6 +5,12 @@ or iPad yet.** What only a real device can show is listed at the end, as open wo
 
 Run it again with the workflow [Build and test](../.github/workflows/build.yml).
 
+**Result on 29 December 2026:** 51 logic tests, 33 tests that play real files, and 8 walks through the interface on each of the two
+devices, all passed. The App Store build compiles for real devices, 26 MB, unsigned.
+
+**iOS 18 is not confirmed.** The app is built for it, but no walk through the interface has completed on iOS 18 so far. The first attempt
+ended before a single test began, for a reason that was not recorded.
+
 ## Formats
 
 Each file is played by the app itself: open, wait for a picture and a moving clock, pause, seek past the middle, check where it landed,
