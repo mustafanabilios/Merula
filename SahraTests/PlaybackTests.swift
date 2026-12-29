@@ -79,6 +79,22 @@ import Testing
         report("JUMPS|\(file)|slowest \(String(format: "%.2f", slowest)) s|pushes \(player.metrics.nudges)")
     }
 
+    /// Half an hour in, a film without sound, and slides with one picture a second.
+    @Test(.timeLimit(.minutes(4)), arguments: [("long-film.mkv", 756.0), ("silent.mkv", 8.0), ("slides.mkv", 500.0)])
+    func startsInTheMiddleOfUnusualFiles(file: String, position: Double) async throws {
+        let model = AppModel.temporary()
+        let player = model.player
+        let item = try await model.add(try Fixture.url(file))
+        defer { player.stop() }
+        item.position = position
+        player.play(item)
+        let began = ContinuousClock.now
+        let moved = await eventually(within: 40) { player.phase == .playing && player.clock.time > position + 3 }
+        report("RESUME|\(file)|\(moved ? "yes" : "no")|\(String(format: "%.1f", (ContinuousClock.now - began).seconds)) s for 3 s|pushes \(player.metrics.nudges)|stalls \(player.metrics.stalls)")
+        #expect(moved, "at \(player.clock.time), \(player.phase)")
+        #expect(player.clock.time < position + 8)
+    }
+
     // MARK: Fallback and failure
 
     @Test(.timeLimit(.minutes(4))) func fallsBackToTheOtherEngine() async throws {

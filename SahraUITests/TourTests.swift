@@ -169,7 +169,7 @@ final class TourTests: XCTestCase {
     /// The tests in SahraTests listen to the clock. This one looks: MKV and WebM have to put a moving picture on the screen.
     @MainActor func testTheOtherEngineShowsAPicture() throws {
         let clips = try XCTUnwrap(Bundle(for: TourTests.self).url(forResource: "Clips", withExtension: nil))
-        for (index, name) in ["Clip One.mkv", "Clip Two.webm", "Clip Three.mkv"].enumerated() {
+        for (index, name) in ["Clip One.mkv", "Clip Two.webm", "Clip Three.mkv", "Long Film.mkv", "Silent.mkv", "Slides.mkv"].enumerated() {
             app = XCUIApplication()
             app.launchArguments = ["-SahraTemporaryLibrary", "-SahraSamples", clips.path, "-AppleLanguages", "(en)", "-SahraAppearance", "dark"]
             app.launch()

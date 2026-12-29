@@ -71,6 +71,7 @@ struct PlayerScreen: View {
     @Environment(Preferences.self) private var preferences
     @State private var interface = PlayerInterface()
     @State private var levels = SystemLevels()
+    @State private var pointer: CGPoint?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -109,7 +110,13 @@ struct PlayerScreen: View {
         .tint(Theme.Colors.accent)
         .statusBarHidden(!interface.showsControls || interface.isLocked)
         .persistentSystemOverlays(interface.showsControls ? .automatic : .hidden)
-        .onContinuousHover { phase in if case .active = phase, interface.panel == nil, !interface.isLocked { interface.reveal() } }
+        .onContinuousHover { phase in
+            // Moving the pointer brings the controls back. A finger or a click also counts as a pointer that is there, but it does not move.
+            guard case .active(let point) = phase else { return pointer = nil }
+            defer { pointer = point }
+            guard let last = pointer, hypot(point.x - last.x, point.y - last.y) > 3, interface.panel == nil, !interface.isLocked else { return }
+            interface.reveal()
+        }
         .onAppear { interface.reveal(for: 4) }
         .onDisappear {
             levels.restoreBrightness()
