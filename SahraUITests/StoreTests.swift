@@ -91,6 +91,7 @@ final class StoreTests: XCTestCase {
         for _ in 0..<4 where !film.isHittable { app.swipeUp() }
         film.tap()
         _ = app.buttons["player.playPause"].firstMatch.waitForExistence(timeout: 30)
+        sleep(8)
     }
 
     @MainActor private func walk(_ language: String) throws {
@@ -99,6 +100,7 @@ final class StoreTests: XCTestCase {
         snap("home", language)
         app.buttons["resume"].firstMatch.tap()
         XCTAssertTrue(app.buttons["player.playPause"].firstMatch.waitForExistence(timeout: 30))
+        sleep(8)
         turn(wide: true)
         calm()
         snap("film", language)

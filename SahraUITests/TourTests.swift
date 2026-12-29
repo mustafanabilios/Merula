@@ -99,12 +99,18 @@ final class TourTests: XCTestCase {
         usleep(500_000)
     }
 
+    /// iPad and iPhone Duo have a bar that the test tool does not call a tab bar.
+    @MainActor private var library: XCUIElement {
+        let tab = app.tabBars.buttons["Library"].firstMatch
+        return tab.exists ? tab : app.buttons["Library"].firstMatch
+    }
+
     @MainActor func testLibraryAndMusic() throws {
         try launch(dark: false)
         XCTAssertTrue(app.buttons["resume"].firstMatch.waitForExistence(timeout: 90))
         sleep(3)
         snap("\(device)-10-home-light")
-        if device == "iphone" { app.tabBars.buttons["Library"].tap() } else { app.buttons["Library"].firstMatch.tap() }
+        library.tap()
         sleep(2)
         snap("\(device)-11-library")
         let song = app.buttons["item.After Midnight.mp3"].firstMatch
@@ -173,7 +179,6 @@ final class TourTests: XCTestCase {
             app.launchArguments = ["-SahraTemporaryLibrary", "-SahraSamples", clips.path, "-AppleLanguages", "(en)", "-SahraAppearance", "dark"]
             app.launch()
             XCUIDevice.shared.orientation = .portrait
-            let library = device == "iphone" ? app.tabBars.buttons["Library"] : app.buttons["Library"].firstMatch
             XCTAssertTrue(app.buttons["item.\(name)"].firstMatch.waitForExistence(timeout: 90))
             library.tap()
             sleep(2)

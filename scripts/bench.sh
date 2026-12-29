@@ -57,29 +57,10 @@ ios18)
     for TRY in 1 2 3; do tour "iOS 18" $D old-; grep -q "Test Case" $HOME/ui.log && break; done
   else echo "ios18 missing" >> "$OUT/status.txt"; fi;;
 duo)
-  # iPhone Duo has two displays and a hinge, and simctl cannot move the hinge. What does the Simulator offer, and how does the app look on both displays?
   D=$(udid "iPhone Duo"); xcrun simctl boot $D 2>/dev/null; xcrun simctl bootstatus $D -b > /dev/null 2>&1
   APP=$(find $HOME/dd -path "*Debug-iphonesimulator/Sahra.app" -type d | head -1); CLIPS=$(find $HOME/dd -path "*SahraUITests.xctest/Samples" -type d | head -1)
-  { xcodebuild -version; xcrun simctl list devices available; grep -oE "SDK_2[67][0-9]*" $HOME/build.log | sort | uniq -c; ls -d /Applications/Xcode*; xcrun simctl io $D enumerate; xcrun simctl io 2>&1 | head -60; ls "$(xcode-select -p)/Applications"; plutil -p "$APP/Info.plist" | grep -E "SDK|DTX|Platform"; } > "$OUT/duo.txt" 2>&1
-  xcrun simctl install $D "$APP"
-  look() { for V in primary primary-1; do xcrun simctl io $D screenshot --display=$V --type=jpeg "$OUT/shots/duo-$1-$V.jpg" >> "$OUT/duo.txt" 2>&1; done; }
-  start() { xcrun simctl terminate $D com.mustafanabil.sahra 2>/dev/null; xcrun simctl launch $D com.mustafanabil.sahra -SahraTemporaryLibrary -SahraSamples "$CLIPS" "$@" >> "$OUT/duo.txt" 2>&1; sleep 25; }
-  start -SahraAppearance dark; look home; [ -z "$PUBLISH" ] || $PUBLISH "$OUT"
-  X=$(dirname "$(dirname "$(xcode-select -p)")"); find "$X" /Applications /System/Applications -maxdepth 7 \( -iname "*Device*Hub*" -o -iname "Simulator*.app" \) >> "$OUT/duo.txt" 2>/dev/null
-  HUB=$(find "$X" -maxdepth 7 -iname "*Device*Hub*.app" | head -1); { [ -n "$HUB" ] && open "$HUB" || open -a "Device Hub" || open -a Simulator; } 2>> "$OUT/duo.txt"; sleep 25
-  screencapture -x "$OUT/shots/duo-desk.png" 2>> "$OUT/duo.txt"
-  perl -e 'alarm 30; exec @ARGV' osascript -e 'tell application "System Events" to get name of every process whose background only is false' >> "$OUT/duo.txt" 2>&1
-  for P2 in "Device Hub" DeviceHub Simulator; do perl -e 'alarm 90; exec @ARGV' osascript -e "tell application \"System Events\" to tell process \"$P2\"
-    set frontmost to true
-    set answer to {}
-    repeat with e in (entire contents of window 1)
-      try
-        set end of answer to ((role of e) & \" | \" & (description of e) & \" | \" & (value of attribute \"AXIdentifier\" of e) & \" | \" & (help of e))
-      end try
-    end repeat
-    set AppleScript's text item delimiters to linefeed
-    return (answer as text) & linefeed & (name of every menu item of every menu of every menu bar item of menu bar 1 as text)
-  end tell" >> "$OUT/duo.txt" 2>&1; done;;
+  { xcodebuild -version; grep -oE "SDK_2[67][0-9]*" $HOME/build.log | sort | uniq -c; } > "$OUT/duo.txt" 2>&1
+  scripts/duo.sh "$OUT" $D "$APP" "$CLIPS"; echo "duo $?" >> "$OUT/status.txt";;
 load)
   # How busy is the app while nobody touches it? A screen at rest should cost next to nothing.
   APP=$(find $HOME/dd -path "*Debug-iphonesimulator/Sahra.app" -type d | head -1); CLIPS=$(find $HOME/dd -path "*SahraUITests.xctest/Samples" -type d | head -1)

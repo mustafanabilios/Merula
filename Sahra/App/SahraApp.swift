@@ -123,6 +123,9 @@ nonisolated enum LaunchOptions {
     static var sampleFolder: String? { value("-SahraSamples") }
     /// "light" or "dark", for screenshots.
     static var appearance: AppAppearance? { value("-SahraAppearance").flatMap(AppAppearance.init) }
+    /// A film or song that opens by itself, by the start of its file name, and the library instead of Home.
+    static var opens: String? { value("-SahraOpen") }
+    static var startsInLibrary: Bool { value("-SahraPlace") == "library" }
     static var isForStore: Bool { arguments.contains("-SahraStore") }
     /// Slow test machines need more than a few seconds to find a button.
     static var keepsControls: Bool { arguments.contains("-SahraKeepsControls") }

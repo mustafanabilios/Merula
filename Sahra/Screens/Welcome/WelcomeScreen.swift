@@ -35,6 +35,12 @@ struct WelcomeScreen: View {
 
     @State private var page = Page.formats
     @Environment(Preferences.self) private var preferences
+    @Environment(\.horizontalSizeClass) private var widthClass
+    @Environment(\.verticalSizeClass) private var heightClass
+    @ScaledMetric(relativeTo: .largeTitle) private var bigTitle = 46.0
+
+    /// iPad and the open iPhone Duo: larger words, and a page that does not fall apart into a top and a bottom.
+    private var isRoomy: Bool { widthClass == .regular && heightClass == .regular }
 
     var body: some View {
         GeometryReader { proxy in
@@ -52,12 +58,15 @@ struct WelcomeScreen: View {
                 .padding(.horizontal, Theme.Spacing.l)
                 .padding(.top, Theme.Spacing.s)
 
-                TabView(selection: $page) {
-                    ForEach(Page.allCases) { shown in view(of: shown, isWide: isWide).tag(shown) }
+                VStack(spacing: 0) {
+                    TabView(selection: $page) {
+                        ForEach(Page.allCases) { shown in view(of: shown, isWide: isWide).tag(shown) }
+                    }
+                    .tabViewStyle(.page(indexDisplayMode: .never))
+                    footer(isWide: isWide)
                 }
-                .tabViewStyle(.page(indexDisplayMode: .never))
-
-                footer(isWide: isWide)
+                .frame(maxHeight: isRoomy ? 1000 : .infinity)
+                .frame(maxHeight: .infinity)
             }
             .frame(maxWidth: .infinity)
         }
@@ -78,7 +87,7 @@ struct WelcomeScreen: View {
             }
         } else {
             VStack(spacing: Theme.Spacing.l) {
-                art(shown).frame(maxWidth: 560, maxHeight: .infinity).padding(.horizontal, Theme.Spacing.l)
+                art(shown).frame(maxWidth: isRoomy ? 700 : 560, maxHeight: .infinity).padding(.horizontal, Theme.Spacing.l)
                 words(shown, isCentered: true).padding(.horizontal, Theme.Spacing.xl).padding(.bottom, Theme.Spacing.l)
             }
         }
@@ -98,8 +107,8 @@ struct WelcomeScreen: View {
 
     private func words(_ shown: Page, isCentered: Bool) -> some View {
         VStack(alignment: isCentered ? .center : .leading, spacing: Theme.Spacing.m) {
-            Text(shown.title).font(.largeTitle.weight(.bold)).foregroundStyle(Theme.Colors.primaryText).accessibilityAddTraits(.isHeader)
-            Text(shown.text).font(.body).foregroundStyle(Theme.Colors.secondaryText)
+            Text(shown.title).font(isRoomy ? .system(size: bigTitle, weight: .bold) : .largeTitle.weight(.bold)).foregroundStyle(Theme.Colors.primaryText).accessibilityAddTraits(.isHeader)
+            Text(shown.text).font(isRoomy ? .title3 : .body).foregroundStyle(Theme.Colors.secondaryText)
             if shown == .subtitles {
                 SubtitleLanguageMenu(preferences: preferences, isProminent: true).padding(.top, Theme.Spacing.xs)
                 OnlineConsent(preferences: preferences)
@@ -107,7 +116,7 @@ struct WelcomeScreen: View {
         }
         .multilineTextAlignment(isCentered ? .center : .leading)
         .fixedSize(horizontal: false, vertical: true)
-        .frame(maxWidth: 440, alignment: isCentered ? .center : .leading)
+        .frame(maxWidth: isRoomy ? 600 : 440, alignment: isCentered ? .center : .leading)
         .frame(maxWidth: .infinity, alignment: isCentered ? .center : .leading)
     }
 
@@ -174,7 +183,7 @@ private struct FormatsArt: View {
 
     private func scene(at time: Double) -> some View {
         Canvas { context, size in
-            let radius = min(size.width * 0.21, size.height * 0.30, 150)
+            let radius = min(size.width * 0.21, size.height * 0.30, 200)
             let head = CGPoint(x: size.width / 2 - radius * 1.05, y: size.height * 0.5)
             let mouth = CGPoint(x: head.x + radius * 1.05, y: head.y)
             var open = 0.05

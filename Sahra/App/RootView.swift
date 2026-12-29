@@ -54,6 +54,7 @@ struct RootView: View {
         library.restore(PlaybackCheckpoint.read())
         library.refresh()
         if let folder = LaunchOptions.sampleFolder { await Samples.load(from: folder, into: library) }
+        if let name = LaunchOptions.opens, let item = library.items().first(where: { $0.fileName.hasPrefix(name) }) { player.play(item) }
     }
 }
 
@@ -148,6 +149,7 @@ private struct MainTabs: View {
             }
         }
         .tabViewStyle(.sidebarAdaptable)
+        .onAppear { if LaunchOptions.startsInLibrary { place = widthClass == .regular ? .section(.all) : .library } }
         .onChange(of: widthClass) { _, new in
             // A resized window keeps its place.
             if new == .regular, place == .library { place = .section(librarySection) }
