@@ -46,6 +46,13 @@ hardware: iPhones since the 15 Pro decode it themselves.
 Times are from a slow virtual Mac without a graphics card. They are good for spotting something stuck, not for judging speed. The first
 start of an interlaced-capable format takes longer, because the engine prepares its deinterlacer once.
 
+## Jumping and unusual files
+
+- Eight quick jumps in each of six files, with play pressed during and after the jump: every one goes on. This test found two real problems,
+  now solved: a file that stood still after a jump is pushed on, and one whose reader broke during a jump is opened again at the same place.
+- Starting half an hour into a film, a film without sound, slides with one picture a second, and sound at 8 kHz: all play on from there.
+- MKV and WebM are also checked by looking: a screenshot has to show a picture that moves.
+
 ## Behaviour
 
 | Area | Checked by a test that plays the real file |
@@ -81,5 +88,7 @@ in English and Arabic, light and dark, upright and on its side, and with large t
 
 ## Known limits
 
+- Below about two pictures a second, H.264 in an MKV can stay black in the Simulator, where the processor decodes it. Devices decode H.264 in
+  hardware; not confirmed on one yet.
 - Protected films (FairPlay and other DRM) are recognised and refused. That is intended.
 - AetherEngine is written for Xcode 27. On Xcode 26 it needs compiler flags and one changed line, see `scripts/prepare_engine.sh`.

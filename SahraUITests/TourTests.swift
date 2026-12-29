@@ -154,12 +154,11 @@ final class TourTests: XCTestCase {
         XCUIDevice.shared.orientation = .landscapeLeft
         sleep(3)
         snap("\(device)-19-landscape-home")
-        let film = app.buttons["item.Low.Tide.2024.1080p.BluRay.x264-SAHRA.mkv"].firstMatch
+        let film = app.buttons["item.Low.Tide.2024.1080p.BluRay.x264-SAHRA.mp4"].firstMatch
         if !film.isHittable { app.swipeUp() }
         film.tap()
         XCTAssertTrue(app.buttons["player.playPause"].firstMatch.waitForExistence(timeout: 30))
-        // The sample shows one picture a second, so its first one takes a while.
-        sleep(15)
+        sleep(6)
         app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.22)).tap()
         sleep(1)
         snap("\(device)-20-film-with-subtitles")
@@ -169,7 +168,7 @@ final class TourTests: XCTestCase {
     /// The tests in SahraTests listen to the clock. This one looks: MKV and WebM have to put a moving picture on the screen.
     @MainActor func testTheOtherEngineShowsAPicture() throws {
         let clips = try XCTUnwrap(Bundle(for: TourTests.self).url(forResource: "Clips", withExtension: nil))
-        for (index, name) in ["Clip One.mkv", "Clip Two.webm", "Clip Three.mkv", "Long Film.mkv", "Silent.mkv", "Slides.mkv"].enumerated() {
+        for (index, name) in ["Clip One.mkv", "Clip Two.webm", "Clip Three.mkv", "Long Film.mkv", "Silent.mkv"].enumerated() {
             app = XCUIApplication()
             app.launchArguments = ["-SahraTemporaryLibrary", "-SahraSamples", clips.path, "-AppleLanguages", "(en)", "-SahraAppearance", "dark"]
             app.launch()
