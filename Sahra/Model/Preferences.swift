@@ -8,7 +8,7 @@ nonisolated enum AppAppearance: String, Codable, CaseIterable, Identifiable {
     var colorScheme: ColorScheme? { self == .system ? nil : self == .light ? .light : .dark }
 }
 
-nonisolated protocol PreferenceSection: Codable { init() }
+nonisolated protocol PreferenceSection: Codable, Equatable, Sendable { init() }
 
 nonisolated struct PlaybackPreferences: PreferenceSection {
     var skipSeconds = 10
