@@ -1,0 +1,476 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		5A4400000000000000000080 /* AetherEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 5A4400000000000000000090 /* AetherEngine */; };
+		5A4400000000000000000081 /* SahraCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5A4400000000000000000091 /* SahraCore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5A4400000000000000000060 = {isa = PBXContainerItemProxy; containerPortal = 5A4400000000000000000001; proxyType = 1; remoteGlobalIDString = 5A4400000000000000000010; remoteInfo = Sahra; };
+		5A4400000000000000000061 = {isa = PBXContainerItemProxy; containerPortal = 5A4400000000000000000001; proxyType = 1; remoteGlobalIDString = 5A4400000000000000000010; remoteInfo = Sahra; };
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		5A4400000000000000000020 /* Sahra.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sahra.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A4400000000000000000021 /* SahraTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SahraTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A4400000000000000000022 /* SahraUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SahraUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A4400000000000000000023 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		5A4400000000000000000024 /* Keys.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Keys.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		5A4400000000000000000030 /* Sahra */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Sahra; sourceTree = "<group>"; };
+		5A4400000000000000000031 /* SahraTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFolders = (Fixtures, ); path = SahraTests; sourceTree = "<group>"; };
+		5A4400000000000000000032 /* SahraUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFolders = (Samples, ); path = SahraUITests; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		5A4400000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				5A4400000000000000000030 /* Sahra */,
+				5A4400000000000000000031 /* SahraTests */,
+				5A4400000000000000000032 /* SahraUITests */,
+				5A4400000000000000000004 /* Config */,
+				5A4400000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5A4400000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5A4400000000000000000020 /* Sahra.app */,
+				5A4400000000000000000021 /* SahraTests.xctest */,
+				5A4400000000000000000022 /* SahraUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		5A4400000000000000000004 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				5A4400000000000000000023 /* Info.plist */,
+				5A4400000000000000000024 /* Keys.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5A4400000000000000000010 /* Sahra */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A4400000000000000000051;
+			buildPhases = (
+				5A4400000000000000000040 /* Sources */,
+				5A4400000000000000000041 /* Frameworks */,
+				5A4400000000000000000042 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				5A4400000000000000000030 /* Sahra */,
+			);
+			name = Sahra;
+			packageProductDependencies = (
+				5A4400000000000000000090 /* AetherEngine */,
+				5A4400000000000000000091 /* SahraCore */,
+			);
+			productName = Sahra;
+			productReference = 5A4400000000000000000020;
+			productType = "com.apple.product-type.application";
+		};
+		5A4400000000000000000011 /* SahraTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A4400000000000000000052;
+			buildPhases = (
+				5A4400000000000000000043 /* Sources */,
+				5A4400000000000000000044 /* Frameworks */,
+				5A4400000000000000000045 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5A4400000000000000000070,
+			);
+			fileSystemSynchronizedGroups = (
+				5A4400000000000000000031 /* SahraTests */,
+			);
+			name = SahraTests;
+			packageProductDependencies = (
+			);
+			productName = SahraTests;
+			productReference = 5A4400000000000000000021;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		5A4400000000000000000012 /* SahraUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A4400000000000000000053;
+			buildPhases = (
+				5A4400000000000000000046 /* Sources */,
+				5A4400000000000000000047 /* Frameworks */,
+				5A4400000000000000000048 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5A4400000000000000000071,
+			);
+			fileSystemSynchronizedGroups = (
+				5A4400000000000000000032 /* SahraUITests */,
+			);
+			name = SahraUITests;
+			packageProductDependencies = (
+			);
+			productName = SahraUITests;
+			productReference = 5A4400000000000000000022;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5A4400000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					5A4400000000000000000010 = { CreatedOnToolsVersion = 27.0; };
+					5A4400000000000000000011 = { CreatedOnToolsVersion = 27.0; TestTargetID = 5A4400000000000000000010; };
+					5A4400000000000000000012 = { CreatedOnToolsVersion = 27.0; TestTargetID = 5A4400000000000000000010; };
+				};
+			};
+			buildConfigurationList = 5A4400000000000000000050;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				ar,
+				Base,
+			);
+			mainGroup = 5A4400000000000000000002;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				5A44000000000000000000A0 /* XCRemoteSwiftPackageReference "AetherEngine" */,
+				5A44000000000000000000A1 /* XCLocalSwiftPackageReference "Packages/SahraCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5A4400000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5A4400000000000000000010 /* Sahra */,
+				5A4400000000000000000011 /* SahraTests */,
+				5A4400000000000000000012 /* SahraUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin build phases */
+		5A4400000000000000000040 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A4400000000000000000041 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A4400000000000000000080 /* AetherEngine in Frameworks */,
+				5A4400000000000000000081 /* SahraCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A4400000000000000000042 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A4400000000000000000043 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A4400000000000000000044 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A4400000000000000000045 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A4400000000000000000046 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A4400000000000000000047 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A4400000000000000000048 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End build phases */
+
+/* Begin PBXTargetDependency section */
+		5A4400000000000000000070 = {isa = PBXTargetDependency; target = 5A4400000000000000000010 /* Sahra */; targetProxy = 5A4400000000000000000060; };
+		5A4400000000000000000071 = {isa = PBXTargetDependency; target = 5A4400000000000000000010 /* Sahra */; targetProxy = 5A4400000000000000000061; };
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		5A44000000000000000000B0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5A4400000000000000000024 /* Keys.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5A44000000000000000000B1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5A4400000000000000000024 /* Keys.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				SDKROOT = iphoneos;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		5A44000000000000000000B2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Sahra;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.mustafanabil.sahra;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		5A44000000000000000000B3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Sahra;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.mustafanabil.sahra;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		5A44000000000000000000B4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mustafanabil.sahra.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Sahra.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Sahra";
+			};
+			name = Debug;
+		};
+		5A44000000000000000000B5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mustafanabil.sahra.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Sahra.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Sahra";
+			};
+			name = Release;
+		};
+		5A44000000000000000000B6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mustafanabil.sahra.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TEST_TARGET_NAME = Sahra;
+			};
+			name = Debug;
+		};
+		5A44000000000000000000B7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mustafanabil.sahra.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TEST_TARGET_NAME = Sahra;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5A4400000000000000000050 /* Build configuration list for PBXProject "Sahra" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A44000000000000000000B0 /* Debug */,
+				5A44000000000000000000B1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5A4400000000000000000051 /* Build configuration list for PBXNativeTarget "Sahra" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A44000000000000000000B2 /* Debug */,
+				5A44000000000000000000B3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5A4400000000000000000052 /* Build configuration list for PBXNativeTarget "SahraTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A44000000000000000000B4 /* Debug */,
+				5A44000000000000000000B5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5A4400000000000000000053 /* Build configuration list for PBXNativeTarget "SahraUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A44000000000000000000B6 /* Debug */,
+				5A44000000000000000000B7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		5A44000000000000000000A1 /* XCLocalSwiftPackageReference "Packages/SahraCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/SahraCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		5A44000000000000000000A0 /* XCRemoteSwiftPackageReference "AetherEngine" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/superuser404notfound/AetherEngine";
+			requirement = {
+				kind = exactVersion;
+				version = 7.87.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		5A4400000000000000000090 /* AetherEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5A44000000000000000000A0 /* XCRemoteSwiftPackageReference "AetherEngine" */;
+			productName = AetherEngine;
+		};
+		5A4400000000000000000091 /* SahraCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SahraCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 5A4400000000000000000001 /* Project object */;
+}

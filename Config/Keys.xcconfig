@@ -1,0 +1,5 @@
+// Keys for online services. Never write a key here: builds pass them in, or a local Secrets.xcconfig (ignored by git) sets them.
+OPENSUBTITLES_API_KEY =
+SUBDL_API_KEY =
+TMDB_ACCESS_TOKEN =
+#include? "Secrets.xcconfig"

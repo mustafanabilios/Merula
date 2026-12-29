@@ -47,21 +47,34 @@ public enum SubtitleText {
         return nil
     }
 
+    /// How much a reading looks like real words: Arabic and Cyrillic letters come in runs of their own script,
+    /// while accented Latin letters stand alone among plain ones.
     private static func plausibility(_ text: String, as encoding: String.Encoding) -> Double {
-        var letters = 0.0, score = 0.0
-        var previousScript = 0
-        for scalar in text.unicodeScalars.prefix(6000) where scalar.value >= 0x80 {
-            letters += 1
-            let script: Int
-            switch scalar.value {
-            case 0x0621...0x064A: script = 1
-            case 0x0410...0x044F: script = 2
-            case 0x00C0...0x00FF: script = 3
-            default: script = 0
+        enum Script { case none, plain, arabic, cyrillic, accented, other }
+        func script(_ value: UInt32) -> Script {
+            switch value {
+            case 0x41...0x5A, 0x61...0x7A: .plain
+            case 0x0621...0x064A: .arabic
+            case 0x0410...0x044F: .cyrillic
+            case 0x00C0...0x00FF: .accented
+            case 0x80...: .other
+            default: .none
             }
-            // Real words keep to one script. Accented Latin letters stand alone between plain ones.
-            if script == 0 { score -= 0.5 } else if script == 3 { score += previousScript == 3 ? -1 : 0.6 } else { score += 1 }
-            previousScript = script
+        }
+        var letters = 0.0, score = 0.0
+        var previous = Script.none
+        for scalar in text.unicodeScalars.prefix(6000) {
+            let now = script(scalar.value)
+            switch (previous, now) {
+            case (_, .none), (.none, .plain), (.plain, .plain), (.accented, .plain), (.other, .plain): break
+            case (.arabic, .plain), (.cyrillic, .plain): score -= 2
+            case (.plain, .arabic), (.plain, .cyrillic): letters += 1; score -= 2
+            case (_, .arabic), (_, .cyrillic): letters += 1; score += 1
+            case (.accented, .accented): letters += 1; score -= 1
+            case (_, .accented): letters += 1; score += 0.6
+            case (_, .other): letters += 1; score -= 0.5
+            }
+            previous = now
         }
         return letters == 0 ? 0 : score / letters
     }

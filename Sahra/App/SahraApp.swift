@@ -1,0 +1,141 @@
+import SahraCore
+import SwiftData
+import SwiftUI
+
+@main
+struct SahraApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var delegate
+    @State private var model = AppModel()
+    @Environment(\.scenePhase) private var scenePhase
+
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .environment(model)
+                .environment(model.preferences)
+                .environment(model.library)
+                .environment(model.player)
+                .modelContainer(model.container)
+                .tint(Theme.Colors.accent)
+                .preferredColorScheme(model.preferences.appearance.colorScheme)
+                .onOpenURL { url in Task { await model.open(url) } }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { model.library.refresh() }
+            if phase == .background { model.player.savePosition() }
+        }
+        .commands { PlaybackCommands(player: model.player) }
+    }
+}
+
+/// Builds the app's parts once and connects them.
+@Observable
+final class AppModel {
+    @ObservationIgnored let container: ModelContainer
+    @ObservationIgnored let preferences: Preferences
+    @ObservationIgnored let library: LibraryStore
+    @ObservationIgnored let subtitleService: SubtitleService
+    @ObservationIgnored let player: PlaybackCenter
+    /// Screens over the app that have to make room when a film starts.
+    var sheet: AppSheet?
+
+    init(inMemory: Bool = LaunchOptions.usesTemporaryLibrary, subtitleService: SubtitleService = SubtitleService()) {
+        let schema = Schema([MediaItem.self, LinkedFolder.self])
+        do {
+            container = try ModelContainer(for: schema, configurations: ModelConfiguration(schema: schema, isStoredInMemoryOnly: inMemory))
+        } catch {
+            // A damaged store must not lock people out of their films. The files themselves are untouched.
+            Log.app.fault("The library store could not be opened: \(error.localizedDescription, privacy: .public)")
+            Self.setAside(ModelConfiguration(schema: schema).url)
+            do { container = try ModelContainer(for: schema, configurations: ModelConfiguration(schema: schema)) } catch {
+                fatalError("No library store can be created: \(error)")
+            }
+        }
+        preferences = inMemory ? Preferences(store: LaunchOptions.temporaryDefaults) : Preferences()
+        let finder = ArtworkFinder(key: { ServiceKey.tmdb.value })
+        library = LibraryStore(context: container.mainContext, preferences: preferences, artworkFinder: finder)
+        self.subtitleService = subtitleService
+        player = PlaybackCenter(library: library, preferences: preferences,
+                                subtitles: SubtitleController(library: library, service: subtitleService, preferences: preferences))
+    }
+
+    /// A file or link from another app: into the library and straight onto the screen.
+    func open(_ url: URL) async {
+        sheet = nil
+        if url.isFileURL {
+            if MediaExtensions.subtitle.contains(url.pathExtension.lowercased()) {
+                if player.item != nil { player.subtitles.add(url) } else { await library.add([url]) }
+                return
+            }
+            if let item = await library.receive(url) { player.play(item) }
+        } else if let item = try? library.addLink(url.absoluteString) {
+            player.play(item)
+        }
+    }
+
+    private static func setAside(_ store: URL) {
+        let stamp = Int(Date().timeIntervalSince1970)
+        for suffix in ["", "-wal", "-shm"] {
+            let file = URL(filePath: store.path + suffix)
+            try? FileManager.default.moveItem(at: file, to: URL(filePath: store.path + ".damaged-\(stamp)" + suffix))
+        }
+    }
+}
+
+enum AppSheet: Identifiable, Hashable {
+    case settings, addLink
+    case details(UUID)
+    var id: Self { self }
+}
+
+/// Switches for automated tests. They do nothing in a normal launch.
+nonisolated enum LaunchOptions {
+    static var arguments: [String] { ProcessInfo.processInfo.arguments }
+    static var usesTemporaryLibrary: Bool { arguments.contains("-SahraTemporaryLibrary") }
+    /// Folder with sample media, readable in the Simulator only.
+    static var sampleFolder: String? { value("-SahraSamples") }
+    static var temporaryDefaults: UserDefaults {
+        let name = "sahra.temporary"
+        UserDefaults().removePersistentDomain(forName: name)
+        return UserDefaults(suiteName: name) ?? .standard
+    }
+
+    private static func value(_ name: String) -> String? {
+        guard let index = arguments.firstIndex(of: name), index + 1 < arguments.count else { return nil }
+        return arguments[index + 1]
+    }
+}
+
+final class AppDelegate: NSObject, UIApplicationDelegate {
+    /// The rotate button holds the player in landscape until it closes.
+    static var orientations: UIInterfaceOrientationMask = .allButUpsideDown
+
+    func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
+        UIDevice.current.userInterfaceIdiom == .pad ? .all : Self.orientations
+    }
+
+    static func hold(_ mask: UIInterfaceOrientationMask, in scene: UIWindowScene?) {
+        guard orientations != mask else { return }
+        orientations = mask
+        guard let scene else { return }
+        scene.keyWindow?.rootViewController?.setNeedsUpdateOfSupportedInterfaceOrientations()
+        scene.requestGeometryUpdate(.iOS(interfaceOrientations: mask))
+    }
+}
+
+/// Keyboard shortcuts, also listed when ⌘ is held on iPad.
+struct PlaybackCommands: Commands {
+    let player: PlaybackCenter
+
+    var body: some Commands {
+        CommandMenu("Playback") {
+            Button("Play or Pause") { player.togglePlayPause() }.keyboardShortcut(.space, modifiers: []).disabled(!player.isPlayerPresented)
+            Button("Back") { player.skip(-player.skipSeconds) }.keyboardShortcut(.leftArrow, modifiers: []).disabled(!player.isPlayerPresented)
+            Button("Forward") { player.skip(player.skipSeconds) }.keyboardShortcut(.rightArrow, modifiers: []).disabled(!player.isPlayerPresented)
+            Divider()
+            Button("Next") { player.next() }.keyboardShortcut(.rightArrow, modifiers: .command).disabled(!player.hasNext)
+            Button("Previous") { player.previous() }.keyboardShortcut(.leftArrow, modifiers: .command).disabled(!player.hasPrevious)
+            Button("Change Picture Size") { player.setFit(player.fit.next) }.keyboardShortcut("f", modifiers: []).disabled(!player.isPlayerPresented)
+        }
+    }
+}

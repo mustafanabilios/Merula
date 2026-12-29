@@ -1,0 +1,144 @@
+import XCTest
+
+/// Walks through the app like a person would, on a library of sample films, and keeps a picture of every screen.
+final class TourTests: XCTestCase {
+    private var app: XCUIApplication!
+
+    override func setUp() async throws { continueAfterFailure = true }
+
+    private func launch(language: String = "en", dark: Bool = true, extra: [String] = []) throws {
+        let samples = try XCTUnwrap(Bundle(for: TourTests.self).url(forResource: "Samples", withExtension: nil))
+        XCUIDevice.shared.appearance = dark ? .dark : .light
+        app = XCUIApplication()
+        app.launchArguments = ["-SahraTemporaryLibrary", "-SahraSamples", samples.path, "-AppleLanguages", "(\(language))",
+                               "-AppleLocale", language == "ar" ? "ar" : "en_US"] + extra
+        app.launch()
+    }
+
+    private func snap(_ name: String) {
+        let picture = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        picture.name = name
+        picture.lifetime = .keepAlways
+        add(picture)
+    }
+
+    private var device: String { UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone" }
+
+    func testFirstVisit() throws {
+        app = XCUIApplication()
+        XCUIDevice.shared.appearance = .dark
+        app.launchArguments = ["-SahraTemporaryLibrary", "-AppleLanguages", "(en)"]
+        app.launch()
+        XCTAssertTrue(app.staticTexts["What are we watching tonight?"].waitForExistence(timeout: 20))
+        sleep(2)
+        snap("\(device)-01-first-visit")
+    }
+
+    func testWatching() throws {
+        try launch()
+        let resume = app.buttons["resume"].firstMatch
+        XCTAssertTrue(resume.waitForExistence(timeout: 90))
+        sleep(4)
+        snap("\(device)-02-home")
+        app.swipeUp()
+        sleep(1)
+        snap("\(device)-03-home-more")
+        app.swipeDown()
+
+        resume.tap()
+        let play = app.buttons["player.playPause"].firstMatch
+        XCTAssertTrue(play.waitForExistence(timeout: 20))
+        sleep(2)
+        snap("\(device)-04-player-portrait")
+        XCUIDevice.shared.orientation = .landscapeLeft
+        sleep(2)
+        reveal(play)
+        snap("\(device)-05-player")
+        sleep(5)
+        snap("\(device)-06-player-calm")
+
+        reveal(play)
+        app.buttons["player.subtitles"].firstMatch.tap()
+        sleep(1)
+        snap("\(device)-07-subtitles")
+        app.buttons["panel.close"].firstMatch.tap()
+        reveal(play)
+        app.buttons["player.more"].firstMatch.tap()
+        sleep(1)
+        snap("\(device)-08-more")
+        app.buttons["panel.close"].firstMatch.tap()
+
+        // Double tap on the right goes forward, a drag seeks, a hold doubles the speed.
+        let screen = app.windows.firstMatch
+        reveal(play)
+        screen.coordinate(withNormalizedOffset: CGVector(dx: 0.86, dy: 0.45)).doubleTap()
+        usleep(250_000)
+        snap("\(device)-09-skip")
+        sleep(1)
+        screen.coordinate(withNormalizedOffset: CGVector(dx: 0.35, dy: 0.4)).press(forDuration: 0.05, thenDragTo: screen.coordinate(withNormalizedOffset: CGVector(dx: 0.6, dy: 0.4)), withVelocity: .slow, thenHoldForDuration: 0.2)
+        sleep(1)
+        XCUIDevice.shared.orientation = .portrait
+        sleep(1)
+        reveal(play)
+        app.buttons["player.close"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["settings"].firstMatch.waitForExistence(timeout: 10))
+    }
+
+    private func reveal(_ button: XCUIElement) {
+        if !button.exists || !button.isHittable { app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.22)).tap() }
+        _ = button.waitForExistence(timeout: 5)
+        usleep(500_000)
+    }
+
+    func testLibraryAndMusic() throws {
+        try launch(dark: false)
+        XCTAssertTrue(app.buttons["resume"].firstMatch.waitForExistence(timeout: 90))
+        sleep(3)
+        snap("\(device)-10-home-light")
+        if device == "iphone" { app.tabBars.buttons["Library"].tap() } else { app.buttons["All"].firstMatch.tap() }
+        sleep(2)
+        snap("\(device)-11-library")
+        let song = app.buttons["item.After Midnight.mp3"].firstMatch
+        if !song.isHittable { app.swipeUp() }
+        if song.waitForExistence(timeout: 5) {
+            song.tap()
+            XCTAssertTrue(app.buttons["listening.playPause"].firstMatch.waitForExistence(timeout: 15))
+            sleep(3)
+            snap("\(device)-12-listening")
+            app.buttons["listening.close"].firstMatch.tap()
+            sleep(2)
+            snap("\(device)-13-mini-player")
+        }
+    }
+
+    func testSettings() throws {
+        try launch()
+        XCTAssertTrue(app.buttons["settings"].firstMatch.waitForExistence(timeout: 60))
+        app.buttons["settings"].firstMatch.tap()
+        sleep(1)
+        snap("\(device)-14-settings")
+        app.staticTexts["Subtitles"].firstMatch.tap()
+        sleep(1)
+        snap("\(device)-15-settings-subtitles")
+    }
+
+    func testArabic() throws {
+        try launch(language: "ar")
+        let resume = app.buttons["resume"].firstMatch
+        XCTAssertTrue(resume.waitForExistence(timeout: 90))
+        sleep(4)
+        snap("\(device)-16-arabic-home")
+        resume.tap()
+        XCTAssertTrue(app.buttons["player.playPause"].firstMatch.waitForExistence(timeout: 20))
+        app.buttons["player.subtitles"].firstMatch.tap()
+        sleep(1)
+        snap("\(device)-17-arabic-player")
+    }
+
+    func testLargeText() throws {
+        try launch(extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"])
+        XCTAssertTrue(app.buttons["resume"].firstMatch.waitForExistence(timeout: 90))
+        sleep(3)
+        snap("\(device)-18-large-text")
+    }
+}
