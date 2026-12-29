@@ -4,6 +4,8 @@ import Foundation
 nonisolated enum CodecNames {
     static func display(_ name: String) -> String {
         let key = name.lowercased()
+        // FFmpeg names some decoders by how they calculate.
+        for ending in ["float", "_fixed", "_latm"] where key.hasSuffix(ending) && key != ending { return display(String(name.dropLast(ending.count))) }
         return table[key] ?? (key.hasPrefix("pcm") ? "PCM" : key.hasPrefix("wma") ? "WMA" : name.uppercased())
     }
 

@@ -283,6 +283,7 @@ private struct FirstVisit: View {
                     .opacity(isLit ? 1 : 0.4)
                     .padding(.bottom, Theme.Spacing.s)
                 Text("What are we watching tonight?").font(Theme.Fonts.hero).multilineTextAlignment(.center).foregroundStyle(Theme.Colors.primaryText)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text("Add a video from your phone, a drive or a server. It stays where it is, and Sahra remembers where you stopped.")
                     .font(.body).foregroundStyle(Theme.Colors.secondaryText).multilineTextAlignment(.center)
                 AddMenu {

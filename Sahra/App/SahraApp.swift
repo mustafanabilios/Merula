@@ -52,6 +52,7 @@ final class AppModel {
             }
         }
         preferences = inMemory ? Preferences(store: LaunchOptions.temporaryDefaults) : Preferences()
+        if let appearance = LaunchOptions.appearance { preferences.appearance = appearance }
         let finder = ArtworkFinder(key: { ServiceKey.tmdb.value })
         library = LibraryStore(context: container.mainContext, preferences: preferences, artworkFinder: finder)
         self.subtitleService = subtitleService
@@ -94,6 +95,10 @@ nonisolated enum LaunchOptions {
     static var usesTemporaryLibrary: Bool { arguments.contains("-SahraTemporaryLibrary") }
     /// Folder with sample media, readable in the Simulator only.
     static var sampleFolder: String? { value("-SahraSamples") }
+    /// "light" or "dark", for screenshots.
+    static var appearance: AppAppearance? { value("-SahraAppearance").flatMap(AppAppearance.init) }
+    /// Slow test machines need more than a few seconds to find a button.
+    static var keepsControls: Bool { arguments.contains("-SahraKeepsControls") }
     static var temporaryDefaults: UserDefaults {
         let name = "sahra.temporary"
         UserDefaults().removePersistentDomain(forName: name)

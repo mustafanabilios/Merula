@@ -58,6 +58,8 @@ struct ProgressLine: View {
             .frame(height: 3)
             .clipShape(Capsule())
             .animation(Motion.standard, value: value)
+            // Films run from left to right in every language, as on the player's own bar.
+            .environment(\.layoutDirection, .leftToRight)
             .accessibilityHidden(true)
     }
 }

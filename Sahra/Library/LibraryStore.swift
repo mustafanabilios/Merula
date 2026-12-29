@@ -21,6 +21,8 @@ final class LibraryStore {
     var problem: ImportProblem?
 
     @ObservationIgnored let context: ModelContext
+    /// A context does not keep its container alive, and using it afterwards crashes.
+    @ObservationIgnored private let container: ModelContainer
     @ObservationIgnored private let preferences: Preferences
     @ObservationIgnored private let artworkFinder: ArtworkFinder
     @ObservationIgnored private var inspectionQueue: [UUID] = []
@@ -29,6 +31,7 @@ final class LibraryStore {
 
     init(context: ModelContext, preferences: Preferences, artworkFinder: ArtworkFinder) {
         self.context = context
+        container = context.container
         self.preferences = preferences
         self.artworkFinder = artworkFinder
     }

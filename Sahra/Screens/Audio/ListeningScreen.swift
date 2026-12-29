@@ -36,9 +36,9 @@ struct MiniPlayer: ViewModifier {
             .accessibilityLabel(Text("Now playing: \(item.title)"))
             .accessibilityIdentifier("mini.open")
             Button { player.togglePlayPause() } label: {
-                Image(systemName: player.isPlaying ? "pause.fill" : "play.fill").font(.title3).contentTransition(.symbolEffect(.replace)).frame(width: 44, height: 44).contentShape(Rectangle())
+                Image(systemName: player.isPlayingOrAboutTo ? "pause.fill" : "play.fill").font(.title3).contentTransition(.symbolEffect(.replace)).frame(width: 44, height: 44).contentShape(Rectangle())
             }
-            .accessibilityLabel(player.isPlaying ? "Pause" : "Play")
+            .accessibilityLabel(player.isPlayingOrAboutTo ? "Pause" : "Play")
             Button { player.stop() } label: { Image(systemName: "xmark").font(.subheadline.weight(.semibold)).frame(width: 40, height: 44).contentShape(Rectangle()) }
                 .accessibilityLabel("Stop")
         }
@@ -134,8 +134,8 @@ struct ListeningScreen: View {
             .aspectRatio(1, contentMode: .fit)
             .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
             .shadow(color: .black.opacity(0.35), radius: 30, y: 16)
-            .scaleEffect(player.isPlaying ? 1 : 0.92)
-            .animation(Motion.standard, value: player.isPlaying)
+            .scaleEffect(player.isPlayingOrAboutTo ? 1 : 0.92)
+            .animation(Motion.standard, value: player.isPlayingOrAboutTo)
     }
 
     private func controls(_ item: MediaItem) -> some View {
@@ -172,10 +172,10 @@ struct ListeningScreen: View {
             Spacer()
             Button { player.previous() } label: { Image(systemName: "backward.fill").font(.title).frame(width: 60, height: 60).contentShape(Rectangle()) }.accessibilityLabel("Previous")
             Button { player.togglePlayPause() } label: {
-                Image(systemName: player.isPlaying ? "pause.fill" : "play.fill").font(.system(size: 34)).contentTransition(.symbolEffect(.replace.downUp))
+                Image(systemName: player.isPlayingOrAboutTo ? "pause.fill" : "play.fill").font(.system(size: 34)).contentTransition(.symbolEffect(.replace.downUp))
                     .foregroundStyle(Theme.Colors.onAccent).frame(width: 78, height: 78).background(Theme.Colors.accent, in: Circle())
             }
-            .accessibilityLabel(player.isPlaying ? "Pause" : "Play")
+            .accessibilityLabel(player.isPlayingOrAboutTo ? "Pause" : "Play")
             .accessibilityIdentifier("listening.playPause")
             Button { player.next() } label: { Image(systemName: "forward.fill").font(.title).frame(width: 60, height: 60).contentShape(Rectangle()) }
                 .disabled(!player.hasNext).opacity(player.hasNext ? 1 : 0.35).accessibilityLabel("Next")

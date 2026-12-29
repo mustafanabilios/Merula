@@ -86,6 +86,8 @@ final class PlaybackCenter {
     }
 
     var isPlaying: Bool { phase.isActive }
+    /// For play buttons that are visible while a title opens: it starts by itself, so they should not ask for it.
+    var isPlayingOrAboutTo: Bool { isPlaying || phase == .loading }
     var hasNext: Bool { queue.hasNext }
     var hasPrevious: Bool { queue.hasPrevious }
     var skipSeconds: Double { Double(preferences.playback.skipSeconds) }

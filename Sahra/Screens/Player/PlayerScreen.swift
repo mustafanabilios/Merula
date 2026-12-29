@@ -26,7 +26,7 @@ final class PlayerInterface {
         showsControls = true
         hiding?.cancel()
         // VoiceOver needs the controls to stay where they are.
-        guard !UIAccessibility.isVoiceOverRunning, !UIAccessibility.isSwitchControlRunning else { return }
+        guard !UIAccessibility.isVoiceOverRunning, !UIAccessibility.isSwitchControlRunning, !LaunchOptions.keepsControls else { return }
         hiding = Task { [weak self] in
             try? await Task.sleep(for: .seconds(seconds))
             guard !Task.isCancelled, let self, self.panel == nil, self.scrubTime == nil else { return }

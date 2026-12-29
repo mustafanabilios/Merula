@@ -8,16 +8,17 @@ final class TourTests: XCTestCase {
 
     @MainActor private func launch(language: String = "en", dark: Bool = true, extra: [String] = []) throws {
         let samples = try XCTUnwrap(Bundle(for: TourTests.self).url(forResource: "Samples", withExtension: nil))
-        XCUIDevice.shared.appearance = dark ? .dark : .light
         app = XCUIApplication()
         app.launchArguments = ["-SahraTemporaryLibrary", "-SahraSamples", samples.path, "-AppleLanguages", "(\(language))",
-                               "-AppleLocale", language == "ar" ? "ar" : "en_US"] + extra
+                               "-AppleLocale", language == "ar" ? "ar" : "en_US",
+                               "-SahraKeepsControls", "-SahraAppearance", dark ? "dark" : "light"] + extra
         app.launch()
     }
 
     @MainActor private func snap(_ name: String) {
         let picture = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        picture.name = name
+        // The Simulator keeps pictures upright; the script that collects them turns the marked ones.
+        picture.name = name + (XCUIDevice.shared.orientation.isLandscape ? "-wide" : "")
         picture.lifetime = .keepAlways
         add(picture)
     }
@@ -26,8 +27,7 @@ final class TourTests: XCTestCase {
 
     @MainActor func testFirstVisit() throws {
         app = XCUIApplication()
-        XCUIDevice.shared.appearance = .dark
-        app.launchArguments = ["-SahraTemporaryLibrary", "-AppleLanguages", "(en)"]
+        app.launchArguments = ["-SahraTemporaryLibrary", "-AppleLanguages", "(en)", "-SahraAppearance", "dark"]
         app.launch()
         XCTAssertTrue(app.staticTexts["What are we watching tonight?"].waitForExistence(timeout: 20))
         sleep(2)
@@ -54,16 +54,19 @@ final class TourTests: XCTestCase {
         sleep(2)
         reveal(play)
         snap("\(device)-05-player")
-        sleep(5)
+        app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.22)).tap()
+        sleep(2)
         snap("\(device)-06-player-calm")
 
         reveal(play)
         app.buttons["player.subtitles"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["panel.close"].firstMatch.waitForExistence(timeout: 10))
         sleep(1)
         snap("\(device)-07-subtitles")
         app.buttons["panel.close"].firstMatch.tap()
         reveal(play)
         app.buttons["player.more"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["panel.close"].firstMatch.waitForExistence(timeout: 10))
         sleep(1)
         snap("\(device)-08-more")
         app.buttons["panel.close"].firstMatch.tap()
@@ -130,7 +133,9 @@ final class TourTests: XCTestCase {
         snap("\(device)-16-arabic-home")
         resume.tap()
         XCTAssertTrue(app.buttons["player.playPause"].firstMatch.waitForExistence(timeout: 20))
+        snap("\(device)-17-arabic-controls")
         app.buttons["player.subtitles"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["panel.close"].firstMatch.waitForExistence(timeout: 10))
         sleep(1)
         snap("\(device)-17-arabic-player")
     }
