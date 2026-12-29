@@ -1,0 +1,63 @@
+---
+---
+---
+
+CpResource /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/PlugIns/SahraUITests.xctest/Samples SahraUITests/Samples (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks SahraUITests/Samples /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/PlugIns/SahraUITests.xctest
+
+SwiftCompile normal arm64 Compiling\ StoreTests.swift SahraUITests/StoreTests.swift (in target 'SahraUITests' from project 'Sahra')
+
+SwiftCompile normal arm64 SahraUITests/StoreTests.swift (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-SwiftPerFileCompile StoreTests.swift
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ SahraUITests (in target 'SahraUITests' from project 'Sahra')
+
+SwiftCompile normal arm64 (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for SahraUITests (in target 'SahraUITests' from project 'Sahra')
+
+SwiftDriver\ Compilation\ Requirements SahraUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SahraUITests -Onone @/Users/runner/dd/Build/Intermediates.noindex/Sahra.build/Debug-iphonesimulator/SahraUITests.build/Objects-normal/arm64/SahraUITests.SwiftFileList -DDEBUG -DSDK_270300 -plugin-path /Applications/Xcode_27.
+
+Copy /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/dd/Build/Intermediates.noindex/Sahra.build/Debug-iphonesimulator/SahraUITests.build/Objects-normal/arm64/SahraUITests.abi.json (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/dd/Build/Intermediates.noindex/Sahra.build/Debug-iphonesimulator/SahraUITests.build/Objects-normal/arm64/SahraUITests.abi.json /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/dd/Build/Intermediates.noindex/Sahra.build/Debug-iphonesimulator/SahraUITests.build/Objects-normal/arm64/SahraUITests.swiftsourceinfo (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/dd/Build/Intermediates.noindex/Sahra.build/Debug-iphonesimulator/SahraUITests.build/Objects-normal/arm64/SahraUITests.swiftsourceinfo /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling StoreTests.swift (in target 'SahraUITests' from project 'Sahra')
+
+SwiftDriver\ Compilation SahraUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-Swift-Compilation -- /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SahraUITests -Onone @/Users/runner/dd/Build/Intermediates.noindex/Sahra.build/Debug-iphonesimulator/SahraUITests.build/Objects-normal/arm64/SahraUITests.SwiftFileList -DDEBUG -DSDK_270300 -plugin-path /Applications/Xcode_27.3_Release_Can
+
+Ld /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/PlugIns/SahraUITests.xctest/SahraUITests normal (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -bundle -isysroot /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/runner/dd/
+
+CopySwiftLibs /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/PlugIns/SahraUITests.xctest (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/PlugIns/SahraUITests.xctest/SahraUITests --scan-folder /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/PlugIns/SahraUITests.xctest/Frameworks --scan-folder /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name SahraUITests --sdk-root /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/D
+2026-12-29 23:43:21.161 appintentsmetadataprocessor[33240:100727] Starting App Intents metadata extraction
+2026-12-29 23:43:21.167 appintentsmetadataprocessor[33240:100727] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+PruneExplicitPrecompiledModules /Users/runner/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/dd/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+** TEST BUILD SUCCEEDED **
+
