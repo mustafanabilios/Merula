@@ -178,7 +178,7 @@ final class TourTests: XCTestCase {
             XCTAssertTrue(film.waitForExistence(timeout: 90))
             // The first one may be in a shelf that runs off the screen.
             let copies = app.buttons.matching(identifier: "item.\(name)").allElementsBoundByIndex
-            (copies.first { $0.isHittable && app.frame.contains($0.frame) } ?? film).tap()
+            (copies.first { app.frame.contains($0.frame) } ?? film).tap()
             sleep(8)
             let first = middle()
             snap("\(device)-2\(index + 1)-clip")

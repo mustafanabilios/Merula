@@ -567,7 +567,8 @@ final class PlaybackCenter {
             return
         }
         guard let since = stuckSince else { return stuckSince = .now }
-        guard ContinuousClock.now - since > .seconds(3), nudges < 3 else { return }
+        // The first push costs nothing, so it comes early.
+        guard ContinuousClock.now - since > .seconds(nudges == 0 ? 1.2 : 3), nudges < 3 else { return }
         stuckSince = nil
         nudges += 1
         metrics.nudges += 1
