@@ -1,13 +1,15 @@
 #!/bin/bash
 # One round of the workbench. Results go to out/, which the workflow publishes on the capture branch.
 source scripts/bench.conf
+# A machine started for one job says what it wants; otherwise bench.conf decides.
+STEPS=${WANT_STEPS:-$STEPS}; DEVICES=${WANT_DEVICES:-$DEVICES}; UNIT=${WANT_UNIT:-$UNIT}
 OUT=$1; SPM=$HOME/spm; rm -rf "$OUT"; mkdir -p "$OUT/shots"
 # The engine asks for Xcode 27. The older compiler needs more patience with one of its expressions.
 FLAGS=(); xcodebuild -version | grep -q "Xcode 26" && FLAGS=('OTHER_SWIFT_FLAGS=$(inherited) -Xfrontend -solver-scope-threshold=100000000 -Xfrontend -solver-memory-threshold=4000000000 -Xfrontend -solver-expression-time-threshold=900')
 P="-project Sahra.xcodeproj -scheme Sahra -derivedDataPath $HOME/dd"
 udid() { xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for k in sorted((k for k in d if 'iOS' in k),reverse=True) for x in d[k] if x['name'].startswith(sys.argv[1])))" "$1"; }
 clean() { sed "s#$PWD/##g"; }
-for STEP in $STEPS; do case $STEP in
+for STEP in $STEPS; do echo "$(date -u +%T) $STEP" >> "$OUT/steps.txt"; case $STEP in
 core) swift test --package-path Packages/SahraCore > "$OUT/core.txt" 2>&1; echo "core $?" >> "$OUT/status.txt";;
 build)
   xcodebuild build-for-testing $P -destination "generic/platform=iOS Simulator" -clonedSourcePackagesDirPath $SPM ARCHS=$(uname -m) COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO "${FLAGS[@]}" > $HOME/build.log 2>&1
@@ -18,7 +20,7 @@ build)
 unit)
   D=$(udid "iPhone 17"); xcrun simctl boot $D 2>/dev/null; rm -rf $HOME/unit.xcresult
   xcodebuild test-without-building $P -destination "id=$D" -only-testing:"${UNIT:-SahraTests}" -parallel-testing-enabled NO -resultBundlePath $HOME/unit.xcresult > $HOME/unit.log 2>&1
-  echo "unit $?" >> "$OUT/status.txt"; grep -E "✘|✔|MATRIX|SUBS\||Test run|error:|rash|TEST |BUG|Fatal" $HOME/unit.log | grep -vE "CoreData|SessionCore|\[demux\]" | clean | cut -c1-900 > "$OUT/unit.txt"; tail -c 200000 $HOME/unit.log > "$OUT/unit-full.txt"
+  echo "unit $?" >> "$OUT/status.txt"; grep -E "✘|✔|NOW\||MATRIX|SUBS\||Test run|error:|rash|TEST |BUG|Fatal" $HOME/unit.log | grep -vE "CoreData|SessionCore|\[demux\]" | clean | cut -c1-900 > "$OUT/unit.txt"; tail -c 200000 $HOME/unit.log > "$OUT/unit-full.txt"
   grep -n -B160 "Restarting after" $HOME/unit.log | grep -vE "CoreData" | clean | cut -c1-500 > "$OUT/before-crash.txt"; sleep 8
   find $HOME/Library/Logs/DiagnosticReports $HOME/Library/Logs/CrashReporter -name "Sahra*" -mmin -20 -exec cp {} "$OUT/" \; 2>/dev/null;;
 ui)
@@ -27,11 +29,11 @@ ui)
     D=$(udid "$N"); xcrun simctl boot $D 2>/dev/null; xcrun simctl status_bar $D override --time 21:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
     rm -rf $HOME/ui.xcresult shots-ui; xcodebuild test-without-building $P -destination "id=$D" -only-testing:${UI:-SahraUITests} -parallel-testing-enabled NO -resultBundlePath $HOME/ui.xcresult > $HOME/ui.log 2>&1
     echo "ui $N $?" >> "$OUT/status.txt"; grep -E "error:|Test Case|TEST " $HOME/ui.log | clean | cut -c1-500 >> "$OUT/ui.txt"
-    xcrun xcresulttool export attachments --path $HOME/ui.xcresult --output-path shots-ui > /dev/null 2>&1; python3 scripts/collect_shots.py; cp -R shots/. "$OUT/shots/"; rm -rf shots shots-ui
+    xcrun xcresulttool export attachments --path $HOME/ui.xcresult --output-path shots-ui > /dev/null 2>&1; python3 scripts/collect_shots.py; cp -R shots/. "$OUT/shots/"; rm -rf shots shots-ui; [ -z "$PUBLISH" ] || $PUBLISH "$OUT"
   done;;
 device)
   xcodebuild build -project Sahra.xcodeproj -scheme Sahra -configuration Release -destination "generic/platform=iOS" -derivedDataPath $HOME/dd-device -clonedSourcePackagesDirPath $SPM CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO "${FLAGS[@]}" > $HOME/device.log 2>&1
   echo "device $?" >> "$OUT/status.txt"; A=$HOME/dd-device/Build/Products/Release-iphoneos/Sahra.app
   { grep -E "error:" $HOME/device.log | clean | sort -u | head -40; du -sh $A; ls $A $A/Frameworks; du -sh $A/Frameworks/*; lipo -info $A/Sahra; plutil -p $A/Info.plist | head -80; } > "$OUT/device.txt" 2>&1;;
-esac; done
+esac; [ -z "$PUBLISH" ] || $PUBLISH "$OUT"; done
 cat "$OUT/status.txt"

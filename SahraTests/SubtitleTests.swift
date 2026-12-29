@@ -28,7 +28,7 @@ import Testing
         #expect(item.subtitleChoice == .embedded(english.id))
         #expect(player.subtitles.selectSecondForTest(player))
         #expect(await eventually { !player.subtitles.secondVisible.isEmpty || player.clock.time > 9.5 })
-        print("SUBS|SRT + ASS in MKV|universal|yes")
+        report("SUBS|SRT + ASS in MKV|universal|yes")
     }
 
     @Test(.timeLimit(.minutes(2)), arguments: ["mkv-h264-pgs.mkv", "mkv-h264-vobsub.mkv"]) func pictureSubtitlesAreShown(file: String) async throws {
@@ -44,7 +44,7 @@ import Testing
             return false
         }
         #expect(shown, "nothing visible at \(player.clock.time)")
-        print("SUBS|\(file)|universal|\(shown ? "yes" : "no")")
+        report("SUBS|\(file)|universal|\(shown ? "yes" : "no")")
     }
 
     /// Film opens, subtitles are there: a file beside the video, in both engines, in old Arabic encoding.

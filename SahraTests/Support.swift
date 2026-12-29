@@ -116,3 +116,9 @@ final class MediaServer: @unchecked Sendable {
         connection.send(content: Data(head.utf8) + (parts.first == "HEAD" ? Data() : body), completion: .idempotent)
     }
 }
+
+/// Prints a line of the results table at once, so that a crash right after it does not lose it.
+nonisolated func report(_ line: String) {
+    print(line)
+    fflush(stdout)
+}

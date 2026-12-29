@@ -17,6 +17,7 @@ import Testing
     ]
 
     @Test(.timeLimit(.minutes(2)), arguments: matrix) func plays(file: String, engine: EngineKind) async throws {
+        report("NOW|\(file)")
         let model = AppModel.temporary()
         let player = model.player
         let item = try await model.add(try Fixture.url(file))
@@ -36,7 +37,7 @@ import Testing
         player.resume()
         #expect(await eventually(within: 8) { player.clock.time > target + 0.4 }, "stuck at \(player.clock.time) after seeking")
         if item.kind != .audio { #expect(item.width > 0) }
-        print("MATRIX|\(file)|\(item.container.displayName)|\(item.videoCodec ?? "–")|\(item.audioTracks.first?.codec ?? "–")|\(used)|\(started ? "yes" : "no")|\(landed ? "yes" : "no")|\(String(format: "%.2f", player.metrics.timeToFirstFrame ?? -1))|\(String(format: "%.2f", player.metrics.lastSeek ?? -1))")
+        report("MATRIX|\(file)|\(item.container.displayName)|\(item.videoCodec ?? "–")|\(item.audioTracks.first?.codec ?? "–")|\(used)|\(started ? "yes" : "no")|\(landed ? "yes" : "no")|\(String(format: "%.2f", player.metrics.timeToFirstFrame ?? -1))|\(String(format: "%.2f", player.metrics.lastSeek ?? -1))")
         #expect(used == engine.rawValue)
     }
 
@@ -47,7 +48,7 @@ import Testing
         defer { model.player.stop() }
         model.player.play(item)
         #expect(await eventually { model.player.phase == .playing && model.player.clock.time > 0.7 })
-        print("MATRIX|mp4-av1-aac.mp4|MP4|AV1|AAC|\(model.player.engineKind?.rawValue ?? "none")|\(model.player.phase == .playing ? "yes" : "no")|–|\(String(format: "%.2f", model.player.metrics.timeToFirstFrame ?? -1))|–")
+        report("MATRIX|mp4-av1-aac.mp4|MP4|AV1|AAC|\(model.player.engineKind?.rawValue ?? "none")|\(model.player.phase == .playing ? "yes" : "no")|–|\(String(format: "%.2f", model.player.metrics.timeToFirstFrame ?? -1))|–")
     }
 
     // MARK: Fallback and failure
@@ -205,7 +206,7 @@ import Testing
         let played = await eventually(within: 30) { model.player.phase == .playing && model.player.clock.time > 1 || model.player.phase == .failed }
         #expect(played && model.player.phase == .playing, "failure \(String(describing: model.player.failure))")
         #expect(model.player.engineKind == engine)
-        print("MATRIX|http: \(path)|stream|–|–|\(model.player.engineKind?.rawValue ?? "none")|\(model.player.phase == .playing ? "yes" : "no")|–|\(String(format: "%.2f", model.player.metrics.timeToFirstFrame ?? -1))|–")
+        report("MATRIX|http: \(path)|stream|–|–|\(model.player.engineKind?.rawValue ?? "none")|\(model.player.phase == .playing ? "yes" : "no")|–|\(String(format: "%.2f", model.player.metrics.timeToFirstFrame ?? -1))|–")
     }
 
     @Test(.timeLimit(.minutes(1))) func aDeadServerIsReported() async throws {
