@@ -76,7 +76,7 @@ private struct DetailsForm: View {
         Form {
             Section {
                 TextField("Title", text: $item.title)
-                Picker("Kind", selection: Binding(get: { item.kind }, set: change)) {
+                Picker("Kind", selection: Binding(get: { item.kind }, set: { change($0) })) {
                     Text("Movie").tag(MediaKind.movie)
                     Text("TV Episode").tag(MediaKind.episode)
                     Text("Video").tag(MediaKind.video)
