@@ -21,6 +21,7 @@ clean() { sed "s#$PWD/##g"; }
 for STEP in $STEPS; do echo "$(date -u +%T) $STEP" >> "$OUT/steps.txt"; case $STEP in
 core) swift test --package-path Packages/SahraCore > "$OUT/core.txt" 2>&1; echo "core $?" >> "$OUT/status.txt";;
 build)
+  scripts/prepare_engine.sh > $HOME/engine.log 2>&1 || tail -20 $HOME/engine.log > "$OUT/engine.txt"
   xcodebuild build-for-testing $P -destination "generic/platform=iOS Simulator" -clonedSourcePackagesDirPath $SPM ARCHS=$(uname -m) COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO "${FLAGS[@]}" > $HOME/build.log 2>&1
   R=$?; echo "build $R" >> "$OUT/status.txt"
   { grep -E "error:" $HOME/build.log | grep -v "^ *|" | clean | sort -u | head -150; echo ---; grep -E "$PWD/.*warning:" $HOME/build.log | clean | sort -u | head -80; echo ---; grep -niE "error|fatal|crash|unable|failed" $HOME/build.log | grep -v "^[0-9]*: *\(cd\|/Applications\|builtin\)" | clean | cut -c1-500 | tail -40; echo ---; tail -60 $HOME/build.log | clean | cut -c1-400; } > "$OUT/build.txt"
@@ -37,7 +38,7 @@ ui)
   for N in "${NAMES[@]}"; do tour "$N" "$(udid "$N")"; done;;
 ios18)
   # The oldest system Sahra supports.
-  xcodebuild -downloadPlatform iOS -buildVersion 18.6 > $HOME/platform.log 2>&1 || tail -5 $HOME/platform.log > "$OUT/platform.txt"
+  xcrun simctl list runtimes | grep -q "iOS 18" || xcodebuild -downloadPlatform iOS -buildVersion 18.6 > $HOME/platform.log 2>&1 || tail -5 $HOME/platform.log > "$OUT/platform.txt"
   OLD=$(xcrun simctl list runtimes -j | python3 -c "import json,sys;print(next((r['identifier'] for r in json.load(sys.stdin)['runtimes'] if r['version'].startswith('18.') and r['isAvailable']),''))")
   xcrun simctl list runtimes > "$OUT/runtimes.txt"
   [ -n "$OLD" ] && tour "iOS 18" "$(xcrun simctl create "Older iPhone" com.apple.CoreSimulator.SimDeviceType.iPhone-16 $OLD)" old- || echo "ios18 missing" >> "$OUT/status.txt";;

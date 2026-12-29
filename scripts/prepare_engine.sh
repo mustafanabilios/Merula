@@ -11,7 +11,7 @@ FILE="$HOME/spm/checkouts/AetherEngine/Sources/AetherEngine/Diagnostics/PerFrame
 chmod u+w "$FILE"
 sed -i '' 's/func median(_ key: KeyPath<FrameUpscaler.StageTimes, Double>)/func median(_ key: KeyPath<FrameUpscaler.StageTimes, Double> \& Sendable)/' "$FILE"
 grep -n "func median" "$FILE"
-PLISTS=$(find -L "$HOME/spm" -path "*/ios-arm64/*.framework/Info.plist" 2>/dev/null || true)
+PLISTS=$(find -L "$HOME/spm" -path "*/ios-arm64*/*.framework/Info.plist" ! -path "*maccatalyst*" 2>/dev/null || true)
 [ -n "$PLISTS" ] || { echo "error: the FFmpeg frameworks are not where they used to be"; find -L "$HOME/spm" -maxdepth 4 | head -60; exit 1; }
 echo "$PLISTS" | while read -r PLIST; do
   chmod u+w "$PLIST"
