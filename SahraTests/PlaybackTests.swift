@@ -7,7 +7,7 @@ import Testing
 @Suite(.serialized) struct PlaybackTests {
     // MARK: Every format
 
-    static let matrix: [(file: String, engine: EngineKind)] = [
+    nonisolated static let matrix: [(file: String, engine: EngineKind)] = [
         ("mp4-h264-aac.mp4", .apple), ("mov-h264-alac.mov", .apple), ("mov-prores-pcm.mov", .apple),
         ("mkv-h264-aac.mkv", .universal), ("mkv-hevc-ac3-subs.mkv", .universal), ("mkv-h264-dts.mkv", .universal), ("mkv-h264-truehd.mkv", .universal),
         ("mkv-av1-opus.mkv", .universal), ("webm-vp9-opus.webm", .universal), ("avi-mpeg4-mp3.avi", .universal), ("ts-mpeg2-mp2.ts", .universal),
