@@ -3,7 +3,7 @@
 source scripts/bench.conf
 OUT=$1; SPM=$HOME/spm; rm -rf "$OUT"; mkdir -p "$OUT/shots"
 # The engine asks for Xcode 27. The older compiler needs more patience with one of its expressions.
-FLAGS=(); xcodebuild -version | grep -q "Xcode 26" && FLAGS=('OTHER_SWIFT_FLAGS=$(inherited) -Xfrontend -solver-scope-threshold=100000000 -Xfrontend -solver-memory-threshold=6000000000 -Xfrontend -solver-expression-time-threshold=900')
+FLAGS=(); xcodebuild -version | grep -q "Xcode 26" && FLAGS=('OTHER_SWIFT_FLAGS=$(inherited) -Xfrontend -solver-scope-threshold=100000000 -Xfrontend -solver-memory-threshold=4000000000 -Xfrontend -solver-expression-time-threshold=900')
 P="-project Sahra.xcodeproj -scheme Sahra -derivedDataPath $HOME/dd"
 udid() { xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for k in sorted((k for k in d if 'iOS' in k),reverse=True) for x in d[k] if x['name'].startswith(sys.argv[1])))" "$1"; }
 clean() { sed "s#$PWD/##g"; }
