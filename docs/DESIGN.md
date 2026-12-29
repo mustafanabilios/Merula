@@ -1,22 +1,21 @@
 # Design
 
-*Sahra* is an evening spent together. The app is a dark room with two lights in it: the film, and one lamp.
+Ink and ivory like the bird and its page, one amber for the beak, and colour that comes from the films. The mark and the name are in [BRAND.md](BRAND.md).
 
 - **The film lights the room.** The top of Home takes its colour from what you were watching. No other decoration.
-- **One lamp.** A single warm accent marks the next thing to do and how far you got. Nothing else is coloured.
-- **The mark** is a crescent holding a play triangle.
+- **One beak.** Amber marks the next thing to do and how far you got. Nothing else is coloured.
 
 ## Tokens (`Design/Theme.swift`)
 
 | | Light | Dark |
 | --- | --- | --- |
-| Background | `F3F3F1` | `0D0F13` |
-| Secondary background | `E9E9E6` | `14171D` |
-| Elevated | `FFFFFF` | `1C2028` |
-| Primary text | `16181D` | `F1EFEA` |
-| Secondary text | `5D616B` | `A0A4AE` |
-| Accent | `9A5A06` | `F6B663` |
-| Progress | `B86E0C` | `F6B663` |
+| Background | `F7F1E5` | `0B0C10` |
+| Secondary background | `EFE7D6` | `13151B` |
+| Elevated | `FFFCF6` | `1C1E26` |
+| Primary text | `121317` | `F7F1E5` |
+| Secondary text | `5E594F` | `A6A7B0` |
+| Beak, for filled shapes, with ink on top | `FFB200` | `FFB200` |
+| Accent, for tinted text and icons | `8A5200` | `FFB200` |
 | Success / Warning / Error | `2C7A4B` / `8F6400` / `B3362B` | `7CCB97` / `E9CB6A` / `F28B7D` |
 
 Type is SF Pro in Apple's text styles, so everything follows Dynamic Type. Times use fixed-width digits.
@@ -55,3 +54,15 @@ iPad shows the library sections in a sidebar. The player opens its panels at the
 | Drag up or down on the left, right | Brightness, volume |
 | Hold | Double speed until released |
 | Pinch | Fill the screen, or show the whole picture |
+
+## iPhone Duo
+
+Two layouts, chosen by size and not by device: compact on the outer display, regular on the inner one, where the app looks as it does on iPad. Tab bars and
+toolbars are the system's own, so they move to the side by themselves; every button in them has a symbol for that reason.
+
+The player reads the fold (`Design/Fold.swift`, iOS 27.1):
+
+- **On a table**, half open, the film and its subtitles stand above the fold. Everything to touch lies flat below it and stays visible.
+- **Held like a book**, the film keeps the whole display and only the play buttons move to the right half, out of the fold.
+
+The music screen and the introduction use two equal halves, so the fold falls between them.

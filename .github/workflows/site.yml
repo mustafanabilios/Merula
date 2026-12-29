@@ -1,0 +1,20 @@
+name: Site
+# Publishes the folder site on the branch gh-pages, which GitHub Pages serves.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/site.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: site
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 site/gen.py && rm site/gen.py && touch site/.nojekyll && cd site
+          git init -q -b gh-pages && git add -A && git -c user.name=site -c user.email=site@users.noreply.github.com commit -qm "Site from ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" gh-pages

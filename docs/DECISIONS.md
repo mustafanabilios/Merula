@@ -41,4 +41,4 @@ takes over from the same second, and the one that worked is remembered for next 
 - **No other dependencies.** ZIP reading, subtitle parsing and networking are small and written here.
 - **SwiftData** for the library, `UserDefaults` for settings, Keychain for keys.
 - **Files are not copied.** The library keeps security-scoped bookmarks. Only files that other apps hand over as copies move into
-  Sahra's folder, because iOS has already copied them.
+  Merula's folder, because iOS has already copied them.

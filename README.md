@@ -1,15 +1,20 @@
-# Sahra · سهرة
+<img src="site/assets/icon.png" width="96" align="right" alt="The Merula icon: a blackbird whose beak is a play button">
 
-A video and music player for iPhone and iPad. Open a film, press play, and the subtitles are already there.
+# Merula · ميرولا
+
+A video and music player for iPhone, iPhone Duo and iPad. Open a film, press play, and the subtitles are already there.
 
 - iOS and iPadOS 18 or later, Swift 6, SwiftUI
 - Plays MP4, MOV, MKV, WebM, AVI, WMV, FLV, MPEG, TS, VOB, OGV, HLS and more
 - Arabic and English, right-to-left throughout
 - No account, no ads, no tracking
 
+Website: <https://mustafanabilios.github.io/Merula/> · The project started under the working title Sahra, and folders, targets and the bundle ID still carry it.
+
 ## Build
 
-Open `Sahra.xcodeproj` in Xcode 26.6 or later and run. Packages resolve on their own. On Xcode 26 the universal engine needs a few
+Open `Sahra.xcodeproj` in Xcode 27.1 or later and run. Xcode 26.6 works too, but then an open iPhone Duo shows the app at the size of a
+small phone, because Apple gives the whole display only to apps built with the iOS 27.1 SDK. Packages resolve on their own. On Xcode 26 the universal engine needs a few
 extra compiler flags, because it was written for Xcode 27; they are in [`scripts/archive.sh`](scripts/archive.sh).
 
 There is no Mac needed. All of these start by hand, under Actions:
@@ -18,6 +23,8 @@ There is no Mac needed. All of these start by hand, under Actions:
 | --- | --- |
 | [Build and test](.github/workflows/build.yml) | Everything once: tests on real media files in the Simulator, screenshots, the App Store build unsigned |
 | [TestFlight](.github/workflows/testflight.yml) | Signs the app and sends it to TestFlight |
+| [App Store page](.github/workflows/store.yml) | Fills the draft of the App Store page from the folder `store`: texts, pictures, categories, age rating, review notes, build. Never submits |
+| [Site](.github/workflows/site.yml) | Puts the folder `site` online |
 | [Workbench](.github/workflows/bench.yml) | Holds a Mac for quick rounds. Results land on branches called `capture-…` |
 
 ### Sending it to TestFlight
@@ -50,4 +57,6 @@ People can also enter their own subtitle keys in Settings; those stay in the Key
 | `Sahra/Subtitles` | Automatic choice, online providers |
 | `Sahra/Library` | Import, folders, inspection, artwork |
 | `Sahra/Screens` | Home, Library, Player, Music, Settings |
-| `docs` | [Decisions](docs/DECISIONS.md) · [Architecture](docs/ARCHITECTURE.md) · [Design](docs/DESIGN.md) · [What was tested](docs/TESTING.md) |
+| `store` | Everything on the App Store page |
+| `site` | The website, with the privacy policy and the help page |
+| `docs` | [Brand](docs/BRAND.md) · [Decisions](docs/DECISIONS.md) · [Architecture](docs/ARCHITECTURE.md) · [Design](docs/DESIGN.md) · [What was tested](docs/TESTING.md) |

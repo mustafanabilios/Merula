@@ -1,16 +1,22 @@
 name: TestFlight
-# Builds Sahra, signs it and sends it to TestFlight. Start it by hand: Actions, TestFlight, Run workflow.
+# Builds Merula, signs it and sends it to TestFlight. Start it by hand: Actions, TestFlight, Run workflow.
 # Secrets, with the same names as in the Barq repository: DIST_P12_B64, P12_PASSWORD, ASC_KEY_ID, ASC_ISSUER_ID, ASC_PRIVATE_KEY.
 # Optional, for online services: OPENSUBTITLES_API_KEY, SUBDL_API_KEY, TMDB_ACCESS_TOKEN.
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: "xcode-27 fills the screen of an open iPhone Duo. If GitHub has no such Mac free, it gives up after 15 minutes: run it again."
+        type: choice
+        options: [xcode-27, macos-26-intel]
+        default: xcode-27
 concurrency:
   group: testflight
 permissions:
   contents: read
 jobs:
   upload:
-    runs-on: macos-26-intel
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 90
     env:
       TEAM_ID: ${{ vars.TEAM_ID || '6725Y7P8X6' }}
@@ -28,7 +34,7 @@ jobs:
           [ -z "$MISSING" ] || { echo "::error::Add these repository secrets first (Settings, Secrets and variables, Actions):$MISSING"; exit 1; }
       - name: Xcode
         run: |
-          sudo xcode-select -s "$(ls -d /Applications/Xcode_2[67]*.app | grep -vi beta | sort -V | tail -1)"
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_2[67]*.app | grep -viE 'beta|candidate' | sort -V | tail -1)"
           xcodebuild -version
       - name: Keys for online services
         env:
