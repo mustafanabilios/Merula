@@ -1,0 +1,21 @@
+name: Core tests
+on:
+  push:
+    paths: ["Packages/**", ".github/workflows/core.yml"]
+  workflow_dispatch:
+concurrency:
+  group: core-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: xcode-27
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        run: |
+          swift --version
+          swift test --package-path Packages/SahraCore 2>&1 | tee core.log | grep -vE "^\[|Compiling|Build complete" | tail -120
+          exit ${PIPESTATUS[0]}
