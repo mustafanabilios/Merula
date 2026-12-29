@@ -319,7 +319,7 @@ struct SahraMark: View {
         .environment(\.layoutDirection, .leftToRight)
     }
 
-    private struct Crescent: Shape {
+    private nonisolated struct Crescent: Shape {
         func path(in rect: CGRect) -> Path {
             let side = min(rect.width, rect.height)
             let outer = Path(ellipseIn: CGRect(x: rect.midX - side / 2, y: rect.midY - side / 2, width: side, height: side))
@@ -328,7 +328,7 @@ struct SahraMark: View {
         }
     }
 
-    private struct PlayTriangle: Shape {
+    private nonisolated struct PlayTriangle: Shape {
         func path(in rect: CGRect) -> Path {
             var path = Path()
             let radius = rect.width * 0.16

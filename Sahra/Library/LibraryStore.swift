@@ -350,7 +350,9 @@ final class LibraryStore {
     private func findArtworkOnline(_ id: UUID) async {
         guard preferences.library.findsArtworkOnline, artworkFinder.isConfigured, let item = self.item(id),
               item.kind == .movie || item.kind == .episode, !item.onlineArtworkChecked else { return }
-        guard let match = try? await artworkFinder.find(for: item.identity) else { return }
+        let match: ArtworkFinder.Match?
+        // Offline or refused: ask again another day. "Nothing found" is an answer and is remembered.
+        do { match = try await artworkFinder.find(for: item.identity) } catch { return }
         guard let item = self.item(id) else { return }
         item.onlineArtworkChecked = true
         if let match {

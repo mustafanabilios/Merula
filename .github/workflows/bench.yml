@@ -1,0 +1,35 @@
+name: Workbench
+# Holds one Mac for a while and runs scripts/bench.sh on every new commit, so small fixes do not wait for a runner each time.
+on:
+  workflow_dispatch:
+    inputs:
+      minutes: { description: "Longest session", default: "170" }
+concurrency:
+  group: bench
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  bench:
+    runs-on: xcode-27
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Work
+        env: { TOKEN: "${{ github.token }}" }
+        run: |
+          sudo xcode-select -s /Applications/Xcode_27.2.app; xcodebuild -version
+          URL="https://x-access-token:$TOKEN@github.com/${{ github.repository }}"
+          END=$((SECONDS + ${{ inputs.minutes }} * 60)); LAST=; IDLE=$SECONDS
+          while [ $SECONDS -lt $END ] && [ $((SECONDS - IDLE)) -lt 2400 ]; do
+            git fetch -q origin main && NOW=$(git rev-parse origin/main)
+            if [ "$NOW" != "$LAST" ]; then
+              git reset -q --hard $NOW; LAST=$NOW; echo "== $(git log -1 --format='%h %s')"
+              ( source scripts/bench.conf; [ "$STOP" = yes ] ) && break
+              OUT=$HOME/out; scripts/bench.sh $OUT || true; echo "$NOW" > $OUT/commit.txt
+              ( cd $OUT && git init -q -b capture && git add -A && git -c user.name=bench -c user.email=bench@users.noreply.github.com commit -qm "Bench ${NOW:0:7}" && git push -qf "$URL" capture; rm -rf .git )
+              IDLE=$SECONDS
+            fi
+            sleep 8
+          done

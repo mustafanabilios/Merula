@@ -77,9 +77,9 @@ enum Motion {
 struct PressableStyle: ButtonStyle {
     var scale: CGFloat = 0.97
 
-    func makeBody(configuration: Configuration) -> some View { Body(configuration: configuration, scale: scale) }
+    func makeBody(configuration: Configuration) -> some View { Pressed(configuration: configuration, scale: scale) }
 
-    private struct Body: View {
+    private struct Pressed: View {
         let configuration: Configuration
         let scale: CGFloat
         @Environment(\.accessibilityReduceMotion) private var reduceMotion
