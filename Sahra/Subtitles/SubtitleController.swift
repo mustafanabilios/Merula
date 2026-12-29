@@ -26,6 +26,8 @@ final class SubtitleController {
     private(set) var results: [RankedSubtitle] = []
     private(set) var offset = 0.0
     var supportsTwoEmbedded = false
+    /// The film is ready to look for subtitles online, but nobody has said yet that this is fine.
+    var asksAboutOnline = false
 
     @ObservationIgnored private var item: MediaItem?
     @ObservationIgnored private var fileURL: URL?
@@ -73,6 +75,7 @@ final class SubtitleController {
         secondTimeline = nil
         (visible, secondVisible, embedded, files, results) = ([], [], [], [], [])
         (choice, secondChoice, status, offset) = (.off, .off, .idle, 0)
+        asksAboutOnline = false
     }
 
     /// The engine changed under the same title: keep every choice.
@@ -217,6 +220,7 @@ final class SubtitleController {
             return
         }
         if let standIn { apply(standIn) }
+        guard wanted.knowsAboutOnline else { return asksAboutOnline = true }
         await searchOnline(automatically: true, only: standIn == nil ? nil : main)
         guard !Task.isCancelled, let standIn, choice == standIn else { return }
         if status == .needsChoice || status == .nothingFound { status = .idle }
@@ -236,6 +240,14 @@ final class SubtitleController {
         apply(.off)
         status = .idle
         work = Task { await chooseAutomatically() }
+    }
+
+    /// The answer to the one question before the first search.
+    func answerAboutOnline(_ isWelcome: Bool) {
+        asksAboutOnline = false
+        preferences.subtitles.searchesOnline = isWelcome
+        preferences.subtitles.knowsAboutOnline = true
+        if isWelcome { languageChanged() }
     }
 
     private func finishAutomatic(_ new: SubtitleChoice) {

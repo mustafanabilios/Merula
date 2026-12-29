@@ -330,8 +330,8 @@ private struct PrivacySettings: View {
 /// Pages on the web. The site lives in the `site` folder of the repository.
 nonisolated enum AppLinks {
     static let site = URL(string: "https://mustafanabilios.github.io/Merula/")!
-    static let privacy = site.appending(path: "privacy.html")
-    static let support = site.appending(path: "support.html")
+    static let privacy = site.appending(path: "privacy/")
+    static let support = site.appending(path: "support/")
 }
 
 private struct AboutSettings: View {

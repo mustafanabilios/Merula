@@ -38,7 +38,11 @@ func eventually(within seconds: Double = 45, _ condition: () -> Bool) async -> B
 
 extension AppModel {
     /// A model with an empty library that nothing else can see.
-    static func temporary(service: SubtitleService = SubtitleService(providers: [])) -> AppModel { AppModel(inMemory: true, subtitleService: service) }
+    static func temporary(service: SubtitleService = SubtitleService(providers: [])) -> AppModel {
+        let model = AppModel(inMemory: true, subtitleService: service)
+        model.preferences.subtitles.knowsAboutOnline = true
+        return model
+    }
 
     func add(_ url: URL) async throws -> MediaItem {
         let item = try #require(await library.add([url]).first)

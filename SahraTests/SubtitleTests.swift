@@ -140,6 +140,22 @@ import Testing
         #expect(await eventually { texts(model.player) == ["Good evening"] })
     }
 
+    /// Nobody has been told yet what a search sends, so there is a question first and nothing goes out.
+    @Test(.timeLimit(.minutes(4))) func nothingIsSentBeforeTheQuestionIsAnswered() async throws {
+        let good = SubtitleCandidate(provider: "Fake", reference: "4", language: "ar", releaseName: "Low.Tide.2024.WEB-DL-ABC")
+        let model = AppModel.temporary(service: SubtitleService(providers: [FakeProvider(candidates: [good])]))
+        arabicFirst(model)
+        model.preferences.subtitles.knowsAboutOnline = false
+        let item = try await film(model)
+        defer { model.player.stop() }
+        model.player.play(item)
+        #expect(await eventually { model.player.subtitles.asksAboutOnline })
+        #expect(item.subtitleFiles.isEmpty && model.player.subtitles.status == .idle)
+        model.player.subtitles.answerAboutOnline(true)
+        #expect(await eventually { texts(model.player) == ["Low.Tide.2024.WEB-DL-ABC"] })
+        #expect(model.preferences.subtitles.knowsAboutOnline)
+    }
+
     @Test(.timeLimit(.minutes(4))) func anUnsureMatchIsOfferedInstead() async throws {
         let other = SubtitleCandidate(provider: "Fake", reference: "2", language: "ar", releaseName: "High.Tide.1987.DVDRip")
         let model = AppModel.temporary(service: SubtitleService(providers: [FakeProvider(candidates: [other])]))

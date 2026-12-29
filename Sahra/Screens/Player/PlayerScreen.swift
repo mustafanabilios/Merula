@@ -138,6 +138,12 @@ struct PlayerScreen: View {
         }
         .onChange(of: player.phase) { _, phase in if phase == .paused || phase == .ended { interface.keep() } else if phase == .playing, interface.showsControls { interface.reveal() } }
         .onChange(of: player.item?.id) { interface.panel = nil }
+        .alert("Look for subtitles online?", isPresented: Bindable(player.subtitles).asksAboutOnline) {
+            Button("Look for Subtitles") { player.subtitles.answerAboutOnline(true) }
+            Button("Not Now", role: .cancel) { player.subtitles.answerAboutOnline(false) }
+        } message: {
+            Text("Merula sends the title and a fingerprint of the file to OpenSubtitles and SubDL. Never the video itself.")
+        }
         .accessibilityAction(.escape) { player.closePlayer() }
         .accessibilityAction(.magicTap) { player.togglePlayPause() }
     }

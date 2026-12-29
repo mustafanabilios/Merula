@@ -63,6 +63,10 @@ struct WelcomeScreen: View {
         }
         .background(Theme.Colors.background.ignoresSafeArea())
         .sensoryFeedback(.selection, trigger: page)
+        .onChange(of: page) { old, _ in
+            // That page explained it, and the switch on it was left on or turned off.
+            if old == .subtitles { preferences.subtitles.knowsAboutOnline = true }
+        }
         .accessibilityIdentifier("welcome")
     }
 
@@ -97,12 +101,28 @@ struct WelcomeScreen: View {
         VStack(alignment: isCentered ? .center : .leading, spacing: Theme.Spacing.m) {
             Text(shown.title).font(.largeTitle.weight(.bold)).foregroundStyle(Theme.Colors.primaryText).accessibilityAddTraits(.isHeader)
             Text(shown.text).font(.body).foregroundStyle(Theme.Colors.secondaryText)
-            if shown == .subtitles { SubtitleLanguageMenu(preferences: preferences, isProminent: true).padding(.top, Theme.Spacing.xs) }
+            if shown == .subtitles {
+                SubtitleLanguageMenu(preferences: preferences, isProminent: true).padding(.top, Theme.Spacing.xs)
+                OnlineConsent(preferences: preferences)
+            }
         }
         .multilineTextAlignment(isCentered ? .center : .leading)
         .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: 440, alignment: isCentered ? .center : .leading)
         .frame(maxWidth: .infinity, alignment: isCentered ? .center : .leading)
+    }
+
+    /// Says what a search sends before the first one happens, with the switch right next to it.
+    private struct OnlineConsent: View {
+        @Bindable var preferences: Preferences
+        var body: some View {
+            Toggle(isOn: $preferences.subtitles.searchesOnline) {
+                Text("Sends the title and a fingerprint of the file to OpenSubtitles and SubDL. Never the video itself.")
+                    .font(.footnote).foregroundStyle(Theme.Colors.secondaryText).multilineTextAlignment(.leading)
+            }
+            .tint(Theme.Colors.beak)
+            .accessibilityLabel("Find Subtitles Online")
+        }
     }
 
     private func footer(isWide: Bool) -> some View {

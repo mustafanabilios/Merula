@@ -43,6 +43,8 @@ nonisolated struct SubtitlePreferences: PreferenceSection {
     var secondaryLanguage = ""
     var turnsOnAutomatically = true
     var searchesOnline = true
+    /// Whether this person has been told what a search sends and to whom. Nothing goes out before that.
+    var knowsAboutOnline = false
     /// 1 is the normal size.
     var size = 1.0
     var tint = CaptionTint.white
@@ -73,7 +75,8 @@ nonisolated struct LibraryPreferences: PreferenceSection {
     var usesGrid = true
     var sort = LibrarySort.added
     var isAscending = false
-    var findsArtworkOnline = true
+    /// Off until someone wants it: a search tells TMDB the title.
+    var findsArtworkOnline = false
 }
 
 /// Settings that survive launches. Each section is one JSON value merged over its defaults,

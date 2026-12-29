@@ -1581,6 +1581,26 @@
     }
    }
   },
+  "Look for Subtitles": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ابحث عن الترجمة"
+     }
+    }
+   }
+  },
+  "Look for subtitles online?": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "نبحث عن الترجمة على الإنترنت؟"
+     }
+    }
+   }
+  },
   "Looking for subtitles…": {
    "localizations": {
     "ar": {
@@ -1667,6 +1687,16 @@
      "stringUnit": {
       "state": "translated",
       "value": "لا تستطيع ميرولا فتح هذا الملف"
+     }
+    }
+   }
+  },
+  "Merula sends the title and a fingerprint of the file to OpenSubtitles and SubDL. Never the video itself.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ترسل ميرولا العنوان وبصمة من الملف إلى OpenSubtitles وSubDL. ولا ترسل الفيديو نفسه أبدًا."
      }
     }
    }
@@ -1807,6 +1837,16 @@
      "stringUnit": {
       "state": "translated",
       "value": "عادي"
+     }
+    }
+   }
+  },
+  "Not Now": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ليس الآن"
      }
     }
    }
@@ -2531,6 +2571,16 @@
      "stringUnit": {
       "state": "translated",
       "value": "تحديد"
+     }
+    }
+   }
+  },
+  "Sends the title and a fingerprint of the file to OpenSubtitles and SubDL. Never the video itself.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "نرسل العنوان وبصمة من الملف إلى OpenSubtitles وSubDL، ولا نرسل الفيديو نفسه أبدًا."
      }
     }
    }

@@ -62,7 +62,8 @@ AR = {
 "Subtitles come to you":"الترجمة تأتي إليك","Open a film and Merula looks for subtitles in your language. Which one do you read?":"افتح الفيلم، وتبحث ميرولا عن ترجمة بلغتك. بأي لغة تقرأ؟",
 "Always where you left off":"تكمل من حيث توقفت","Stop any film, any time. Merula remembers the second. Swipe to jump, hold for double speed.":"أوقف أي فيلم متى شئت، وميرولا تتذكر الثانية نفسها. اسحب للتنقل، واضغط مطوّلًا للسرعة المضاعفة.",
 "Just you and your films":"أنت وأفلامك فقط","No ads, no account, no tracking. Your videos never leave your device.":"بلا إعلانات، بلا حساب، بلا تتبّع. وفيديوهاتك لا تغادر جهازك.",
-"Skip":"تخطي","Continue":"متابعة","Get Started":"ابدأ","Watch a Short Film First":"شاهد فيلمًا قصيرًا أولًا","Watch a Short Film":"شاهد فيلمًا قصيرًا","Page %lld of %lld":"صفحة %lld من %lld",
+"Look for subtitles online?":"نبحث عن الترجمة على الإنترنت؟","Look for Subtitles":"ابحث عن الترجمة","Not Now":"ليس الآن","Merula sends the title and a fingerprint of the file to OpenSubtitles and SubDL. Never the video itself.":"ترسل ميرولا العنوان وبصمة من الملف إلى OpenSubtitles وSubDL. ولا ترسل الفيديو نفسه أبدًا.",
+"Sends the title and a fingerprint of the file to OpenSubtitles and SubDL. Never the video itself.":"نرسل العنوان وبصمة من الملف إلى OpenSubtitles وSubDL، ولا نرسل الفيديو نفسه أبدًا.","Skip":"تخطي","Continue":"متابعة","Get Started":"ابدأ","Watch a Short Film First":"شاهد فيلمًا قصيرًا أولًا","Watch a Short Film":"شاهد فيلمًا قصيرًا","Page %lld of %lld":"صفحة %lld من %lld",
 "Ads":"إعلانات","Account":"حساب","Tracking":"تتبّع","First Song":"الأغنية الأولى","Website":"الموقع","Help and Contact":"المساعدة والتواصل","Privacy Policy":"سياسة الخصوصية","Show the Introduction Again":"اعرض المقدمة مجددًا",
 }
 PLURAL = {
