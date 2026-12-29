@@ -60,7 +60,7 @@ duo)
   # iPhone Duo has two displays and a hinge, and simctl cannot move the hinge. What does the Simulator offer, and how does the app look on both displays?
   D=$(udid "iPhone Duo"); xcrun simctl boot $D 2>/dev/null; xcrun simctl bootstatus $D -b > /dev/null 2>&1
   APP=$(find $HOME/dd -path "*Debug-iphonesimulator/Sahra.app" -type d | head -1); CLIPS=$(find $HOME/dd -path "*SahraUITests.xctest/Samples" -type d | head -1)
-  { xcodebuild -version; xcrun simctl list devices available; xcrun simctl io $D enumerate; xcrun simctl io 2>&1 | head -60; ls "$(xcode-select -p)/Applications"; plutil -p "$APP/Info.plist" | grep -E "SDK|DTX|Platform"; } > "$OUT/duo.txt" 2>&1
+  { xcodebuild -version; xcrun simctl list devices available; grep -oE "SDK_2[67][0-9]*" $HOME/build.log | sort | uniq -c; ls -d /Applications/Xcode*; xcrun simctl io $D enumerate; xcrun simctl io 2>&1 | head -60; ls "$(xcode-select -p)/Applications"; plutil -p "$APP/Info.plist" | grep -E "SDK|DTX|Platform"; } > "$OUT/duo.txt" 2>&1
   xcrun simctl install $D "$APP"
   look() { for V in primary primary-1; do xcrun simctl io $D screenshot --display=$V --type=jpeg "$OUT/shots/duo-$1-$V.jpg" >> "$OUT/duo.txt" 2>&1; done; }
   start() { xcrun simctl terminate $D com.mustafanabil.sahra 2>/dev/null; xcrun simctl launch $D com.mustafanabil.sahra -SahraTemporaryLibrary -SahraSamples "$CLIPS" "$@" >> "$OUT/duo.txt" 2>&1; sleep 25; }
