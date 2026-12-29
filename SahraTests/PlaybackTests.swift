@@ -54,6 +54,31 @@ import Testing
         report("MATRIX|mp4-av1-aac.mp4|MP4|AV1|AAC|\(model.player.engineKind?.rawValue ?? "none")|\(model.player.phase == .playing ? "yes" : "no")|–|\(String(format: "%.2f", model.player.metrics.timeToFirstFrame ?? -1))|–")
     }
 
+    /// Jumping around and pressing play at once must never leave a film standing still.
+    @Test(.timeLimit(.minutes(4)), arguments: ["mp4-h264-aac.mp4", "mkv-h264-aac.mkv", "mkv-h264-dts.mkv", "mkv-h264-truehd.mkv", "webm-vp9-opus.webm", "avi-mpeg4-mp3.avi"])
+    func survivesJumpingAround(file: String) async throws {
+        let model = AppModel.temporary()
+        let player = model.player
+        let item = try await model.add(try Fixture.url(file))
+        defer { player.stop() }
+        player.play(item)
+        #expect(await eventually { player.phase == .playing && player.clock.time > 0.3 })
+        var slowest = 0.0
+        for (round, part) in [0.6, 0.2, 0.7, 0.4, 0.1, 0.5, 0.3, 0.65].enumerated() {
+            let target = item.duration * part
+            if round.isMultiple(of: 2) { player.pause() }
+            player.seek(to: target)
+            // Sometimes play comes while the jump is still under way, sometimes just after it.
+            if !round.isMultiple(of: 4) { #expect(await eventually { abs(player.clock.time - target) < 0.6 }) }
+            player.resume()
+            let began = ContinuousClock.now
+            let moved = await eventually(within: 20) { player.phase == .playing && player.clock.time > target + 0.3 && player.clock.time < target + 6 }
+            #expect(moved, "round \(round): stuck at \(player.clock.time) after jumping to \(target), \(player.phase)")
+            slowest = max(slowest, (ContinuousClock.now - began).seconds)
+        }
+        report("JUMPS|\(file)|slowest \(String(format: "%.2f", slowest)) s|pushes \(player.metrics.nudges)")
+    }
+
     // MARK: Fallback and failure
 
     @Test(.timeLimit(.minutes(4))) func fallsBackToTheOtherEngine() async throws {

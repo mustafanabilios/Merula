@@ -28,7 +28,7 @@ build)
 unit)
   D=$(udid "iPhone 17"); xcrun simctl boot $D 2>/dev/null; rm -rf $HOME/unit.xcresult
   xcodebuild test-without-building $P -destination "id=$D" -only-testing:"${UNIT:-SahraTests}" -parallel-testing-enabled NO -resultBundlePath $HOME/unit.xcresult > $HOME/unit.log 2>&1
-  echo "unit $?" >> "$OUT/status.txt"; grep -E "✘|✔|NOW\||MATRIX|SUBS\||Test run|error:|rash|TEST |BUG|Fatal" $HOME/unit.log | grep -vE "CoreData|SessionCore|\[demux\]" | clean | cut -c1-900 > "$OUT/unit.txt"; tail -c 200000 $HOME/unit.log > "$OUT/unit-full.txt"
+  echo "unit $?" >> "$OUT/status.txt"; grep -E "✘|✔|NOW\||MATRIX|SUBS\||JUMPS\||Stuck|Test run|error:|rash|TEST |BUG|Fatal" $HOME/unit.log | grep -vE "CoreData|SessionCore|\[demux\]" | clean | cut -c1-900 > "$OUT/unit.txt"; tail -c 200000 $HOME/unit.log > "$OUT/unit-full.txt"; gzip -c $HOME/unit.log > "$OUT/unit-all.gz"
   grep -n -B160 "Restarting after" $HOME/unit.log | grep -vE "CoreData" | clean | cut -c1-500 > "$OUT/before-crash.txt"; sleep 8
   find $HOME/Library/Logs/DiagnosticReports $HOME/Library/Logs/CrashReporter -name "Sahra*" -mmin -20 -exec cp {} "$OUT/" \; 2>/dev/null;;
 ui)

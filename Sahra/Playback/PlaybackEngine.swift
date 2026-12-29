@@ -90,6 +90,8 @@ nonisolated enum PlaybackFailure: Error, Equatable, Sendable {
 
 /// Numbers that describe how playback really went.
 nonisolated struct PlaybackMetrics: Equatable, Sendable {
+    /// How often a stuck engine had to be pushed on.
+    var nudges = 0
     var timeToFirstFrame: Double?
     var stalls = 0
     var droppedFrames: Int?

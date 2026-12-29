@@ -65,6 +65,9 @@ final class PlaybackCenter {
     @ObservationIgnored private var ticker: Timer?
     @ObservationIgnored private var lastSave = Date.distantPast
     @ObservationIgnored private var isSeeking = false
+    @ObservationIgnored private var watchedTime = -1.0
+    @ObservationIgnored private var stuckSince: ContinuousClock.Instant?
+    @ObservationIgnored private var nudges = 0
     @ObservationIgnored private var seekGeneration = 0
     @ObservationIgnored private var resumeAfterInterruption = false
     @ObservationIgnored private var sleepTask: Task<Void, Never>?
@@ -372,6 +375,8 @@ final class PlaybackCenter {
             // A newer seek owns the clock now.
             guard generation == seekGeneration else { return }
             isSeeking = false
+            // Pressing play during a jump can get lost.
+            if engine.signals.wantsPlayback { engine.play() }
             metrics.lastSeek = (ContinuousClock.now - began).seconds
             refresh()
             nowPlaying.update(for: self)
@@ -542,12 +547,32 @@ final class PlaybackCenter {
             subtitles.update(at: time)
         }
         if let start = loop.jump(at: time) { return seek(to: start) }
+        watch(time)
         if phase == .playing, Date().timeIntervalSince(lastSave) > 5, let item {
             // The library is written on pause and close. In between a tiny note is enough, and no list has to redraw.
             lastSave = Date()
             PlaybackCheckpoint(id: item.id, position: time, duration: clock.duration, date: Date()).store()
         }
         if let dropped = (engine as? AppleEngine)?.droppedFrames, preferences.playback.showsDetails, metrics.droppedFrames != dropped { metrics.droppedFrames = dropped }
+    }
+
+    /// Playing, but the clock stands still: an engine can miss its start right after a jump. A file on the device never has a reason to
+    /// wait this long, so it is started again, and if that does not help, sent to the same place once more.
+    private func watch(_ time: Double) {
+        guard phase.isActive, item?.isRemote == false, clock.duration <= 0 || time < clock.duration - 1 else { return stuckSince = nil }
+        guard abs(time - watchedTime) < 0.05 else {
+            watchedTime = time
+            stuckSince = nil
+            nudges = 0
+            return
+        }
+        guard let since = stuckSince else { return stuckSince = .now }
+        guard ContinuousClock.now - since > .seconds(3), nudges < 3 else { return }
+        stuckSince = nil
+        nudges += 1
+        metrics.nudges += 1
+        Log.playback.notice("Stuck at \(time, format: .fixed(precision: 2)) s, push \(self.nudges)")
+        if nudges == 1 { engine?.play() } else { seek(to: time) }
     }
 
     // MARK: Sleep
