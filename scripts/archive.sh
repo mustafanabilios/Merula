@@ -2,7 +2,7 @@
 # archive.sh path [settings]: the App Store build, with symbols, for real devices.
 set -o pipefail
 ARCHIVE=$1; shift
-FLAGS=(); xcodebuild -version | grep -q "Xcode 26" && FLAGS=('OTHER_SWIFT_FLAGS=$(inherited) -Xfrontend -solver-scope-threshold=100000000 -Xfrontend -solver-memory-threshold=4000000000 -Xfrontend -solver-expression-time-threshold=900')
+FLAGS=(); [[ "$(xcodebuild -version)" == *"Xcode 26"* ]] && FLAGS=('OTHER_SWIFT_FLAGS=$(inherited) -Xfrontend -solver-scope-threshold=100000000 -Xfrontend -solver-memory-threshold=4000000000 -Xfrontend -solver-expression-time-threshold=900')
 xcodebuild archive -project Sahra.xcodeproj -scheme Sahra -configuration Release -destination "generic/platform=iOS" -archivePath "$ARCHIVE" \
   -clonedSourcePackagesDirPath "$HOME/spm" COMPILER_INDEX_STORE_ENABLE=NO "${FLAGS[@]}" "$@" > "$HOME/archive.log" 2>&1 ||
   { grep -E "error:" "$HOME/archive.log" | sort -u | head -40; tail -20 "$HOME/archive.log"; exit 1; }

@@ -124,7 +124,12 @@ import Testing
 }
 
 @Suite struct FingerprintTests {
-    private var sample: Data { Data((0..<200_000).map { UInt8(($0 * 7 + $0 / 251) & 0xFF) }) }
+    private var sample: Data {
+        Data((0..<200_000).map { (index: Int) -> UInt8 in
+            let value: Int = index * 7 + index / 251
+            return UInt8(value & 0xFF)
+        })
+    }
 
     @Test func movieHashMatchesAReferenceImplementation() {
         let data = sample
