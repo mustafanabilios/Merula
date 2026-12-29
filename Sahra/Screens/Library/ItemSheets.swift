@@ -58,14 +58,13 @@ struct DetailsSheet: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Done") {
-                            library.save()
-                            dismiss()
-                        }
+                        DoneButton { dismiss() }
                     }
                 }
         }
         .onAppear { item = library.item(id) }
+        // Also when the sheet is swiped away.
+        .onDisappear { library.save() }
     }
 }
 

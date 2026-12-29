@@ -15,14 +15,27 @@ struct RootView: View {
         @Bindable var player = player
         ZStack {
             MainTabs()
-                .accessibilityHidden(player.isPlayerPresented)
-                .allowsHitTesting(!player.isPlayerPresented)
+                .accessibilityHidden(player.isPlayerPresented || model.showsWelcome || model.showsSplash)
+                .allowsHitTesting(!player.isPlayerPresented && !model.showsWelcome)
             if player.isPlayerPresented {
                 PlayerScreen()
                     .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.96)))
-                    .zIndex(1)
+                    .zIndex(2)
+            }
+            if model.showsWelcome {
+                WelcomeScreen { exit in
+                    withAnimation(reduceMotion ? Motion.fade : Motion.scene) { model.preferences.welcomeVersion = WelcomeScreen.version }
+                    if exit == .sample { Task { await model.playSample() } }
+                }
+                .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 1.04)))
+                .zIndex(1)
+            }
+            if model.showsSplash, !player.isPlayerPresented {
+                SplashView(isFirst: model.showsWelcome) { model.showsSplash = false }.zIndex(3)
             }
         }
+        // A film that another app hands over never waits for the opening scene.
+        .onChange(of: player.isPlayerPresented) { _, shown in if shown { model.showsSplash = false } }
         .animation(Motion.scene, value: player.isPlayerPresented)
         .fullScreenCover(isPresented: $player.isListeningPresented) { ListeningScreen() }
         .sheet(item: $model.sheet) { sheet in

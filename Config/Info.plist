@@ -74,6 +74,8 @@
 		<string>en</string>
 		<string>ar</string>
 	</array>
+	<key>CFBundleName</key>
+	<string>Merula</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
@@ -84,7 +86,7 @@
 		<true/>
 	</dict>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Sahra plays videos from addresses on your own network when you open one.</string>
+	<string>Merula plays videos from addresses on your own network when you open one.</string>
 	<key>OpenSubtitlesAPIKey</key>
 	<string>$(OPENSUBTITLES_API_KEY)</string>
 	<key>SubDLAPIKey</key>

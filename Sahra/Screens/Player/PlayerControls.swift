@@ -4,18 +4,40 @@ import SwiftUI
 
 struct PlayerControls: View {
     let isWide: Bool
+    /// Below the fold instead of over the film.
+    var isOnTable = false
+    /// How far the middle controls move aside to keep clear of the fold.
+    var shift: CGFloat = 0
     @Environment(PlayerInterface.self) private var interface
     @Environment(PlaybackCenter.self) private var player
     @Environment(\.horizontalSizeClass) private var widthClass
+    @Environment(\.verticalSizeClass) private var heightClass
 
-    private var isVisible: Bool { interface.showsControls && interface.panel == nil }
+    private var isVisible: Bool { (interface.showsControls || isOnTable) && interface.panel == nil }
 
     // Taken away and not only made invisible: VoiceOver and Voice Control would still find buttons that cannot be seen.
     var body: some View {
         ZStack {
-            if isVisible { controls.transition(.opacity) }
+            if isVisible { Group { if isOnTable { table } else { controls } }.transition(.opacity) }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    /// With a half of its own, nothing has to lie on top of anything else.
+    private var table: some View {
+        VStack(spacing: 0) {
+            topBar
+            Spacer(minLength: 8)
+            transport
+            Spacer(minLength: 8)
+            bottomBar
+        }
+        .padding(.horizontal, 24)
+        .padding(.vertical, 14)
+        .foregroundStyle(.white)
+        .environment(\.layoutDirection, .leftToRight)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("player.controls")
     }
 
     private var controls: some View {
@@ -37,7 +59,7 @@ struct PlayerControls: View {
             .padding(.horizontal, isWide ? 24 : 16)
             .padding(.vertical, 10)
 
-            if interface.indicator == nil { transport }
+            if interface.indicator == nil { transport.offset(x: shift) }
         }
         .foregroundStyle(.white)
         // Going back is left and forward is right in every language, as on any player.
@@ -128,7 +150,8 @@ struct PlayerControls: View {
                     interface.reveal()
                 }
                 .accessibilityValue(player.fit.name)
-                if UIDevice.current.userInterfaceIdiom == .phone { RotateButton() }
+                // The large inner display of iPhone Duo turns by itself and ignores requests, like an iPad.
+                if UIDevice.current.userInterfaceIdiom == .phone, widthClass == .compact || heightClass == .compact { RotateButton() }
                 LabeledControl(symbol: "ellipsis", title: "More", showsTitle: false) { interface.open(.more) }.accessibilityIdentifier("player.more")
             }
         }

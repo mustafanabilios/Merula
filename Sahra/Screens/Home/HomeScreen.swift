@@ -28,7 +28,7 @@ struct HomeScreen: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
-                    Text("Sahra").font(.system(.headline, design: .rounded, weight: .bold)).accessibilityAddTraits(.isHeader)
+                    WordmarkView().frame(height: 30)
                 }
                 ToolbarItem(placement: .topBarLeading) {
                     Button { model.sheet = .settings } label: { Label("Settings", systemImage: "gearshape") }.accessibilityIdentifier("settings")
@@ -167,7 +167,7 @@ private struct ContinueHero: View {
             .foregroundStyle(Theme.Colors.onAccent)
             .padding(.horizontal, 20)
             .frame(minHeight: 48)
-            .background(Theme.Colors.accent, in: Capsule())
+            .background(Theme.Colors.beak, in: Capsule())
     }
 }
 
@@ -277,43 +277,43 @@ private struct LibraryOverview: View {
 private struct FirstVisit: View {
     @Environment(AppModel.self) private var model
     @Environment(Preferences.self) private var preferences
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.verticalSizeClass) private var heightClass
-    @State private var isLit = false
 
     private var isLow: Bool { heightClass == .compact }
 
     var body: some View {
         CenteredScroll {
             VStack(spacing: isLow ? Theme.Spacing.m : Theme.Spacing.l) {
-                SahraMark().frame(width: isLow ? 64 : 104, height: isLow ? 64 : 104)
-                    .shadow(color: Theme.Colors.accent.opacity(isLit ? 0.55 : 0), radius: 46)
-                    .opacity(isLit ? 1 : 0.4)
+                MerulaMark(isAlive: true).frame(width: isLow ? 96 : 168)
                     .padding(.bottom, Theme.Spacing.s)
                 Text("What are we watching tonight?").font(Theme.Fonts.hero).multilineTextAlignment(.center).foregroundStyle(Theme.Colors.primaryText)
                     .fixedSize(horizontal: false, vertical: true)
-                Text("Add a video from your phone, a drive or a server. It stays where it is, and Sahra remembers where you stopped.")
+                Text("Add a video from your phone, a drive or a server. It stays where it is, and Merula remembers where you stopped.")
                     .font(.body).foregroundStyle(Theme.Colors.secondaryText).multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                 AddMenu {
                     Label("Add Videos", systemImage: "plus")
                         .font(.headline).foregroundStyle(Theme.Colors.onAccent)
                         .padding(.horizontal, 26).frame(minHeight: 52)
-                        .background(Theme.Colors.accent, in: Capsule())
+                        .background(Theme.Colors.beak, in: Capsule())
                 }
                 .padding(.top, Theme.Spacing.s)
+                Button("Watch a Short Film") { Task { await model.playSample() } }
+                    .font(.body.weight(.medium)).foregroundStyle(Theme.Colors.accent)
+                    .frame(minHeight: 44).contentShape(Rectangle())
+                    .accessibilityIdentifier("first.sample")
                 SubtitleLanguageMenu(preferences: preferences)
             }
             .frame(maxWidth: isLow ? 520 : 420)
             .padding(isLow ? Theme.Spacing.m : Theme.Spacing.xl)
         }
-        .onAppear { withAnimation(reduceMotion ? nil : .easeOut(duration: 1.1).delay(0.15)) { isLit = true } }
     }
 }
 
 /// The one question worth asking before the first film. Everything else has a sensible answer already.
-private struct SubtitleLanguageMenu: View {
+struct SubtitleLanguageMenu: View {
     @Bindable var preferences: Preferences
+    var isProminent = false
 
     var body: some View {
         Menu {
@@ -325,49 +325,11 @@ private struct SubtitleLanguageMenu: View {
                 Image(systemName: "chevron.up.chevron.down").font(.caption)
             }
             .font(.subheadline.weight(.medium))
-            .foregroundStyle(Theme.Colors.secondaryText)
-            .padding(.horizontal, 14).frame(minHeight: 44).contentShape(Rectangle())
+            .foregroundStyle(isProminent ? Theme.Colors.primaryText : Theme.Colors.secondaryText)
+            .padding(.horizontal, isProminent ? 18 : 14).frame(minHeight: isProminent ? 50 : 44)
+            .background { if isProminent { Capsule().fill(Theme.Colors.elevated).strokeBorder(Theme.Colors.hairline, lineWidth: 1) } }
+            .contentShape(Rectangle())
         }
         .accessibilityIdentifier("first.subtitles")
-    }
-}
-
-/// A crescent holding a play triangle: an evening, and something to watch.
-struct SahraMark: View {
-    var body: some View {
-        GeometryReader { proxy in
-            let side = min(proxy.size.width, proxy.size.height)
-            ZStack {
-                Crescent().fill(Theme.Colors.accent)
-                PlayTriangle().fill(Theme.Colors.accent).frame(width: side * 0.30, height: side * 0.34).offset(x: side * 0.13, y: -side * 0.03)
-            }
-            .frame(width: side, height: side)
-        }
-        .accessibilityHidden(true)
-        // The mark is a drawing, so it does not flip in Arabic.
-        .environment(\.layoutDirection, .leftToRight)
-    }
-
-    private nonisolated struct Crescent: Shape {
-        func path(in rect: CGRect) -> Path {
-            let side = min(rect.width, rect.height)
-            let outer = Path(ellipseIn: CGRect(x: rect.midX - side / 2, y: rect.midY - side / 2, width: side, height: side))
-            let inner = Path(ellipseIn: CGRect(x: rect.midX - side * 0.24, y: rect.midY - side * 0.44, width: side * 0.80, height: side * 0.80))
-            return outer.subtracting(inner)
-        }
-    }
-
-    private nonisolated struct PlayTriangle: Shape {
-        func path(in rect: CGRect) -> Path {
-            var path = Path()
-            let radius = rect.width * 0.16
-            let a = CGPoint(x: rect.minX, y: rect.minY), b = CGPoint(x: rect.maxX, y: rect.midY), c = CGPoint(x: rect.minX, y: rect.maxY)
-            path.move(to: CGPoint(x: rect.minX, y: rect.midY))
-            path.addArc(tangent1End: a, tangent2End: b, radius: radius)
-            path.addArc(tangent1End: b, tangent2End: c, radius: radius)
-            path.addArc(tangent1End: c, tangent2End: a, radius: radius)
-            path.closeSubpath()
-            return path
-        }
     }
 }

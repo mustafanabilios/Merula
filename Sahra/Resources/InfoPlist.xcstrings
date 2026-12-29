@@ -6,13 +6,13 @@
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Sahra"
+      "value": "Merula"
      }
     },
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "سهرة"
+      "value": "ميرولا"
      }
     }
    }
@@ -22,13 +22,13 @@
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Sahra plays videos from addresses on your own network when you open one."
+      "value": "Merula plays videos from addresses on your own network when you open one."
      }
     },
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "تشغّل سهرة الفيديوهات من عناوين على شبكتك عندما تفتح واحدًا منها."
+      "value": "تشغّل ميرولا الفيديوهات من عناوين على شبكتك عندما تفتح واحدًا منها."
      }
     }
    }

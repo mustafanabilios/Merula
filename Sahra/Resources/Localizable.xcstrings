@@ -273,6 +273,16 @@
     }
    }
   },
+  "Account": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حساب"
+     }
+    }
+   }
+  },
   "Acknowledgements": {
    "localizations": {
     "ar": {
@@ -313,12 +323,12 @@
     }
    }
   },
-  "Add a video from your phone, a drive or a server. It stays where it is, and Sahra remembers where you stopped.": {
+  "Add a video from your phone, a drive or a server. It stays where it is, and Merula remembers where you stopped.": {
    "localizations": {
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "أضف فيديو من هاتفك أو من قرص أو من خادم. يبقى في مكانه، وسهرة تتذكر أين توقفت."
+      "value": "أضف فيديو من هاتفك أو من قرص أو من خادم. يبقى في مكانه، وميرولا تتذكر أين توقفت."
      }
     }
    }
@@ -373,6 +383,16 @@
     }
    }
   },
+  "Ads": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إعلانات"
+     }
+    }
+   }
+  },
   "Advanced": {
    "localizations": {
     "ar": {
@@ -389,6 +409,16 @@
      "stringUnit": {
       "state": "translated",
       "value": "الكل"
+     }
+    }
+   }
+  },
+  "Always where you left off": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تكمل من حيث توقفت"
      }
     }
    }
@@ -657,6 +687,16 @@
     }
    }
   },
+  "Continue": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "متابعة"
+     }
+    }
+   }
+  },
   "Continue Watching": {
    "localizations": {
     "ar": {
@@ -907,12 +947,12 @@
     }
    }
   },
-  "Files in Sahra’s Folder": {
+  "Files in Merula’s Folder": {
    "localizations": {
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "الملفات في مجلد سهرة"
+      "value": "الملفات في مجلد ميرولا"
      }
     }
    }
@@ -997,6 +1037,16 @@
     }
    }
   },
+  "First Song": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الأغنية الأولى"
+     }
+    }
+   }
+  },
   "First picture after": {
    "localizations": {
     "ar": {
@@ -1017,12 +1067,12 @@
     }
    }
   },
-  "For films and series, Sahra sends the title and a short fingerprint of the file to the subtitle service. Never the video itself.": {
+  "For films and series, Merula sends the title and a short fingerprint of the file to the subtitle service. Never the video itself.": {
    "localizations": {
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "للأفلام والمسلسلات، ترسل سهرة العنوان وبصمة قصيرة من الملف إلى خدمة الترجمة. ولا ترسل الفيديو نفسه أبدًا."
+      "value": "للأفلام والمسلسلات، ترسل ميرولا العنوان وبصمة قصيرة من الملف إلى خدمة الترجمة. ولا ترسل الفيديو نفسه أبدًا."
      }
     }
    }
@@ -1171,6 +1221,16 @@
     }
    }
   },
+  "Get Started": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ابدأ"
+     }
+    }
+   }
+  },
   "Getting the subtitle…": {
    "localizations": {
     "ar": {
@@ -1197,6 +1257,16 @@
      "stringUnit": {
       "state": "translated",
       "value": "الارتفاع"
+     }
+    }
+   }
+  },
+  "Help and Contact": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المساعدة والتواصل"
      }
     }
    }
@@ -1291,12 +1361,12 @@
     }
    }
   },
-  "It was moved, renamed or deleted, or its drive isn’t connected. Show Sahra where it is and you’ll continue from the same spot.": {
+  "It was moved, renamed or deleted, or its drive isn’t connected. Show Merula where it is and you’ll continue from the same spot.": {
    "localizations": {
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "نُقل أو تغيّر اسمه أو حُذف، أو أن القرص غير موصول. دلّ سهرة على مكانه لتكمل من النقطة نفسها."
+      "value": "نُقل أو تغيّر اسمه أو حُذف، أو أن القرص غير موصول. دلّ ميرولا على مكانه لتكمل من النقطة نفسها."
      }
     }
    }
@@ -1307,6 +1377,16 @@
      "stringUnit": {
       "state": "translated",
       "value": "تبقى ملفاته في مكانها."
+     }
+    }
+   }
+  },
+  "Just you and your films": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أنت وأفلامك فقط"
      }
     }
    }
@@ -1511,6 +1591,16 @@
     }
    }
   },
+  "MKV, MP4, AVI, WebM and many more. Nothing to convert, nothing to wait for.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "‏MKV وMP4 وAVI وWebM وصيغ كثيرة غيرها. بلا تحويل وبلا انتظار."
+     }
+    }
+   }
+  },
   "Main Language": {
    "localizations": {
     "ar": {
@@ -1561,6 +1651,36 @@
     }
    }
   },
+  "Merula": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ميرولا"
+     }
+    }
+   }
+  },
+  "Merula can’t open this file": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا تستطيع ميرولا فتح هذا الملف"
+     }
+    }
+   }
+  },
+  "Merula’s Folder": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مجلد ميرولا"
+     }
+    }
+   }
+  },
   "More": {
    "localizations": {
     "ar": {
@@ -1607,6 +1727,16 @@
      "stringUnit": {
       "state": "translated",
       "value": "الصورة التالية"
+     }
+    }
+   }
+  },
+  "No ads, no account, no tracking. Your videos never leave your device.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "بلا إعلانات، بلا حساب، بلا تتبّع. وفيديوهاتك لا تغادر جهازك."
      }
     }
    }
@@ -1761,6 +1891,16 @@
     }
    }
   },
+  "Open a film and Merula looks for subtitles in your language. Which one do you read?": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "افتح الفيلم، وتبحث ميرولا عن ترجمة بلغتك. بأي لغة تقرأ؟"
+     }
+    }
+   }
+  },
   "OpenSubtitles Account": {
    "localizations": {
     "ar": {
@@ -1811,6 +1951,16 @@
     }
    }
   },
+  "Page %lld of %lld": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "صفحة %lld من %lld"
+     }
+    }
+   }
+  },
   "Password": {
    "localizations": {
     "ar": {
@@ -1831,12 +1981,12 @@
     }
    }
   },
-  "Pick the file again to give Sahra permission.": {
+  "Pick the file again to give Merula permission.": {
    "localizations": {
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "اختر الملف مرة أخرى لتمنح سهرة الإذن."
+      "value": "اختر الملف مرة أخرى لتمنح ميرولا الإذن."
      }
     }
    }
@@ -1871,12 +2021,12 @@
     }
    }
   },
-  "Picture in Picture opens on its own when you leave Sahra during a video.": {
+  "Picture in Picture opens on its own when you leave Merula during a video.": {
    "localizations": {
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "تفتح النافذة الصغيرة تلقائيًا عندما تخرج من سهرة أثناء الفيديو."
+      "value": "تفتح النافذة الصغيرة تلقائيًا عندما تخرج من ميرولا أثناء الفيديو."
      }
     }
    }
@@ -1961,6 +2111,16 @@
     }
    }
   },
+  "Plays what you have": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كل ما لديك يعمل هنا"
+     }
+    }
+   }
+  },
   "Position": {
    "localizations": {
     "ar": {
@@ -2007,6 +2167,16 @@
      "stringUnit": {
       "state": "translated",
       "value": "الخصوصية"
+     }
+    }
+   }
+  },
+  "Privacy Policy": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سياسة الخصوصية"
      }
     }
    }
@@ -2175,12 +2345,12 @@
     }
    }
   },
-  "Removing keeps the file in Sahra’s folder. Deleting it can’t be undone.": {
+  "Removing keeps the file in Merula’s folder. Deleting it can’t be undone.": {
    "localizations": {
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "الإزالة تُبقي الملف في مجلد سهرة. أما الحذف فلا رجعة فيه."
+      "value": "الإزالة تُبقي الملف في مجلد ميرولا. أما الحذف فلا رجعة فيه."
      }
     }
    }
@@ -2261,36 +2431,6 @@
      "stringUnit": {
       "state": "translated",
       "value": "تدوير حر"
-     }
-    }
-   }
-  },
-  "Sahra": {
-   "localizations": {
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "سهرة"
-     }
-    }
-   }
-  },
-  "Sahra can’t open this file": {
-   "localizations": {
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "لا تستطيع سهرة فتح هذا الملف"
-     }
-    }
-   }
-  },
-  "Sahra’s Folder": {
-   "localizations": {
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "مجلد سهرة"
      }
     }
    }
@@ -2435,6 +2575,16 @@
     }
    }
   },
+  "Show the Introduction Again": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اعرض المقدمة مجددًا"
+     }
+    }
+   }
+  },
   "Shuffle": {
    "localizations": {
     "ar": {
@@ -2481,6 +2631,16 @@
      "stringUnit": {
       "state": "translated",
       "value": "الحجم"
+     }
+    }
+   }
+  },
+  "Skip": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تخطي"
      }
     }
    }
@@ -2615,6 +2775,16 @@
     }
    }
   },
+  "Stop any film, any time. Merula remembers the second. Swipe to jump, hold for double speed.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أوقف أي فيلم متى شئت، وميرولا تتذكر الثانية نفسها. اسحب للتنقل، واضغط مطوّلًا للسرعة المضاعفة."
+     }
+    }
+   }
+  },
   "Storage": {
    "localizations": {
     "ar": {
@@ -2661,6 +2831,16 @@
      "stringUnit": {
       "state": "translated",
       "value": "الترجمة"
+     }
+    }
+   }
+  },
+  "Subtitles come to you": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الترجمة تأتي إليك"
      }
     }
    }
@@ -2925,6 +3105,16 @@
     }
    }
   },
+  "Tracking": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تتبّع"
+     }
+    }
+   }
+  },
   "Try Again": {
    "localizations": {
     "ar": {
@@ -3065,6 +3255,26 @@
     }
    }
   },
+  "Watch a Short Film": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "شاهد فيلمًا قصيرًا"
+     }
+    }
+   }
+  },
+  "Watch a Short Film First": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "شاهد فيلمًا قصيرًا أولًا"
+     }
+    }
+   }
+  },
   "Watched": {
    "localizations": {
     "ar": {
@@ -3081,6 +3291,16 @@
      "stringUnit": {
       "state": "translated",
       "value": "لم نتمكن من تشغيل هذا الفيديو"
+     }
+    }
+   }
+  },
+  "Website": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الموقع"
      }
     }
    }
@@ -3105,12 +3325,12 @@
     }
    }
   },
-  "When a film opens, Sahra looks for the main language in the video, next to it and then online.": {
+  "When a film opens, Merula looks for the main language in the video, next to it and then online.": {
    "localizations": {
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "عند فتح الفيلم تبحث سهرة عن اللغة الأساسية داخل الفيديو، ثم بجانبه، ثم على الإنترنت."
+      "value": "عند فتح الفيلم تبحث ميرولا عن اللغة الأساسية داخل الفيديو، ثم بجانبه، ثم على الإنترنت."
      }
     }
    }

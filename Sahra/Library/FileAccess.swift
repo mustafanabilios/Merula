@@ -17,7 +17,7 @@ nonisolated final class FileLease: @unchecked Sendable {
 nonisolated enum FileAccessError: Error { case missing, denied }
 
 nonisolated enum AppFolders {
-    /// Visible to people as "Sahra" in the Files app.
+    /// Visible to people as "Merula" in the Files app.
     static var own: URL { URL.documentsDirectory }
     static var inbox: URL { own.appending(path: "Inbox", directoryHint: .isDirectory) }
     static var artwork: URL { made(URL.applicationSupportDirectory.appending(path: "Artwork", directoryHint: .isDirectory)) }

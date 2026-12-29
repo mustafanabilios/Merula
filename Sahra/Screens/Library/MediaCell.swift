@@ -54,7 +54,7 @@ struct MediaCell: View {
     @ViewBuilder private var mark: some View {
         if let isSelected {
             Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                .font(.title3).foregroundStyle(isSelected ? Theme.Colors.onAccent : .white, isSelected ? Theme.Colors.accent : .black.opacity(0.4))
+                .font(.title3).foregroundStyle(isSelected ? Theme.Colors.onAccent : .white, isSelected ? Theme.Colors.beak : .black.opacity(0.4))
                 .padding(8)
         } else if item.isWatched {
             Image(systemName: "checkmark").font(.caption2.weight(.bold)).foregroundStyle(.white)

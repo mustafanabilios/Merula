@@ -20,13 +20,16 @@ final class PlayerInterface {
     /// The time under the finger on the bar.
     var scrubTime: Double?
 
+    /// The phone stands half open on a table, and the controls have their own half.
+    var isOnTable = false { didSet { if isOnTable != oldValue { isOnTable ? keep() : reveal() } } }
+
     @ObservationIgnored private var hiding: Task<Void, Never>?
 
     func reveal(for seconds: Double = 3.5) {
         showsControls = true
         hiding?.cancel()
         // VoiceOver needs the controls to stay where they are.
-        guard !UIAccessibility.isVoiceOverRunning, !UIAccessibility.isSwitchControlRunning, !LaunchOptions.keepsControls else { return }
+        guard !isOnTable, !UIAccessibility.isVoiceOverRunning, !UIAccessibility.isSwitchControlRunning, !LaunchOptions.keepsControls else { return }
         hiding = Task { [weak self] in
             try? await Task.sleep(for: .seconds(seconds))
             guard !Task.isCancelled, let self, self.panel == nil, self.scrubTime == nil else { return }
@@ -43,6 +46,7 @@ final class PlayerInterface {
 
     func hide() {
         hiding?.cancel()
+        guard !isOnTable else { return }
         showsControls = false
     }
 
@@ -76,31 +80,41 @@ struct PlayerScreen: View {
 
     var body: some View {
         GeometryReader { proxy in
-            let isWide = proxy.size.width > proxy.size.height || proxy.size.width >= 700
+            let fold = proxy.fold
+            // Half open on a table: the film stands above the fold, and everything to touch lies flat below it.
+            let table = fold?.isHorizontal == true ? fold : nil
+            let isWide = table == nil && (proxy.size.width > proxy.size.height || proxy.size.width >= 700)
+            let desk = table?.frame.maxY ?? 0
             ZStack {
                 Color.black.ignoresSafeArea()
-                PictureHost(surface: player.surface, volumeView: levels.volumeView) { levels.attach(to: $0) }
-                    .ignoresSafeArea()
-                    .opacity(player.isSoundOnly || player.phase == .failed ? 0 : 1)
-                    .accessibilityHidden(true)
-                if player.isSoundOnly { SoundOnlyBackdrop() }
+                ZStack {
+                    PictureHost(surface: player.surface, volumeView: levels.volumeView) { levels.attach(to: $0) }
+                        .ignoresSafeArea()
+                        .opacity(player.isSoundOnly || player.phase == .failed ? 0 : 1)
+                        .accessibilityHidden(true)
+                    if player.isSoundOnly { SoundOnlyBackdrop() }
 
-                SubtitleOverlay(controlsVisible: interface.showsControls && !interface.isLocked)
-                    .ignoresSafeArea()
-                    .allowsHitTesting(false)
+                    SubtitleOverlay(controlsVisible: interface.showsControls && !interface.isLocked)
+                        .ignoresSafeArea()
+                        .allowsHitTesting(false)
 
-                PlayerGestureLayer(player: player, interface: interface, levels: levels, preferences: preferences.playback)
-                    .ignoresSafeArea()
-                    .accessibilityHidden(true)
+                    PlayerGestureLayer(player: player, interface: interface, levels: levels, preferences: preferences.playback)
+                        .ignoresSafeArea()
+                        .accessibilityHidden(true)
+                    if player.phase != .failed { PlayerIndicators().allowsHitTesting(false) }
+                }
+                .padding(.bottom, table.map { max(0, proxy.size.height - $0.frame.minY) } ?? 0)
 
                 if player.phase == .failed {
                     PlayerFailureView()
+                } else if interface.isLocked {
+                    LockedControls().padding(.top, desk)
                 } else {
-                    PlayerIndicators().allowsHitTesting(false)
-                    if interface.isLocked { LockedControls() } else { PlayerControls(isWide: isWide) }
+                    PlayerControls(isWide: isWide, isOnTable: table != nil, shift: Self.shift(for: fold, in: proxy.size)).padding(.top, desk)
                 }
-                PlayerPanelHost(isWide: isWide)
+                PlayerPanelHost(isWide: isWide).padding(.top, desk)
             }
+            .onChange(of: table != nil, initial: true) { _, isOnTable in interface.isOnTable = isOnTable }
             .animation(reduceMotion ? Motion.fade : Motion.standard, value: interface.panel)
             .animation(Motion.fade, value: interface.showsControls)
             .animation(Motion.fade, value: interface.isLocked)
@@ -108,7 +122,7 @@ struct PlayerScreen: View {
         .environment(interface)
         .environment(\.colorScheme, .dark)
         .tint(Theme.Colors.accent)
-        .statusBarHidden(!interface.showsControls || interface.isLocked)
+        .statusBarHidden(!interface.showsControls || interface.isLocked || interface.isOnTable)
         .persistentSystemOverlays(interface.showsControls ? .automatic : .hidden)
         .onContinuousHover { phase in
             // Moving the pointer brings the controls back. A finger or a click also counts as a pointer that is there, but it does not move.
@@ -126,6 +140,12 @@ struct PlayerScreen: View {
         .onChange(of: player.item?.id) { interface.panel = nil }
         .accessibilityAction(.escape) { player.closePlayer() }
         .accessibilityAction(.magicTap) { player.togglePlayPause() }
+    }
+
+    /// Held like a book, the middle of the screen is the fold. The play button moves to the right half, where a thumb is.
+    private static func shift(for fold: Fold?, in size: CGSize) -> CGFloat {
+        guard let fold, !fold.isHorizontal else { return 0 }
+        return (fold.frame.maxX + size.width) / 2 - size.width / 2
     }
 }
 
@@ -238,7 +258,7 @@ private struct PlayerFailureView: View {
     private var title: LocalizedStringResource {
         switch player.failure {
         case .missingFile: "This file has moved"
-        case .accessDenied: "Sahra can’t open this file"
+        case .accessDenied: "Merula can’t open this file"
         case .offline: "You’re offline"
         case .serverProblem: "The video isn’t answering"
         case .protected: "This video is protected"
@@ -249,8 +269,8 @@ private struct PlayerFailureView: View {
 
     private var advice: LocalizedStringResource {
         switch player.failure {
-        case .missingFile: "It was moved, renamed or deleted, or its drive isn’t connected. Show Sahra where it is and you’ll continue from the same spot."
-        case .accessDenied: "Pick the file again to give Sahra permission."
+        case .missingFile: "It was moved, renamed or deleted, or its drive isn’t connected. Show Merula where it is and you’ll continue from the same spot."
+        case .accessDenied: "Pick the file again to give Merula permission."
         case .offline: "Connect to the internet and try again. Your place is saved."
         case .serverProblem: "The server is busy or the link has expired. Try again in a moment, or open a new link."
         case .protected: "It can only be played in the app or store it came from."

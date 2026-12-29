@@ -84,6 +84,8 @@ final class Preferences {
     var subtitles: SubtitlePreferences { didSet { save(subtitles, "subtitles") } }
     var audio: AudioPreferences { didSet { save(audio, "audio") } }
     var library: LibraryPreferences { didSet { save(library, "library") } }
+    /// The version of the introduction this person has seen. 0 shows it at the next chance.
+    var welcomeVersion: Int { didSet { store.set(welcomeVersion, forKey: "welcome.version") } }
     var appearance: AppAppearance { didSet { store.set(appearance.rawValue, forKey: "preferences.appearance") } }
 
     @ObservationIgnored private let store: UserDefaults
@@ -94,6 +96,7 @@ final class Preferences {
         subtitles = Self.load("subtitles", from: store)
         audio = Self.load("audio", from: store)
         library = Self.load("library", from: store)
+        welcomeVersion = store.integer(forKey: "welcome.version")
         appearance = store.string(forKey: "preferences.appearance").flatMap(AppAppearance.init) ?? .system
     }
 

@@ -38,6 +38,9 @@ final class AppModel {
     @ObservationIgnored let player: PlaybackCenter
     /// Screens over the app that have to make room when a film starts.
     var sheet: AppSheet?
+    /// The opening scene covers the app until it has played.
+    var showsSplash = !LaunchOptions.skipsIntroduction
+    var showsWelcome: Bool { !LaunchOptions.skipsIntroduction && preferences.welcomeVersion < WelcomeScreen.version }
 
     init(inMemory: Bool = LaunchOptions.usesTemporaryLibrary, subtitleService: SubtitleService = SubtitleService()) {
         let schema = Schema([MediaItem.self, LinkedFolder.self])
@@ -74,6 +77,15 @@ final class AppModel {
         }
     }
 
+    /// The short film that comes with the app: something to try the player on before the first own video.
+    /// It goes into Merula's folder like any other file, and can be removed like any other.
+    func playSample() async {
+        guard let source = Bundle.main.url(forResource: "First Song", withExtension: "mp4") else { return }
+        let target = AppFolders.own.appending(path: String(localized: "First Song") + ".mp4")
+        if !FileManager.default.fileExists(atPath: target.path) { try? FileManager.default.copyItem(at: source, to: target) }
+        if let item = await library.add([target]).first { player.play(item) }
+    }
+
     private static func setAside(_ store: URL) {
         let stamp = Int(Date().timeIntervalSince1970)
         for suffix in ["", "-wal", "-shm"] {
@@ -89,9 +101,23 @@ enum AppSheet: Identifiable, Hashable {
     var id: Self { self }
 }
 
-/// Switches for automated tests. They do nothing in a normal launch.
+/// Switches for automated tests. The App Store build ignores all of them.
 nonisolated enum LaunchOptions {
+    #if DEBUG
     static var arguments: [String] { ProcessInfo.processInfo.arguments }
+    #else
+    static var arguments: [String] { [] }
+    #endif
+    /// Tests start in the library, unless they came for the opening scene.
+    static var skipsIntroduction: Bool { usesTemporaryLibrary && !arguments.contains("-SahraIntroduction") }
+    /// Pretends that the screen is folded, on Simulators that cannot fold: "table" or "book".
+    static func fold(in size: CGSize) -> Fold? {
+        switch value("-SahraFold") {
+        case "table": Fold(frame: CGRect(x: 0, y: size.height / 2 - 20, width: size.width, height: 40), isHorizontal: true)
+        case "book": Fold(frame: CGRect(x: size.width / 2 - 20, y: 0, width: 40, height: size.height), isHorizontal: false)
+        default: nil
+        }
+    }
     static var usesTemporaryLibrary: Bool { arguments.contains("-SahraTemporaryLibrary") }
     /// Folder with sample media, readable in the Simulator only.
     static var sampleFolder: String? { value("-SahraSamples") }

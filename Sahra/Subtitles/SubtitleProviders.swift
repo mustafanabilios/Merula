@@ -38,7 +38,7 @@ nonisolated struct OpenSubtitlesProvider: SubtitleProvider {
     let name = "OpenSubtitles"
     var isConfigured: Bool { ServiceKey.openSubtitles.value != nil }
 
-    private static let agent = "Sahra v1.0"
+    private static let agent = "Merula v1.0"
 
     @concurrent
     func search(_ query: SubtitleQuery) async throws -> [SubtitleCandidate] {

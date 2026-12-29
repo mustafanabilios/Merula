@@ -64,16 +64,22 @@ struct ListeningScreen: View {
 
     var body: some View {
         GeometryReader { proxy in
-            let isWide = proxy.size.width > proxy.size.height
+            let isWide = proxy.size.width > proxy.size.height, isOnTable = proxy.fold?.isHorizontal == true
             VStack(spacing: 0) {
                 header
                 if let item = player.item {
                     if isWide {
-                        HStack(spacing: Theme.Spacing.xl) {
-                            cover(item).frame(maxWidth: proxy.size.height * 0.72)
-                            controls(item).frame(maxWidth: 520)
+                        // Two equal halves, so the fold of an iPhone Duo falls between them.
+                        HStack(spacing: 0) {
+                            cover(item).frame(maxWidth: proxy.size.height * 0.72).padding(.horizontal, Theme.Spacing.l).frame(maxWidth: .infinity)
+                            controls(item).frame(maxWidth: 520).padding(.horizontal, Theme.Spacing.l).frame(maxWidth: .infinity)
                         }
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    } else if isOnTable {
+                        VStack(spacing: 0) {
+                            cover(item).padding(.bottom, Theme.Spacing.xl).frame(maxHeight: .infinity)
+                            controls(item).frame(maxWidth: 560).padding(.top, Theme.Spacing.xl).frame(maxHeight: .infinity)
+                        }
                     } else {
                         VStack(spacing: Theme.Spacing.l) {
                             Spacer(minLength: 0)
@@ -93,7 +99,7 @@ struct ListeningScreen: View {
             NavigationStack {
                 QueuePanel().frame(maxWidth: .infinity, maxHeight: .infinity).background(Color(red: 0.07, green: 0.08, blue: 0.10))
                     .navigationTitle("Up Next").navigationBarTitleDisplayMode(.inline)
-                    .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { showsQueue = false } } }
+                    .toolbar { ToolbarItem(placement: .confirmationAction) { DoneButton { showsQueue = false } } }
             }
             .environment(\.colorScheme, .dark)
             .presentationDetents([.medium, .large])
@@ -173,7 +179,7 @@ struct ListeningScreen: View {
             Button { player.previous() } label: { Image(systemName: "backward.fill").font(.title).frame(width: 60, height: 60).contentShape(Rectangle()) }.accessibilityLabel("Previous")
             Button { player.togglePlayPause() } label: {
                 Image(systemName: player.isPlayingOrAboutTo ? "pause.fill" : "play.fill").font(.system(size: 34)).contentTransition(.symbolEffect(.replace.downUp))
-                    .foregroundStyle(Theme.Colors.onAccent).frame(width: 78, height: 78).background(Theme.Colors.accent, in: Circle())
+                    .foregroundStyle(Theme.Colors.onAccent).frame(width: 78, height: 78).background(Theme.Colors.beak, in: Circle())
             }
             .accessibilityLabel(player.isPlayingOrAboutTo ? "Pause" : "Play")
             .accessibilityIdentifier("listening.playPause")

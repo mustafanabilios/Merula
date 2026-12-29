@@ -115,12 +115,18 @@ struct PrimaryButtonStyle: ButtonStyle {
             .foregroundStyle(Theme.Colors.onAccent)
             .padding(.horizontal, 22)
             .frame(minHeight: 50)
-            .background(Theme.Colors.accent, in: Capsule())
+            .background(Theme.Colors.beak, in: Capsule())
             .opacity(configuration.isPressed ? 0.8 : 1)
             .scaleEffect(configuration.isPressed ? 0.98 : 1)
             .animation(Motion.quick, value: configuration.isPressed)
             .contentShape(Capsule())
     }
+}
+
+/// Closes a sheet. A symbol, so that iPhone Duo can place it in the bar at its side.
+struct DoneButton: View {
+    let action: () -> Void
+    var body: some View { Button(action: action) { Label("Done", systemImage: "checkmark") }.fontWeight(.semibold) }
 }
 
 /// "Adding 3 of 12", above the tab bar.
@@ -204,7 +210,7 @@ private struct RemovalDialog: ViewModifier {
             Button("Remove from Library", role: ownsFiles ? nil : .destructive) { remove(deleting: false) }
             if ownsFiles { Button("Delete the File Too", role: .destructive) { remove(deleting: true) } }
         } message: {
-            Text(ownsFiles ? "Removing keeps the file in Sahra’s folder. Deleting it can’t be undone." : "The original file stays where it is.")
+            Text(ownsFiles ? "Removing keeps the file in Merula’s folder. Deleting it can’t be undone." : "The original file stays where it is.")
         }
     }
 

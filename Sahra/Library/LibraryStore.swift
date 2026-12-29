@@ -411,7 +411,7 @@ final class LibraryStore {
 
     // MARK: Removing
 
-    /// Takes titles out of the library. Files outside Sahra are never touched.
+    /// Takes titles out of the library. Files outside Merula are never touched.
     func remove(_ items: [MediaItem], deletingFiles: Bool) {
         for item in items {
             switch item.location {

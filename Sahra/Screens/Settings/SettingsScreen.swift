@@ -25,7 +25,7 @@ struct SettingsScreen: View {
             }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.accessibilityIdentifier("settings.done") } }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { DoneButton { dismiss() }.accessibilityIdentifier("settings.done") } }
         }
     }
 
@@ -54,7 +54,7 @@ private struct PlaybackSettings: View {
             Section {
                 Toggle("Picture in Picture", isOn: $preferences.playback.startsPictureInPicture)
                 Toggle("Keep Playing in the Background", isOn: $preferences.playback.continuesInBackground)
-            } footer: { Text("Picture in Picture opens on its own when you leave Sahra during a video.") }
+            } footer: { Text("Picture in Picture opens on its own when you leave Merula during a video.") }
             Section("Gestures") {
                 Picker("Swipe to Seek", selection: $preferences.playback.seekSensitivity) {
                     Text("Slow").tag(0.6)
@@ -102,7 +102,7 @@ private struct SubtitleSettings: View {
                 LanguagePicker(title: "If Not Available", none: "None", selection: $preferences.subtitles.secondaryLanguage)
                 Toggle("Turn On Automatically", isOn: $preferences.subtitles.turnsOnAutomatically)
             } footer: {
-                Text("When a film opens, Sahra looks for the main language in the video, next to it and then online.")
+                Text("When a film opens, Merula looks for the main language in the video, next to it and then online.")
             }
             Section("Look") {
                 HStack {
@@ -126,7 +126,7 @@ private struct SubtitleSettings: View {
                 Toggle("Find Subtitles Online", isOn: $preferences.subtitles.searchesOnline)
                 NavigationLink("Subtitle Services") { SubtitleServices().navigationTitle("Subtitle Services").navigationBarTitleDisplayMode(.inline) }
             } header: { Text("Online") } footer: {
-                Text("For films and series, Sahra sends the title and a short fingerprint of the file to the subtitle service. Never the video itself.")
+                Text("For films and series, Merula sends the title and a short fingerprint of the file to the subtitle service. Never the video itself.")
             }
         }
     }
@@ -268,7 +268,7 @@ private struct StorageSettings: View {
     var body: some View {
         Form {
             Section {
-                row("Files in Sahra’s Folder", sizes?.videos)
+                row("Files in Merula’s Folder", sizes?.videos)
                 row("Artwork", sizes?.artwork)
                 row("Subtitles", sizes?.subtitles)
                 row("Free Space", sizes?.free)
@@ -311,6 +311,7 @@ private struct PrivacySettings: View {
                 point("iphone", "Everything stays on your device. There’s no account, no ads and no tracking.")
                 point("captions.bubble", "Finding subtitles sends a title and a file fingerprint, only if you leave it on.")
                 point("film", "Your videos are never uploaded.")
+                Link(destination: AppLinks.privacy) { Label("Privacy Policy", systemImage: "arrow.up.forward").foregroundStyle(Theme.Colors.accent) }
             }
             Section {
                 Button("Clear Watch History", role: .destructive) { isClearing = true }
@@ -326,19 +327,48 @@ private struct PrivacySettings: View {
     }
 }
 
+/// Pages on the web. The site lives in the `site` folder of the repository.
+nonisolated enum AppLinks {
+    static let site = URL(string: "https://mustafanabilios.github.io/Merula/")!
+    static let privacy = site.appending(path: "privacy.html")
+    static let support = site.appending(path: "support.html")
+}
+
 private struct AboutSettings: View {
+    @Environment(Preferences.self) private var preferences
+    @Environment(AppModel.self) private var model
+
+    /// The introduction covers the whole app, so the settings have to go first.
+    private func dismissAll() { model.sheet = nil }
+
+    private func external(_ title: LocalizedStringKey, _ symbol: String, _ url: URL) -> some View {
+        Link(destination: url) {
+            HStack {
+                Label { Text(title).foregroundStyle(Theme.Colors.primaryText) } icon: { Image(systemName: symbol).foregroundStyle(Theme.Colors.accent) }
+                Spacer()
+                Image(systemName: "arrow.up.forward").font(.footnote.weight(.semibold)).foregroundStyle(Theme.Colors.secondaryText).accessibilityHidden(true)
+            }
+        }
+    }
+
     private var version: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "" }
 
     var body: some View {
         Form {
             Section {
                 VStack(spacing: 10) {
-                    SahraMark().frame(width: 64, height: 64)
-                    Text("Sahra").font(.title2.weight(.bold))
+                    MerulaMark(isAlive: true).frame(width: 128).padding(.top, 8)
+                    WordmarkView().frame(height: 48)
                     Text("Version \(version)").font(.footnote).foregroundStyle(Theme.Colors.secondaryText)
                 }
                 .frame(maxWidth: .infinity).padding(.vertical, 12)
             }
+            Section {
+                external("Website", "globe", AppLinks.site)
+                external("Help and Contact", "questionmark.circle", AppLinks.support)
+                external("Privacy Policy", "hand.raised", AppLinks.privacy)
+            }
+            Section { Button("Show the Introduction Again") { preferences.welcomeVersion = 0; dismissAll() } }
             Section { NavigationLink("Acknowledgements") { Acknowledgements().navigationTitle("Acknowledgements").navigationBarTitleDisplayMode(.inline) } }
         }
     }

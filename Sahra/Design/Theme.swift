@@ -1,29 +1,31 @@
 import SwiftUI
 import UIKit
 
-/// The look of Sahra. "Sahra" is an evening spent together, so the app is a dark room lit by the film
-/// and one lamp: neutral night surfaces, a single lamplight accent, and colour that comes from the artwork.
+/// The look of Merula: ink and ivory like the bird and its page, one amber for the beak, and colour that comes from the films.
+/// Amber is for the one thing to do next and for progress. As text on ivory it would be too pale, so `accent` is darker there.
 enum Theme {
     enum Colors {
         /// The room.
-        static let background = adaptive(light: 0xF3F3F1, dark: 0x0D0F13)
+        static let background = adaptive(light: 0xF7F1E5, dark: 0x0B0C10)
         /// Grouped areas on the background.
-        static let secondaryBackground = adaptive(light: 0xE9E9E6, dark: 0x14171D)
+        static let secondaryBackground = adaptive(light: 0xEFE7D6, dark: 0x13151B)
         /// Things that sit above the surface: cards, the mini player.
-        static let elevated = adaptive(light: 0xFFFFFF, dark: 0x1C2028)
-        static let hairline = adaptive(light: 0x1A1D24, dark: 0xF1EFEA, lightAlpha: 0.10, darkAlpha: 0.10)
-        static let primaryText = adaptive(light: 0x16181D, dark: 0xF1EFEA)
-        static let secondaryText = adaptive(light: 0x5D616B, dark: 0xA0A4AE)
-        /// Lamplight. Used for the one thing to do next, and for progress.
-        static let accent = adaptive(light: 0x9A5A06, dark: 0xF6B663)
-        /// Text and icons on top of the accent.
-        static let onAccent = adaptive(light: 0xFFFFFF, dark: 0x1D1405)
-        static let progress = adaptive(light: 0xB86E0C, dark: 0xF6B663)
+        static let elevated = adaptive(light: 0xFFFCF6, dark: 0x1C1E26)
+        static let hairline = adaptive(light: 0x121317, dark: 0xF7F1E5, lightAlpha: 0.10, darkAlpha: 0.10)
+        static let primaryText = adaptive(light: 0x121317, dark: 0xF7F1E5)
+        static let secondaryText = adaptive(light: 0x5E594F, dark: 0xA6A7B0)
+        /// The beak: the one thing to do next, and progress. For filled shapes only.
+        static let beak = adaptive(light: 0xFFB200, dark: 0xFFB200)
+        /// Text and icons on top of the beak.
+        static let onAccent = adaptive(light: 0x121317, dark: 0x121317)
+        /// Tinted text and icons on the background.
+        static let accent = adaptive(light: 0x8A5200, dark: 0xFFB200)
+        static let progress = beak
         static let success = adaptive(light: 0x2C7A4B, dark: 0x7CCB97)
         static let warning = adaptive(light: 0x8F6400, dark: 0xE9CB6A)
         static let error = adaptive(light: 0xB3362B, dark: 0xF28B7D)
         /// Behind missing artwork.
-        static let artwork = adaptive(light: 0xDCDCD8, dark: 0x232832)
+        static let artwork = adaptive(light: 0xE3D9C5, dark: 0x23252E)
 
         private static func adaptive(light: UInt32, dark: UInt32, lightAlpha: CGFloat = 1, darkAlpha: CGFloat = 1) -> Color {
             let day = UIColor(hex: light, alpha: lightAlpha), night = UIColor(hex: dark, alpha: darkAlpha)

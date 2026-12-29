@@ -102,7 +102,7 @@ struct LibraryScreen: View {
                     selection = nil
                 }.disabled(chosen.isEmpty)
             }
-            ToolbarItem(placement: .topBarTrailing) { Button("Done") { selection = nil }.fontWeight(.semibold) }
+            ToolbarItem(placement: .topBarTrailing) { DoneButton { selection = nil } }
         } else {
             if section != .folders && section != .shows {
                 ToolbarItem(placement: .topBarTrailing) { viewMenu(canSelect: !titles.isEmpty) }
@@ -166,7 +166,7 @@ private struct EmptySection: View {
         } description: {
             Text(advice)
         } actions: {
-            if section != .favorites { AddMenu { Text("Add Videos") }.buttonStyle(.borderedProminent).foregroundStyle(Theme.Colors.onAccent) }
+            if section != .favorites { AddMenu { Text("Add Videos") }.buttonStyle(.borderedProminent).tint(Theme.Colors.beak).foregroundStyle(Theme.Colors.onAccent) }
         }
     }
 
@@ -305,8 +305,8 @@ private struct FolderList: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.m) {
-            row(name: String(localized: "Sahra’s Folder"), detail: String(localized: "In the Files app. Anything you put there shows up here."), symbol: "tray.full") {
-                FolderScreen(name: String(localized: "Sahra’s Folder"), folder: nil)
+            row(name: String(localized: "Merula’s Folder"), detail: String(localized: "In the Files app. Anything you put there shows up here."), symbol: "tray.full") {
+                FolderScreen(name: String(localized: "Merula’s Folder"), folder: nil)
             }
             ForEach(folders) { folder in
                 row(name: folder.name, detail: String(localized: "Kept up to date"), symbol: "folder") { FolderScreen(name: folder.name, folder: folder.id) }
