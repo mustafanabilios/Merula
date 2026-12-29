@@ -68,12 +68,14 @@ final class TourTests: XCTestCase {
         sleep(1)
         snap("\(device)-07-subtitles")
         app.buttons["panel.close"].firstMatch.tap()
+        sleep(1)
         reveal(play)
         app.buttons["player.more"].firstMatch.tap()
         XCTAssertTrue(app.buttons["panel.close"].firstMatch.waitForExistence(timeout: 10))
         sleep(1)
         snap("\(device)-08-more")
         app.buttons["panel.close"].firstMatch.tap()
+        sleep(1)
 
         // Double tap on the right goes forward, a drag seeks, a hold doubles the speed.
         let screen = app.windows.firstMatch
@@ -161,6 +163,41 @@ final class TourTests: XCTestCase {
         sleep(1)
         snap("\(device)-20-film-with-subtitles")
         XCUIDevice.shared.orientation = .portrait
+    }
+
+    /// The tests in SahraTests listen to the clock. This one looks: MKV and WebM have to put a moving picture on the screen.
+    @MainActor func testTheOtherEngineShowsAPicture() throws {
+        let clips = try XCTUnwrap(Bundle(for: TourTests.self).url(forResource: "Clips", withExtension: nil))
+        for (index, name) in ["Clip One.mkv", "Clip Two.webm"].enumerated() {
+            app = XCUIApplication()
+            app.launchArguments = ["-SahraTemporaryLibrary", "-SahraSamples", clips.path, "-AppleLanguages", "(en)", "-SahraAppearance", "dark"]
+            app.launch()
+            XCUIDevice.shared.orientation = .portrait
+            let film = app.buttons["item.\(name)"].firstMatch
+            XCTAssertTrue(film.waitForExistence(timeout: 90))
+            film.tap()
+            sleep(8)
+            let first = middle()
+            snap("\(device)-2\(index + 1)-\(name.suffix(4).filter(\.isLetter))")
+            sleep(2)
+            let second = middle()
+            XCTAssertGreaterThan(first.max() ?? 0, 60, "\(name) stays black")
+            XCTAssertNotEqual(first, second, "\(name) does not move")
+            app.terminate()
+        }
+    }
+
+    /// A few brightness values from the middle of the screen, where the picture is.
+    @MainActor private func middle() -> [UInt8] {
+        guard let image = XCUIScreen.main.screenshot().image.cgImage else { return [] }
+        let area = CGRect(x: Double(image.width) * 0.1, y: Double(image.height) * 0.45, width: Double(image.width) * 0.8, height: Double(image.height) * 0.1)
+        guard let part = image.cropping(to: area) else { return [] }
+        var pixels = [UInt8](repeating: 0, count: 32 * 8)
+        pixels.withUnsafeMutableBytes { bytes in
+            CGContext(data: bytes.baseAddress, width: 32, height: 8, bitsPerComponent: 8, bytesPerRow: 32, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: 0)?
+                .draw(part, in: CGRect(x: 0, y: 0, width: 32, height: 8))
+        }
+        return pixels
     }
 
     @MainActor func testLargeText() throws {

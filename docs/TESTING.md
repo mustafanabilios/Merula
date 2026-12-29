@@ -10,7 +10,35 @@ Run it again with the workflow [Build and test](../.github/workflows/build.yml).
 Each file is played by the app itself: open, wait for a picture and a moving clock, pause, seek past the middle, check where it landed,
 play on. The files are small and made for this purpose, 640×360 and 12 seconds. "Engine" says who ended up playing.
 
-<!-- MATRIX -->
+| File | Container | Video | Sound | Engine | Plays | Seeks | First picture |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `mp4-h264-aac.mp4` | MP4 | H.264 | AAC | System | yes | yes | 0.16 s |
+| `mov-h264-alac.mov` | QuickTime | H.264 | ALAC | System | yes | yes | 0.86 s |
+| `mov-prores-pcm.mov` | QuickTime | ProRes | PCM | Universal | yes | yes | 1.11 s |
+| `mkv-h264-aac.mkv` | MKV | H.264 | AAC | Universal | yes | yes | 0.39 s |
+| `mkv-hevc-ac3-subs.mkv` | MKV | HEVC | Dolby Digital | Universal | yes | yes | 0.35 s |
+| `mkv-h264-dts.mkv` | MKV | H.264 | DTS | Universal | yes | yes | 0.69 s |
+| `mkv-h264-truehd.mkv` | MKV | H.264 | Dolby TrueHD | Universal | yes | yes | 0.88 s |
+| `mkv-av1-opus.mkv` | MKV | AV1 | Opus | Universal | yes | yes | 0.80 s |
+| `webm-vp9-opus.webm` | WebM | VP9 | Opus | Universal | yes | yes | 0.89 s |
+| `avi-mpeg4-mp3.avi` | AVI | MPEG-4 | MP3 | Universal | yes | yes | 0.43 s |
+| `ts-mpeg2-mp2.ts` | MPEG-TS | MPEG-2 | MP2 | Universal | yes | yes | 1.35 s |
+| `vob-mpeg2-ac3.vob` | MPEG | MPEG-2 | Dolby Digital | Universal | yes | yes | 0.68 s |
+| `wmv-wmv2-wmav2.wmv` | WMV | WMV 8 | WMA | Universal | yes | yes | 1.19 s |
+| `flv-flv1-mp3.flv` | FLV | Sorenson | MP3 | Universal | yes | yes | 0.85 s |
+| `ogv-theora-vorbis.ogv` | Ogg | Theora | Vorbis | Universal | yes | yes | 0.53 s |
+| `mp3.mp3` | MP3 | – | MP3 | System | yes | yes | 0.21 s |
+| `flac.flac` | FLAC | – | FLAC | System | yes | yes | 0.58 s |
+| `m4a-aac.m4a` | MP4 | – | AAC | System | yes | yes | 0.18 s |
+| `m4a-alac.m4a` | MP4 | – | ALAC | System | yes | yes | 0.20 s |
+| `wav.wav` | WAV | – | PCM | System | yes | yes | 0.13 s |
+| `aiff.aiff` | AIFF | – | PCM | System | yes | yes | 0.13 s |
+| `opus.opus` | Ogg | – | Opus | Universal | yes | yes | 0.17 s |
+| `ogg-vorbis.ogg` | Ogg | – | Vorbis | Universal | yes | yes | 0.05 s |
+| `mp4-av1-aac.mp4` | MP4 | AV1 | AAC | Universal | yes | – | 0.95 s |
+| `mp4-h264-aac.mp4` | HTTP stream | – | – | System | yes | – | 0.35 s |
+| `mkv-h264-aac.mkv` | HTTP stream | – | – | Universal | yes | – | 1.18 s |
+| `hls/index.m3u8` | HTTP stream | – | – | System | yes | – | 1.35 s |
 
 ProRes goes to the universal engine in the Simulator, which has no ProRes decoder. Which engine AV1 in MP4 gets depends on the
 hardware: iPhones since the 15 Pro decode it themselves.
@@ -30,10 +58,10 @@ start of an interlaced-capable format takes longer, because the engine prepares 
 | Streams | MP4, MKV and HLS from a local server |
 | Subtitles inside the film | SRT and ASS, PGS and VobSub pictures; the right language comes on by itself |
 | Subtitles beside the film | Found by name in the same folder |
-| Online subtitles | A sure match loads by itself, an unsure one is offered, and a service that says "too many requests" is left alone. Against stand-in answers, not the real services |
+| Online subtitles | The main language is fetched by itself, and the second language helps out until it arrives. A sure match loads, an unsure one is offered, and a service that says "too many requests" is left alone. Against stand-in answers, not the real services |
 | Library | Import, linked folders, moved and renamed files, duplicates, song details and covers, deleting an entry never deletes the file |
 
-`Packages/SahraCore` has 49 more tests for the logic underneath: container detection, subtitle parsing (SRT, WebVTT, ASS, SSA, TTML),
+`Packages/SahraCore` has 51 more tests for the logic underneath: container detection, subtitle parsing (SRT, WebVTT, ASS, SSA, TTML),
 encodings, file name reading, subtitle ranking, queue and gestures.
 
 ## Screens

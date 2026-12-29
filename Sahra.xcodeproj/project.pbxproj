@@ -27,7 +27,7 @@
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		5A4400000000000000000030 /* Sahra */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Sahra; sourceTree = "<group>"; };
 		5A4400000000000000000031 /* SahraTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFolders = (Fixtures, ); path = SahraTests; sourceTree = "<group>"; };
-		5A4400000000000000000032 /* SahraUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFolders = (Samples, ); path = SahraUITests; sourceTree = "<group>"; };
+		5A4400000000000000000032 /* SahraUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFolders = (Samples, Clips, ); path = SahraUITests; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */

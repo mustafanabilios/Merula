@@ -10,7 +10,15 @@ struct PlayerControls: View {
 
     private var isVisible: Bool { interface.showsControls && interface.panel == nil }
 
+    // Taken away and not only made invisible: VoiceOver and Voice Control would still find buttons that cannot be seen.
     var body: some View {
+        ZStack {
+            if isVisible { controls.transition(.opacity) }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private var controls: some View {
         ZStack {
             // Just enough shade for white text on a bright picture.
             VStack(spacing: 0) {
@@ -32,14 +40,10 @@ struct PlayerControls: View {
             if interface.indicator == nil { transport }
         }
         .foregroundStyle(.white)
-        .opacity(isVisible ? 1 : 0)
-        .allowsHitTesting(isVisible)
         // Going back is left and forward is right in every language, as on any player.
         .environment(\.layoutDirection, .leftToRight)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("player.controls")
-        // Last, because a container made after it would bring its buttons back.
-        .accessibilityHidden(!isVisible)
     }
 
     // MARK: Top
@@ -132,7 +136,7 @@ struct PlayerControls: View {
 }
 
 private struct RotateButton: View {
-    @State private var isHeld = false
+    @State private var isHeld = AppDelegate.orientations == .landscape
 
     var body: some View {
         LabeledControl(symbol: isHeld ? "rectangle.portrait.rotate" : "rectangle.landscape.rotate", title: isHeld ? "Rotate Freely" : "Rotate", showsTitle: false) {
@@ -306,18 +310,20 @@ struct LockedControls: View {
     var body: some View {
         VStack {
             Spacer()
-            Button {
-                interface.isLocked = false
-                interface.reveal()
-            } label: {
-                Label("Unlock", systemImage: "lock.fill").font(.headline).foregroundStyle(.white)
-                    .padding(.horizontal, 24).frame(minHeight: 52)
-                    .videoSurface(in: Capsule())
+            if interface.showsControls {
+                Button {
+                    interface.isLocked = false
+                    interface.reveal()
+                } label: {
+                    Label("Unlock", systemImage: "lock.fill").font(.headline).foregroundStyle(.white)
+                        .padding(.horizontal, 24).frame(minHeight: 52)
+                        .videoSurface(in: Capsule())
+                }
+                .buttonStyle(PressableStyle())
+                .padding(.bottom, 26)
+                .transition(.opacity)
             }
-            .buttonStyle(PressableStyle())
-            .padding(.bottom, 26)
         }
-        .opacity(interface.showsControls ? 1 : 0)
-        .allowsHitTesting(interface.showsControls)
+        .frame(maxWidth: .infinity)
     }
 }
