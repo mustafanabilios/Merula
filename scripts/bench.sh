@@ -8,6 +8,14 @@ OUT=$1; SPM=$HOME/spm; rm -rf "$OUT"; mkdir -p "$OUT/shots"
 FLAGS=(); [[ "$(xcodebuild -version)" == *"Xcode 26"* ]] && FLAGS=('OTHER_SWIFT_FLAGS=$(inherited) -Xfrontend -solver-scope-threshold=100000000 -Xfrontend -solver-memory-threshold=4000000000 -Xfrontend -solver-expression-time-threshold=900')
 P="-project Sahra.xcodeproj -scheme Sahra -derivedDataPath $HOME/dd"
 udid() { xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for k in sorted((k for k in d if 'iOS' in k),reverse=True) for x in d[k] if x['name'].startswith(sys.argv[1])))" "$1"; }
+# tour name udid [prefix for the pictures]
+tour() {
+  xcrun simctl boot $2 2>/dev/null; xcrun simctl status_bar $2 override --time 21:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+  rm -rf $HOME/ui.xcresult shots-ui; xcodebuild test-without-building $P -destination "id=$2" -only-testing:${UI:-SahraUITests} -parallel-testing-enabled NO -resultBundlePath $HOME/ui.xcresult > $HOME/ui.log 2>&1
+  echo "ui $1 $?" >> "$OUT/status.txt"; grep -E "error:|Test Case|TEST " $HOME/ui.log | clean | cut -c1-500 >> "$OUT/ui.txt"
+  xcrun xcresulttool export attachments --path $HOME/ui.xcresult --output-path shots-ui > /dev/null 2>&1; python3 scripts/collect_shots.py
+  for F in shots/*; do cp "$F" "$OUT/shots/$3$(basename "$F")"; done; rm -rf shots shots-ui; [ -z "$PUBLISH" ] || $PUBLISH "$OUT"
+}
 clean() { sed "s#$PWD/##g"; }
 for STEP in $STEPS; do echo "$(date -u +%T) $STEP" >> "$OUT/steps.txt"; case $STEP in
 core) swift test --package-path Packages/SahraCore > "$OUT/core.txt" 2>&1; echo "core $?" >> "$OUT/status.txt";;
@@ -25,12 +33,13 @@ unit)
   find $HOME/Library/Logs/DiagnosticReports $HOME/Library/Logs/CrashReporter -name "Sahra*" -mmin -20 -exec cp {} "$OUT/" \; 2>/dev/null;;
 ui)
   IFS=, read -ra NAMES <<< "$DEVICES"
-  for N in "${NAMES[@]}"; do
-    D=$(udid "$N"); xcrun simctl boot $D 2>/dev/null; xcrun simctl status_bar $D override --time 21:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
-    rm -rf $HOME/ui.xcresult shots-ui; xcodebuild test-without-building $P -destination "id=$D" -only-testing:${UI:-SahraUITests} -parallel-testing-enabled NO -resultBundlePath $HOME/ui.xcresult > $HOME/ui.log 2>&1
-    echo "ui $N $?" >> "$OUT/status.txt"; grep -E "error:|Test Case|TEST " $HOME/ui.log | clean | cut -c1-500 >> "$OUT/ui.txt"
-    xcrun xcresulttool export attachments --path $HOME/ui.xcresult --output-path shots-ui > /dev/null 2>&1; python3 scripts/collect_shots.py; cp -R shots/. "$OUT/shots/"; rm -rf shots shots-ui; [ -z "$PUBLISH" ] || $PUBLISH "$OUT"
-  done;;
+  for N in "${NAMES[@]}"; do tour "$N" "$(udid "$N")"; done;;
+ios18)
+  # The oldest system Sahra supports.
+  xcodebuild -downloadPlatform iOS -buildVersion 18.6 > $HOME/platform.log 2>&1 || tail -5 $HOME/platform.log > "$OUT/platform.txt"
+  OLD=$(xcrun simctl list runtimes -j | python3 -c "import json,sys;print(next((r['identifier'] for r in json.load(sys.stdin)['runtimes'] if r['version'].startswith('18.') and r['isAvailable']),''))")
+  xcrun simctl list runtimes > "$OUT/runtimes.txt"
+  [ -n "$OLD" ] && tour "iOS 18" "$(xcrun simctl create "Older iPhone" com.apple.CoreSimulator.SimDeviceType.iPhone-16 $OLD)" old- || echo "ios18 missing" >> "$OUT/status.txt";;
 device)
   rm -rf $HOME/Sahra.xcarchive; scripts/archive.sh $HOME/Sahra.xcarchive CODE_SIGNING_ALLOWED=NO > "$OUT/device.txt" 2>&1
   echo "device $?" >> "$OUT/status.txt"; A=$HOME/Sahra.xcarchive/Products/Applications/Sahra.app
