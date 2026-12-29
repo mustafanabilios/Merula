@@ -47,13 +47,30 @@ nonisolated enum MediaInspector {
         let isRemote = !url.isFileURL
         var container = known ?? .unknown
         if !isRemote, container == .unknown { container = ContainerSniffer.sniff(fileAt: url) }
-        if isRemote { container = await remoteContainer(url) }
+        if isRemote {
+            // A slow server must not hold up the film: after a few seconds the name of the file has to do.
+            let probe = Task { await remoteContainer(url) }
+            let limit = Task { try await Task.sleep(for: .seconds(4)); probe.cancel() }
+            container = await withTaskCancellationHandler { await probe.value } onCancel: { probe.cancel() }
+            limit.cancel()
+            if container == .unknown { container = guess(url) }
+        }
         guard container.isAppleContainer, container != .hls, !isRemote else {
             return EngineChooser.choose(container: container, isRemote: isRemote, report: nil)
         }
         var facts = MediaFacts(container: container)
         await readWithApple(url, into: &facts, tracksOnly: true)
         return EngineChooser.choose(container: container, isRemote: isRemote, report: facts.appleReport)
+    }
+
+    /// Only the formats the system player opens matter here. The other engine finds out the rest by itself.
+    private static func guess(_ url: URL) -> ContainerFormat {
+        switch url.pathExtension.lowercased() {
+        case "mp4", "m4v", "m4a": .mp4
+        case "mov": .quickTime
+        case "mp3": .mp3
+        default: .unknown
+        }
     }
 
     /// Reads the first bytes of a remote file, so a stream is judged by content too.
