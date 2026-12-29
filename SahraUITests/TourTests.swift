@@ -174,11 +174,13 @@ final class TourTests: XCTestCase {
             app.launchArguments = ["-SahraTemporaryLibrary", "-SahraSamples", clips.path, "-AppleLanguages", "(en)", "-SahraAppearance", "dark"]
             app.launch()
             XCUIDevice.shared.orientation = .portrait
-            let film = app.buttons["item.\(name)"].firstMatch
-            XCTAssertTrue(film.waitForExistence(timeout: 90))
-            // The first one may be in a shelf that runs off the screen.
+            let library = device == "iphone" ? app.tabBars.buttons["Library"] : app.buttons["Library"].firstMatch
+            XCTAssertTrue(app.buttons["item.\(name)"].firstMatch.waitForExistence(timeout: 90))
+            library.tap()
+            sleep(2)
+            // The home screen behind may still hold a copy that runs off the edge.
             let copies = app.buttons.matching(identifier: "item.\(name)").allElementsBoundByIndex
-            (copies.first { app.frame.contains($0.frame) } ?? film).tap()
+            (copies.last { app.frame.contains($0.frame) } ?? copies[0]).tap()
             sleep(8)
             let first = middle()
             snap("\(device)-2\(index + 1)-clip")
