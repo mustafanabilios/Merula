@@ -82,6 +82,7 @@ nonisolated enum PlaybackFailure: Error, Equatable, Sendable {
     case offline
     case serverProblem
     case protected
+    case storageFull
     /// No engine could play it.
     case unsupported
     case cancelled

@@ -282,6 +282,13 @@ final class PlaybackCenter {
     private func finished() {
         guard let item else { return }
         if loop.isComplete, let start = loop.start {
+            if engine?.kind == .universal {
+                // That engine cannot go back once it has reached the end, so it opens the file again.
+                let range = loop
+                self.start(item, at: start)
+                loop = range
+                return
+            }
             Task {
                 await engine?.seek(to: start, precisely: true)
                 resume()

@@ -123,10 +123,11 @@ final class UniversalEngine: PlaybackEngine {
     }
 
     private static func failure(from kind: PlaybackErrorKind?) -> PlaybackFailure {
-        guard let kind else { return .unsupported }
-        let name = kind.rawValue.lowercased()
-        if name.contains("refused") || name.contains("certificate") || name.contains("ingest") { return .serverProblem }
-        return .unsupported
+        switch kind {
+        case .sourceRefused, .sourceRateLimited, .sourceCertificateRejected, .liveSourceUnavailable, .vodSourceFailed, .hlsIngestFailed: .serverProblem
+        case .storageExhausted: .storageFull
+        default: .unsupported
+        }
     }
 
     // MARK: Transport

@@ -226,6 +226,7 @@ private struct PlayerFailureView: View {
         case .offline: "wifi.slash"
         case .serverProblem: "network.slash"
         case .protected: "lock"
+        case .storageFull: "internaldrive"
         default: "film.stack"
         }
     }
@@ -237,6 +238,7 @@ private struct PlayerFailureView: View {
         case .offline: "You’re offline"
         case .serverProblem: "The video isn’t answering"
         case .protected: "This video is protected"
+        case .storageFull: "Your device is full"
         default: "We couldn’t play this video"
         }
     }
@@ -248,6 +250,7 @@ private struct PlayerFailureView: View {
         case .offline: "Connect to the internet and try again. Your place is saved."
         case .serverProblem: "The server is busy or the link has expired. Try again in a moment, or open a new link."
         case .protected: "It can only be played in the app or store it came from."
+        case .storageFull: "Free up some space, then try again. Your place is saved."
         default: "The file may be damaged or not fully downloaded. Try again, or add a fresh copy."
         }
     }

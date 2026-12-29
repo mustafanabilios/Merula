@@ -1151,6 +1151,16 @@
     }
    }
   },
+  "Free up some space, then try again. Your place is saved.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أفرغ بعض المساحة ثم حاول مجددًا. مكانك محفوظ."
+     }
+    }
+   }
+  },
   "Gestures": {
    "localizations": {
     "ar": {
@@ -3111,6 +3121,16 @@
      "stringUnit": {
       "state": "translated",
       "value": "مفاتيحك الخاصة"
+     }
+    }
+   }
+  },
+  "Your device is full": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "جهازك ممتلئ"
      }
     }
    }
