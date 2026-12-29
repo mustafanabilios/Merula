@@ -34,11 +34,12 @@ struct PlayerControls: View {
         .foregroundStyle(.white)
         .opacity(isVisible ? 1 : 0)
         .allowsHitTesting(isVisible)
-        .accessibilityHidden(!isVisible)
         // Going back is left and forward is right in every language, as on any player.
         .environment(\.layoutDirection, .leftToRight)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("player.controls")
+        // Last, because a container made after it would bring its buttons back.
+        .accessibilityHidden(!isVisible)
     }
 
     // MARK: Top

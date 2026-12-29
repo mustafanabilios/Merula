@@ -9,10 +9,24 @@ A video and music player for iPhone and iPad. Open a film, press play, and the s
 
 ## Build
 
-Open `Sahra.xcodeproj` in Xcode 27 and run. Packages resolve on their own.
+Open `Sahra.xcodeproj` in Xcode 26.6 or later and run. Packages resolve on their own. On Xcode 26 the universal engine needs a few
+extra compiler flags, because it was written for Xcode 27; they are in [`scripts/archive.sh`](scripts/archive.sh).
 
-There is no Mac needed: every push to `main` is built, tested on real media files in the Simulator and photographed by
-[`build.yml`](.github/workflows/build.yml). Logs and screenshots land on the `capture` branch.
+There is no Mac needed. All of these start by hand, under Actions:
+
+| Workflow | Does |
+| --- | --- |
+| [Build and test](.github/workflows/build.yml) | Everything once: tests on real media files in the Simulator, screenshots, the App Store build unsigned |
+| [TestFlight](.github/workflows/testflight.yml) | Signs the app and sends it to TestFlight |
+| [Workbench](.github/workflows/bench.yml) | Holds a Mac for quick rounds. Results land on branches called `capture-…` |
+
+### Sending it to TestFlight
+
+1. Add these repository secrets, with the same values as for any other app of the same team: `DIST_P12_B64`, `P12_PASSWORD`,
+   `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_PRIVATE_KEY`.
+2. Run the TestFlight workflow once. It registers `com.mustafanabil.sahra`, then stops and asks for the app record.
+3. In App Store Connect choose Apps, +, New App and pick that bundle ID. Apple lets only a person do this step.
+4. Run the workflow again. The team is `6725Y7P8X6` unless a repository variable `TEAM_ID` says otherwise.
 
 ## Online services
 

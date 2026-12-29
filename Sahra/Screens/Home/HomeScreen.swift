@@ -97,13 +97,16 @@ private struct ContinueHero: View {
     let item: MediaItem
     @Environment(PlaybackCenter.self) private var player
     @Environment(\.horizontalSizeClass) private var widthClass
+    @Environment(\.verticalSizeClass) private var heightClass
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
+        // A phone on its side has little height, so the film and its name stand next to each other there too.
+        let isLow = heightClass == .compact
         Button { player.play(item) } label: {
-            if widthClass == .regular && !typeSize.isAccessibilitySize {
+            if isLow || widthClass == .regular && !typeSize.isAccessibilitySize {
                 HStack(alignment: .center, spacing: Theme.Spacing.xl) {
-                    picture.frame(maxWidth: 620)
+                    picture.frame(maxWidth: isLow ? 340 : 620)
                     details.frame(maxWidth: .infinity, alignment: .leading)
                 }
             } else {
@@ -273,12 +276,15 @@ private struct LibraryOverview: View {
 private struct FirstVisit: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.verticalSizeClass) private var heightClass
     @State private var isLit = false
 
+    private var isLow: Bool { heightClass == .compact }
+
     var body: some View {
-        ScrollView {
-            VStack(spacing: Theme.Spacing.l) {
-                SahraMark().frame(width: 104, height: 104)
+        CenteredScroll {
+            VStack(spacing: isLow ? Theme.Spacing.m : Theme.Spacing.l) {
+                SahraMark().frame(width: isLow ? 64 : 104, height: isLow ? 64 : 104)
                     .shadow(color: Theme.Colors.accent.opacity(isLit ? 0.55 : 0), radius: 46)
                     .opacity(isLit ? 1 : 0.4)
                     .padding(.bottom, Theme.Spacing.s)
@@ -286,6 +292,7 @@ private struct FirstVisit: View {
                     .fixedSize(horizontal: false, vertical: true)
                 Text("Add a video from your phone, a drive or a server. It stays where it is, and Sahra remembers where you stopped.")
                     .font(.body).foregroundStyle(Theme.Colors.secondaryText).multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
                 AddMenu {
                     Label("Add Videos", systemImage: "plus")
                         .font(.headline).foregroundStyle(Theme.Colors.onAccent)
@@ -294,12 +301,9 @@ private struct FirstVisit: View {
                 }
                 .padding(.top, Theme.Spacing.s)
             }
-            .frame(maxWidth: 420)
-            .padding(Theme.Spacing.xl)
-            .containerRelativeFrame(.vertical, alignment: .center)
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: isLow ? 520 : 420)
+            .padding(isLow ? Theme.Spacing.m : Theme.Spacing.xl)
         }
-        .scrollBounceBehavior(.basedOnSize)
         .onAppear { withAnimation(reduceMotion ? nil : .easeOut(duration: 1.1).delay(0.15)) { isLit = true } }
     }
 }

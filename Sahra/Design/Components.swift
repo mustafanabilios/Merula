@@ -45,6 +45,19 @@ extension MediaKind {
     }
 }
 
+/// Sits in the middle of the screen while there is room, and scrolls when there is not: landscape phones, large text.
+struct CenteredScroll<Content: View>: View {
+    @ViewBuilder let content: Content
+    var body: some View {
+        GeometryReader { proxy in
+            ScrollView {
+                content.frame(maxWidth: .infinity, minHeight: proxy.size.height)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+        }
+    }
+}
+
 /// How far a title was watched.
 struct ProgressLine: View {
     let value: Double

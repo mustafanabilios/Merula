@@ -189,7 +189,7 @@ private struct PlayerFailureView: View {
     @State private var isLocating = false
 
     var body: some View {
-        ScrollView {
+        CenteredScroll {
             VStack(spacing: Theme.Spacing.l) {
                 Image(systemName: symbol).font(.system(size: 44, weight: .light)).foregroundStyle(Theme.Colors.accent)
                 Text(title).font(.title2.weight(.semibold)).multilineTextAlignment(.center)
@@ -204,10 +204,7 @@ private struct PlayerFailureView: View {
             .foregroundStyle(.white)
             .frame(maxWidth: 440)
             .padding(Theme.Spacing.xl)
-            .containerRelativeFrame(.vertical, alignment: .center)
-            .frame(maxWidth: .infinity)
         }
-        .scrollBounceBehavior(.basedOnSize)
         .background(Color.black.ignoresSafeArea())
         .fileImporter(isPresented: $isLocating, allowedContentTypes: MediaTypes.importable) { result in
             guard case .success(let url) = result, let item = player.item else { return }

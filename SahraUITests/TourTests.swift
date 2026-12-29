@@ -8,6 +8,7 @@ final class TourTests: XCTestCase {
 
     @MainActor private func launch(language: String = "en", dark: Bool = true, extra: [String] = []) throws {
         let samples = try XCTUnwrap(Bundle(for: TourTests.self).url(forResource: "Samples", withExtension: nil))
+        XCUIDevice.shared.orientation = .portrait
         app = XCUIApplication()
         app.launchArguments = ["-SahraTemporaryLibrary", "-SahraSamples", samples.path, "-AppleLanguages", "(\(language))",
                                "-AppleLocale", language == "ar" ? "ar" : "en_US",
@@ -26,6 +27,7 @@ final class TourTests: XCTestCase {
     @MainActor private var device: String { UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone" }
 
     @MainActor func testFirstVisit() throws {
+        XCUIDevice.shared.orientation = .portrait
         app = XCUIApplication()
         app.launchArguments = ["-SahraTemporaryLibrary", "-AppleLanguages", "(en)", "-SahraAppearance", "dark"]
         app.launch()
@@ -57,7 +59,7 @@ final class TourTests: XCTestCase {
         app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.22)).tap()
         sleep(2)
         snap("\(device)-06-player-calm")
-
+        XCTAssertFalse(play.exists, "Hidden controls must not be offered to VoiceOver")
         reveal(play)
         app.buttons["player.subtitles"].firstMatch.tap()
         XCTAssertTrue(app.buttons["panel.close"].firstMatch.waitForExistence(timeout: 10))
@@ -138,6 +140,24 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(app.buttons["panel.close"].firstMatch.waitForExistence(timeout: 10))
         sleep(1)
         snap("\(device)-17-arabic-player")
+    }
+
+    /// The film brings a subtitle file next to it. Nobody asks for it, and it is there.
+    @MainActor func testSubtitlesAndLandscape() throws {
+        try launch(language: "ar")
+        XCTAssertTrue(app.buttons["resume"].firstMatch.waitForExistence(timeout: 90))
+        XCUIDevice.shared.orientation = .landscapeLeft
+        sleep(3)
+        snap("\(device)-19-landscape-home")
+        let film = app.buttons["item.Low.Tide.2024.1080p.BluRay.x264-SAHRA.mkv"].firstMatch
+        if !film.isHittable { app.swipeUp() }
+        film.tap()
+        XCTAssertTrue(app.buttons["player.playPause"].firstMatch.waitForExistence(timeout: 30))
+        sleep(6)
+        app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.22)).tap()
+        sleep(1)
+        snap("\(device)-20-film-with-subtitles")
+        XCUIDevice.shared.orientation = .portrait
     }
 
     @MainActor func testLargeText() throws {

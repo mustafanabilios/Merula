@@ -35,5 +35,6 @@ device)
   rm -rf $HOME/Sahra.xcarchive; scripts/archive.sh $HOME/Sahra.xcarchive CODE_SIGNING_ALLOWED=NO > "$OUT/device.txt" 2>&1
   echo "device $?" >> "$OUT/status.txt"; A=$HOME/Sahra.xcarchive/Products/Applications/Sahra.app
   { du -sh $A; ls $A $A/Frameworks; du -sh $A/Frameworks/*; lipo -info $A/Sahra; for F in $A/Frameworks/*.framework; do echo "$(basename $F) $(plutil -extract MinimumOSVersion raw $F/Info.plist) $(plutil -extract CFBundleIdentifier raw $F/Info.plist)"; done; plutil -p $A/Info.plist | head -90; ls $HOME/Sahra.xcarchive/dSYMs; } >> "$OUT/device.txt" 2>&1;;
-esac; [ -z "$PUBLISH" ] || $PUBLISH "$OUT"; done
+esac; cp Sahra.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved "$OUT/" 2>/dev/null; [ -z "$PUBLISH" ] || $PUBLISH "$OUT"; done
+cp Sahra.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved "$OUT/" 2>/dev/null
 cat "$OUT/status.txt"
