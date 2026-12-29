@@ -78,7 +78,9 @@ in English and Arabic, light and dark, upright and on its side, and with large t
 
 ## Not tested, or only on a real device
 
-- Hardware decoding, HDR and Dolby Vision, 4K, battery use and heat
+- **H.264 and HEVC inside MKV.** On a device the universal engine hands them to the hardware decoder through a different route than in the
+  Simulator, where everything is decoded in software. This is the first thing to try on an iPhone.
+- HDR and Dolby Vision, 4K, battery use and heat
 - Picture in Picture, AirPlay, brightness and volume gestures, haptics, lock screen buttons, headphones, calls that interrupt
 - Long films, very large files, external drives, SMB and iCloud Drive through the Files app
 - OpenSubtitles, SubDL and TMDB with real keys
