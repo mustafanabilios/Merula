@@ -4,14 +4,15 @@ on:
   workflow_dispatch:
     inputs:
       minutes: { description: "Longest session", default: "170" }
+      runner: { description: "xcode-27 or macos-26", default: "xcode-27" }
 concurrency:
-  group: bench
+  group: bench-${{ inputs.runner }}
   cancel-in-progress: false
 permissions:
   contents: write
 jobs:
   bench:
-    runs-on: xcode-27
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
@@ -19,7 +20,7 @@ jobs:
       - name: Work
         env: { TOKEN: "${{ github.token }}" }
         run: |
-          sudo xcode-select -s /Applications/Xcode_27.2.app; xcodebuild -version
+          for X in 27.2 26.6; do [ -d /Applications/Xcode_$X.app ] && sudo xcode-select -s /Applications/Xcode_$X.app && break; done; xcodebuild -version
           URL="https://x-access-token:$TOKEN@github.com/${{ github.repository }}"
           END=$((SECONDS + ${{ inputs.minutes }} * 60)); LAST=; IDLE=$SECONDS
           while [ $SECONDS -lt $END ] && [ $((SECONDS - IDLE)) -lt 2400 ]; do

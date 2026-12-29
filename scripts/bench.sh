@@ -2,13 +2,15 @@
 # One round of the workbench. Results go to out/, which the workflow publishes on the capture branch.
 source scripts/bench.conf
 OUT=$1; SPM=$HOME/spm; rm -rf "$OUT"; mkdir -p "$OUT/shots"
+# The engine asks for Xcode 27. The older compiler needs more patience with one of its expressions.
+FLAGS=(); xcodebuild -version | grep -q "Xcode 26" && FLAGS=('OTHER_SWIFT_FLAGS=$(inherited) -Xfrontend -solver-scope-threshold=100000000 -Xfrontend -solver-memory-threshold=6000000000 -Xfrontend -solver-expression-time-threshold=900')
 P="-project Sahra.xcodeproj -scheme Sahra -derivedDataPath $HOME/dd"
 udid() { xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for k in sorted((k for k in d if 'iOS' in k),reverse=True) for x in d[k] if x['name'].startswith(sys.argv[1])))" "$1"; }
 clean() { sed "s#$PWD/##g"; }
 for STEP in $STEPS; do case $STEP in
 core) swift test --package-path Packages/SahraCore > "$OUT/core.txt" 2>&1; echo "core $?" >> "$OUT/status.txt";;
 build)
-  xcodebuild build-for-testing $P -destination "generic/platform=iOS Simulator" -clonedSourcePackagesDirPath $SPM ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > $HOME/build.log 2>&1
+  xcodebuild build-for-testing $P -destination "generic/platform=iOS Simulator" -clonedSourcePackagesDirPath $SPM ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO "${FLAGS[@]}" > $HOME/build.log 2>&1
   R=$?; echo "build $R" >> "$OUT/status.txt"
   { grep -E "error:" $HOME/build.log | grep -v "^ *|" | clean | sort -u | head -150; echo ---; grep -E "$PWD/.*warning:" $HOME/build.log | clean | sort -u | head -80; echo ---; tail -4 $HOME/build.log; } > "$OUT/build.txt"
   [ $R = 0 ] || break;;
@@ -26,7 +28,7 @@ ui)
     xcrun xcresulttool export attachments --path $HOME/ui.xcresult --output-path shots-ui > /dev/null 2>&1; python3 scripts/collect_shots.py; cp -R shots/. "$OUT/shots/"; rm -rf shots shots-ui
   done;;
 device)
-  xcodebuild build -project Sahra.xcodeproj -scheme Sahra -configuration Release -destination "generic/platform=iOS" -derivedDataPath $HOME/dd-device -clonedSourcePackagesDirPath $SPM CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO > $HOME/device.log 2>&1
+  xcodebuild build -project Sahra.xcodeproj -scheme Sahra -configuration Release -destination "generic/platform=iOS" -derivedDataPath $HOME/dd-device -clonedSourcePackagesDirPath $SPM CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO "${FLAGS[@]}" > $HOME/device.log 2>&1
   echo "device $?" >> "$OUT/status.txt"; A=$HOME/dd-device/Build/Products/Release-iphoneos/Sahra.app
   { grep -E "error:" $HOME/device.log | clean | sort -u | head -40; du -sh $A; ls $A $A/Frameworks; du -sh $A/Frameworks/*; lipo -info $A/Sahra; plutil -p $A/Info.plist | head -80; } > "$OUT/device.txt" 2>&1;;
 esac; done
