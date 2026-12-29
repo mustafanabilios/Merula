@@ -2,11 +2,11 @@ import XCTest
 
 /// Walks through the app like a person would, on a library of sample films, and keeps a picture of every screen.
 final class TourTests: XCTestCase {
-    private var app: XCUIApplication!
+    @MainActor private var app: XCUIApplication!
 
     override func setUp() async throws { continueAfterFailure = true }
 
-    private func launch(language: String = "en", dark: Bool = true, extra: [String] = []) throws {
+    @MainActor private func launch(language: String = "en", dark: Bool = true, extra: [String] = []) throws {
         let samples = try XCTUnwrap(Bundle(for: TourTests.self).url(forResource: "Samples", withExtension: nil))
         XCUIDevice.shared.appearance = dark ? .dark : .light
         app = XCUIApplication()
@@ -15,16 +15,16 @@ final class TourTests: XCTestCase {
         app.launch()
     }
 
-    private func snap(_ name: String) {
+    @MainActor private func snap(_ name: String) {
         let picture = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         picture.name = name
         picture.lifetime = .keepAlways
         add(picture)
     }
 
-    private var device: String { UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone" }
+    @MainActor private var device: String { UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone" }
 
-    func testFirstVisit() throws {
+    @MainActor func testFirstVisit() throws {
         app = XCUIApplication()
         XCUIDevice.shared.appearance = .dark
         app.launchArguments = ["-SahraTemporaryLibrary", "-AppleLanguages", "(en)"]
@@ -34,7 +34,7 @@ final class TourTests: XCTestCase {
         snap("\(device)-01-first-visit")
     }
 
-    func testWatching() throws {
+    @MainActor func testWatching() throws {
         try launch()
         let resume = app.buttons["resume"].firstMatch
         XCTAssertTrue(resume.waitForExistence(timeout: 90))
@@ -84,13 +84,13 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(app.buttons["settings"].firstMatch.waitForExistence(timeout: 10))
     }
 
-    private func reveal(_ button: XCUIElement) {
+    @MainActor private func reveal(_ button: XCUIElement) {
         if !button.exists || !button.isHittable { app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.22)).tap() }
         _ = button.waitForExistence(timeout: 5)
         usleep(500_000)
     }
 
-    func testLibraryAndMusic() throws {
+    @MainActor func testLibraryAndMusic() throws {
         try launch(dark: false)
         XCTAssertTrue(app.buttons["resume"].firstMatch.waitForExistence(timeout: 90))
         sleep(3)
@@ -111,7 +111,7 @@ final class TourTests: XCTestCase {
         }
     }
 
-    func testSettings() throws {
+    @MainActor func testSettings() throws {
         try launch()
         XCTAssertTrue(app.buttons["settings"].firstMatch.waitForExistence(timeout: 60))
         app.buttons["settings"].firstMatch.tap()
@@ -122,7 +122,7 @@ final class TourTests: XCTestCase {
         snap("\(device)-15-settings-subtitles")
     }
 
-    func testArabic() throws {
+    @MainActor func testArabic() throws {
         try launch(language: "ar")
         let resume = app.buttons["resume"].firstMatch
         XCTAssertTrue(resume.waitForExistence(timeout: 90))
@@ -135,7 +135,7 @@ final class TourTests: XCTestCase {
         snap("\(device)-17-arabic-player")
     }
 
-    func testLargeText() throws {
+    @MainActor func testLargeText() throws {
         try launch(extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"])
         XCTAssertTrue(app.buttons["resume"].firstMatch.waitForExistence(timeout: 90))
         sleep(3)
