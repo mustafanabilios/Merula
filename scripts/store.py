@@ -3,14 +3,15 @@
 
     store.py check   reads and compares, changes nothing
     store.py fill    writes the draft. It never submits anything for review and never touches prices, agreements or contact details.
+    store.py nominate   writes the nomination for featuring from nomination.json. It goes to Apple only when "submitted" in that file is true.
 
 Needs ASC_KEY_ID, ASC_ISSUER_ID and ASC_PRIVATE_KEY. Before writing, the present texts are saved to $BACKUP."""
-import hashlib, json, os, pathlib, re, sys, time, urllib.error, urllib.parse, urllib.request
+import concurrent.futures, hashlib, json, os, pathlib, re, sys, time, urllib.error, urllib.parse, urllib.request
 import jwt
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "store"
 LIST = json.loads((ROOT / "listing.json").read_text())
-FILL = sys.argv[1:] == ["fill"]
+FILL, NOMINATE = sys.argv[1:] == ["fill"], sys.argv[1:] == ["nominate"]
 OPEN = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY"}
 # Folder in store/screenshots/<language>: Apple's name for the place. iPhone Duo is not in Apple's reference yet, but accepted.
 PLACES = {"iphone": "APP_IPHONE_61", "duo": "APP_IPHONE_DUO", "ipad": "APP_IPAD_PRO_3GEN_129"}
@@ -31,7 +32,7 @@ class Refused(Exception):
 
 
 def api(method, path, body=None, **query):
-    if method != "GET" and not FILL:
+    if method != "GET" and not (FILL or NOMINATE):
         raise SystemExit(f"check must not write: {method} {path}")
     now = int(time.time())
     token = jwt.encode({"iss": ISSUER, "iat": now, "exp": now + 900, "aud": "appstoreconnect-v1"}, KEY, algorithm="ES256", headers={"kid": KEY_ID})
@@ -104,6 +105,58 @@ print("Age rating still open:", [k for k, v in rating["attributes"].items() if v
 for locale, item in texts.items():
     sets = api("GET", f"appStoreVersionLocalizations/{item['id']}/appScreenshotSets", include="appScreenshots", limit=50)
     print("Screenshots", locale, {s["attributes"]["screenshotDisplayType"]: len(s["relationships"]["appScreenshots"]["data"]) for s in sets["data"]})
+PLACEMENTS = {"header": "PRODUCT_PAGE_HEADER_ASSET", "search": "APP_STORE_SEARCH_RESULTS_ASSET"}
+
+
+def placed(locale):
+    """What stands in the header and in the search results of a language: placement type to placement."""
+    answer = api("GET", f"appStoreVersionLocalizations/{texts[locale]['id']}/placements", include="image", limit=50)
+    return {x["attributes"]["placementType"]: x for x in answer["data"] if x["attributes"]["placementType"] in PLACEMENTS.values()}
+
+
+def creative_images():
+    images, path = [], f"appAssetLibraries/{app['id']}/images"
+    query = {"filter[category]": "CREATIVE_ASSETS", "limit": 200}
+    while path:
+        page = api("GET", path, **query)
+        images += page["data"]
+        path, query = page.get("links", {}).get("next"), {}
+    return images
+
+
+try:
+    print("Creative assets:", {x["attributes"]["referenceName"]: x["attributes"]["state"] for x in creative_images()})
+    for locale in texts:
+        print("Placed", locale, sorted(placed(locale)))
+except Refused as problem:
+    print("Creative assets:", problem)
+nominations = []
+for state in ("DRAFT", "SUBMITTED"):
+    try:
+        nominations += api("GET", "nominations", **{"filter[state]": state, "filter[relatedApps]": app["id"], "limit": 50})["data"]
+    except Refused as problem:
+        print("Nominations:", problem)
+for n in nominations:
+    print("Nomination:", json.dumps(n["attributes"], ensure_ascii=False))
+
+# MARK: Nomination
+
+def nominate():
+    wish = json.loads((ROOT / "nomination.json").read_text())
+    mine = next((n for n in nominations if n["attributes"]["name"] == wish["name"]), None)
+    if mine:
+        # Apple does not let the kind and the app change once it is sent.
+        return patch("nominations", mine["id"], {k: v for k, v in wish.items() if k != "type"})
+    return api("POST", "nominations", {"type": "nominations", "attributes": wish, "relationships": {"relatedApps": {"data": [{"type": "apps", "id": app["id"]}]}}})
+
+
+if NOMINATE:
+    answer = attempt("nomination", nominate)
+    print(json.dumps((answer or {}).get("data", {}).get("attributes", {}), ensure_ascii=False, indent=1))
+    print("\n".join(notes))
+    for problem in trouble:
+        print(f"::warning::{problem}")
+    raise SystemExit(1 if trouble else 0)
 if not FILL:
     raise SystemExit(0)
 
@@ -185,8 +238,13 @@ def upload(set_id, file):
     return shot["id"]
 
 
+def source(locale):
+    """English for the United Kingdom shows the pictures of English for the United States, and so on."""
+    return LIST["sharedPictures"].get(locale, locale)
+
+
 def pictures(locale, folder, place):
-    files = sorted((ROOT / "screenshots" / locale / folder).glob("*.[jp][pn]g"))
+    files = sorted((ROOT / "screenshots" / source(locale) / folder).glob("*.[jp][pn]g"))
     if not files or locale not in texts:
         return
     owner = texts[locale]["id"]
@@ -210,10 +268,56 @@ def pictures(locale, folder, place):
             raise Refused(f"{locale} {folder}: {state}")
 
 
-for locale in LIST["locales"]:
+def language(locale):
     for folder, place in PLACES.items():
-        if (ROOT / "screenshots" / locale / folder).is_dir():
-            attempt(f"screenshots, {locale}, {folder}", lambda l=locale, f=folder, p=place: pictures(l, f, p))
+        if (ROOT / "screenshots" / source(locale) / folder).is_dir():
+            attempt(f"screenshots, {locale}, {folder}", lambda f=folder, p=place: pictures(locale, f, p))
+
+
+with concurrent.futures.ThreadPoolExecutor(4) as hands:
+    list(hands.map(language, LIST["locales"]))
+
+# MARK: Header and search results
+
+def image(file, images):
+    data = file.read_bytes()
+    name = f"{file.stem} {file.parent.name} {hashlib.md5(data).hexdigest()[:8]}"
+    known = next((x for x in images if x["attributes"]["referenceName"] == name and x["attributes"]["state"] not in ("FAILED", "AWAITING_UPLOAD")), None)
+    if not known:
+        known = create("appAssetLibraryImages", {"fileName": file.name, "fileSize": len(data), "category": "CREATIVE_ASSETS", "referenceName": name}, assetLibrary=("appAssetLibraries", app["id"]))
+        for part in known["attributes"]["uploadOperations"]:
+            request = urllib.request.Request(part["url"], method=part["method"], data=data[part["offset"]:part["offset"] + part["length"]], headers={h["name"]: h["value"] for h in part["requestHeaders"]})
+            urllib.request.urlopen(request, timeout=300).read()
+        patch("appAssetLibraryImages", known["id"], {"uploaded": True})
+    for _ in range(90):
+        state = api("GET", f"appAssetLibraryImages/{known['id']}")["data"]["attributes"]
+        if state["state"] not in ("AWAITING_UPLOAD", "UPLOAD_COMPLETE", "PROCESSING"):
+            break
+        time.sleep(4)
+    if state["state"] in ("FAILED", "AWAITING_UPLOAD", "UPLOAD_COMPLETE", "PROCESSING"):
+        raise Refused(f"{file.name}: {state['state']} {state.get('stateDetails')}")
+    images.append(known)
+    return known["id"]
+
+
+def creative():
+    images, ids = creative_images(), {}
+    for locale in LIST["locales"]:
+        here = placed(locale)
+        for kind, place in PLACEMENTS.items():
+            file = next((f for f in (*(ROOT / "creative" / source(locale)).glob(kind + ".*"), *(ROOT / "creative").glob(kind + ".*"))), None)
+            if not file:
+                continue
+            ids[file] = ids.get(file) or image(file, images)
+            old = here.get(place)
+            if old:
+                if (old["relationships"].get("image", {}).get("data") or {}).get("id") == ids[file]:
+                    continue
+                api("DELETE", f"appAssetLibraryPlacements/{old['id']}")
+            create("appAssetLibraryPlacements", {"placementType": place}, image=("appAssetLibraryImages", ids[file]), appStoreVersionLocalization=("appStoreVersionLocalizations", texts[locale]["id"]))
+
+
+attempt("header and search results", creative)
 
 # MARK: Build
 

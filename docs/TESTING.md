@@ -15,6 +15,8 @@ Run it again with the workflow [Build and test](../.github/workflows/build.yml),
 | 8 walks through the interface | iPhone 17, iOS 27.2 | 7 passed, the eighth in seven repeats. Now and then the test tool gets no answer within a minute; the call graphs of those moments show the tool itself at work on an overloaded machine, not the app |
 | All poses: closed, open, half open upright and on a table | iPhone Duo, iOS 27.2, moved with Device Hub | every screen looked at, English and Arabic |
 | App Store screens, opening scene, introduction | iPhone 17 on iOS 26, iPad Pro 13-inch on iOS 27.2 | looked at, English and Arabic |
+| Version 1.0 (3), the eight new languages: home, library, player, music | iPhone 17, iPad Pro 13-inch, iPhone Duo (open, and half open on a table) | every screen looked at, no text cut off |
+| Version 1.0 (3), the eight new languages: introduction and subtitle panel | iPhone 17 | looked at, no text cut off |
 | The main thread during the first 25 seconds, 12 fresh starts | iPhone 17 and iPad Pro 13-inch | never blocked, 0 % processor time at rest |
 | App Store build for real devices | Xcode 27.2 | 30 MB, accepted by App Store Connect without a complaint |
 
