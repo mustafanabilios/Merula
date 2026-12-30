@@ -115,6 +115,28 @@ extension Color {
     }
 }
 
+/// When the logo has to be drawn again: only while an eye or the beak moves, and once more at rest. In between it costs nothing.
+private nonisolated struct SignsOfLife: TimelineSchedule {
+    static let loop = 5.2
+    /// A blink and two notes, thirty pictures a second.
+    private static let moments = [1.2...1.4, 2.9...3.54].flatMap { Array(stride(from: $0.lowerBound, through: $0.upperBound, by: 1 / 30)) }
+
+    func entries(from start: Date, mode: TimelineScheduleMode) -> UnfoldSequence<Date, Int> {
+        let now = start.timeIntervalSinceReferenceDate
+        let origin = (now / Self.loop).rounded(.down) * Self.loop
+        // The present comes first, so that there is always something to show.
+        return sequence(state: -1) { index in
+            guard index >= 0 else {
+                index = Self.moments.firstIndex { origin + $0 > now } ?? Self.moments.count
+                return start
+            }
+            let (round, moment) = index.quotientAndRemainder(dividingBy: Self.moments.count)
+            index += 1
+            return Date(timeIntervalSinceReferenceDate: origin + Double(round) * Self.loop + Self.moments[moment])
+        }
+    }
+}
+
 /// The logo. It blinks now and then when `isAlive`.
 struct MerulaMark: View {
     var isAlive = false
@@ -124,8 +146,8 @@ struct MerulaMark: View {
     var body: some View {
         Group {
             if isAlive, !reduceMotion {
-                TimelineView(.animation(minimumInterval: 1 / 30)) { timeline in
-                    let time = timeline.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 5.2)
+                TimelineView(SignsOfLife()) { timeline in
+                    let time = timeline.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: SignsOfLife.loop)
                     drawing(beak: 0.20 * (Curve.pulse(time, at: 2.9, for: 0.24) + Curve.pulse(time, at: 3.2, for: 0.3)),
                             lid: 1 - Curve.pulse(time, at: 1.2, for: 0.16), song: time)
                 }

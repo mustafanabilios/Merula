@@ -10,15 +10,17 @@ struct SahraApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
-                .environment(model)
-                .environment(model.preferences)
-                .environment(model.library)
-                .environment(model.player)
-                .modelContainer(model.container)
-                .tint(Theme.Colors.accent)
-                .preferredColorScheme(model.preferences.appearance.colorScheme)
-                .onOpenURL { url in Task { await model.open(url) } }
+            if LaunchOptions.hostsTests { Color.black } else {
+                RootView()
+                    .environment(model)
+                    .environment(model.preferences)
+                    .environment(model.library)
+                    .environment(model.player)
+                    .modelContainer(model.container)
+                    .tint(Theme.Colors.accent)
+                    .preferredColorScheme(model.preferences.appearance.colorScheme)
+                    .onOpenURL { url in Task { await model.open(url) } }
+            }
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { model.library.refresh() }
@@ -105,8 +107,11 @@ enum AppSheet: Identifiable, Hashable {
 nonisolated enum LaunchOptions {
     #if DEBUG
     static var arguments: [String] { ProcessInfo.processInfo.arguments }
+    /// The unit tests run inside the app. Its own screens would only take time away from them.
+    static let hostsTests = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
     #else
     static var arguments: [String] { [] }
+    static let hostsTests = false
     #endif
     /// Tests start in the library, unless they came for the opening scene.
     static var skipsIntroduction: Bool { usesTemporaryLibrary && !arguments.contains("-SahraIntroduction") }

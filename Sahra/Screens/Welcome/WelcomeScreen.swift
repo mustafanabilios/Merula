@@ -96,7 +96,7 @@ struct WelcomeScreen: View {
     @ViewBuilder private func art(_ shown: Page) -> some View {
         Group {
             switch shown {
-            case .formats: FormatsArt()
+            case .formats: FormatsArt(isCurrent: page == .formats)
             case .subtitles: SubtitlesArt(isCurrent: page == .subtitles)
             case .resume: ResumeArt(isCurrent: page == .resume)
             case .privacy: PrivacyArt(isCurrent: page == .privacy)
@@ -172,12 +172,13 @@ struct WelcomeScreen: View {
 private struct FormatsArt: View {
     private static let names = ["MKV", "MP4", "AVI", "WebM", "MOV", "FLAC", "TS", "WMV", "DTS", "M4V"]
     private static let beat = 0.95, flight = 3.2
+    let isCurrent: Bool
     @Environment(\.colorScheme) private var scheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         if reduceMotion { scene(at: 40.35) } else {
-            TimelineView(.animation) { timeline in scene(at: timeline.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: Self.beat * 1000)) }
+            TimelineView(.animation(paused: !isCurrent)) { timeline in scene(at: timeline.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: Self.beat * 1000)) }
         }
     }
 
