@@ -79,6 +79,12 @@ load)
       for I in 1 2 3; do echo "$N $LOOK cpu $(ps -o %cpu= -p $PID)" >> "$OUT/load.txt"; sleep 2; done
       within 40 sample $PID 4 -file "$OUT/sample-$T-$LOOK.txt" > /dev/null 2>&1; xcrun simctl io $D screenshot --type=jpeg "$OUT/shots/load-$T-$LOOK.jpg" > /dev/null 2>&1; [ -z "$PUBLISH" ] || $PUBLISH "$OUT"
     done; within 60 xcrun simctl shutdown $D; done;;
+hang)
+  # The test tool sometimes waits in vain for an answer from the app. Is the app stuck, or is the machine slow?
+  IFS=, read -ra NAMES <<< "$DEVICES"; xcrun simctl shutdown all 2>/dev/null; D=$(udid "${NAMES[0]}"); within 420 xcrun simctl bootstatus $D -b > /dev/null 2>&1
+  scripts/hang.sh "$OUT" & WATCH=$!
+  xcodebuild test-without-building $P -destination "id=$D" -only-testing:SahraUITests/TourTests/testLargeText -only-testing:SahraUITests/TourTests/testArabic -parallel-testing-enabled NO -test-iterations 7 -resultBundlePath $HOME/hang.xcresult > $HOME/hang.log 2>&1
+  echo "hang $?" >> "$OUT/status.txt"; kill $WATCH 2>/dev/null; rm -rf $HOME/hang.xcresult; grep -E "error:|Test Case|TEST " $HOME/hang.log | clean | cut -c1-400 > "$OUT/hang-tests.txt"; { sysctl -n hw.memsize; vm_stat; uptime; } >> "$OUT/hang-tests.txt";;
 stall)
   # Does anything hold up the main thread while the app starts and fills its library? Eight fresh starts, each one watched from the first moment.
   APP=$(find $HOME/dd -path "*Debug-iphonesimulator/Sahra.app" -type d | head -1); CLIPS=$(find $HOME/dd -path "*SahraUITests.xctest/Samples" -type d | head -1)
