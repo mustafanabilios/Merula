@@ -10,6 +10,8 @@ P="-project Sahra.xcodeproj -scheme Sahra -derivedDataPath $HOME/dd"
 udid() { xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];n=sys.argv[1];a=[x for k in sorted((k for k in d if 'iOS' in k),reverse=True) for x in d[k]];print(next((x for x in a if x['name']==n),None or next((x for x in a if x['name'].startswith(n)),{'udid':''}))['udid'])" "$1"; }
 # tour name udid [prefix for the pictures]
 tour() {
+  # Two Simulators at once are too much for these machines.
+  xcrun simctl shutdown all 2>/dev/null
   xcrun simctl boot $2 2>/dev/null; xcrun simctl bootstatus $2 -b > /dev/null 2>&1; xcrun simctl status_bar $2 override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
   # A film left behind by the last round would show up in the library.
   xcrun simctl uninstall $2 com.mustafanabil.sahra 2>/dev/null
@@ -81,7 +83,8 @@ stall)
   # Does anything hold up the main thread while the app starts and fills its library? Eight fresh starts, each one watched from the first moment.
   APP=$(find $HOME/dd -path "*Debug-iphonesimulator/Sahra.app" -type d | head -1); CLIPS=$(find $HOME/dd -path "*SahraUITests.xctest/Samples" -type d | head -1)
   IFS=, read -ra NAMES <<< "$DEVICES"
-  for N in "${NAMES[@]}"; do D=$(udid "$N"); T=${N// /-}; within 420 xcrun simctl bootstatus $D -b > /dev/null 2>&1
+  for N in "${NAMES[@]}"; do D=$(udid "$N"); T=${N// /-}; xcrun simctl shutdown all 2>/dev/null; within 420 xcrun simctl bootstatus $D -b > /dev/null 2>&1
+    { sysctl -n hw.memsize; vm_stat | head -5; } >> "$OUT/stall.txt"
     for I in 1 2 3 4 5 6; do
       within 60 xcrun simctl uninstall $D com.mustafanabil.sahra; within 240 xcrun simctl install $D "$APP"
       PID=$(within 240 xcrun simctl launch $D com.mustafanabil.sahra -SahraTemporaryLibrary -SahraStore -SahraSamples "$CLIPS" -AppleLanguages "($([ $((I % 2)) = 0 ] && echo en || echo ar))" | grep -oE "[0-9]+$")
