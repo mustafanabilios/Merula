@@ -329,11 +329,12 @@ private struct ResumeArt: View {
 private struct PrivacyArt: View {
     let isCurrent: Bool
     @State private var crossed = 0
+    @Environment(\.horizontalSizeClass) private var widthClass
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         VStack(spacing: Theme.Spacing.xl) {
-            MerulaMark(isAlive: isCurrent).frame(maxWidth: 230)
+            MerulaMark(isAlive: isCurrent).frame(maxWidth: widthClass == .regular ? 340 : 230)
             HStack(spacing: 10) {
                 ForEach(Array(["Ads", "Account", "Tracking"].enumerated()), id: \.offset) { index, name in
                     Text(LocalizedStringKey(name))
