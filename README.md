@@ -59,4 +59,4 @@ People can also enter their own subtitle keys in Settings; those stay in the Key
 | `Sahra/Screens` | Home, Library, Player, Music, Settings |
 | `store` | Everything on the App Store page |
 | `site` | The website, with the privacy policy and the help page |
-| `docs` | [Brand](docs/BRAND.md) · [Decisions](docs/DECISIONS.md) · [Architecture](docs/ARCHITECTURE.md) · [Design](docs/DESIGN.md) · [What was tested](docs/TESTING.md) |
+| `docs` | [Brand](docs/BRAND.md) · [Decisions](docs/DECISIONS.md) · [Architecture](docs/ARCHITECTURE.md) · [Design](docs/DESIGN.md) · [What was tested](docs/TESTING.md) · [The ten-day routine](docs/ROUTINE.md) |
