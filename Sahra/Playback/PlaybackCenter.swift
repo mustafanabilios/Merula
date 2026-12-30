@@ -169,7 +169,8 @@ final class PlaybackCenter {
             } catch {
                 // Another title was chosen while this one was being looked for.
                 guard !Task.isCancelled else { return }
-                fail(switch error as? FileAccessError { case .missing: .missingFile; case .denied: .accessDenied; case nil: .unsupported })
+                let access = error as? FileAccessError
+                fail(access == .missing ? .missingFile : access == .denied ? .accessDenied : .unsupported)
             }
         }
     }
