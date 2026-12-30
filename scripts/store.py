@@ -3,6 +3,7 @@
 
     store.py check   reads and compares, changes nothing
     store.py fill    writes the draft. It never submits anything for review and never touches prices, agreements or contact details.
+    store.py release    changes only whether the version comes out by itself after approval ("releaseType" in listing.json).
     store.py nominate   writes the nomination for featuring from nomination.json. Its description and notes live only in App Store Connect, because this repository is public. It goes to Apple only when "submitted" in that file is true.
 
 Needs ASC_KEY_ID, ASC_ISSUER_ID and ASC_PRIVATE_KEY. Before writing, the present texts are saved to $BACKUP."""
@@ -11,7 +12,7 @@ import jwt
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "store"
 LIST = json.loads((ROOT / "listing.json").read_text())
-FILL, NOMINATE = sys.argv[1:] == ["fill"], sys.argv[1:] == ["nominate"]
+FILL, NOMINATE, RELEASE = (sys.argv[1:] == [mode] for mode in ("fill", "nominate", "release"))
 OPEN = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY"}
 # Folder in store/screenshots/<language>: Apple's name for the place. iPhone Duo is not in Apple's reference yet, but accepted.
 PLACES = {"iphone": "APP_IPHONE_61", "duo": "APP_IPHONE_DUO", "ipad": "APP_IPAD_PRO_3GEN_129"}
@@ -32,7 +33,7 @@ class Refused(Exception):
 
 
 def api(method, path, body=None, **query):
-    if method != "GET" and not (FILL or NOMINATE):
+    if method != "GET" and not (FILL or NOMINATE or RELEASE):
         raise SystemExit(f"check must not write: {method} {path}")
     now = int(time.time())
     token = jwt.encode({"iss": ISSUER, "iat": now, "exp": now + 900, "aud": "appstoreconnect-v1"}, KEY, algorithm="ES256", headers={"kid": KEY_ID})
@@ -158,6 +159,10 @@ def release():
         patch("appStoreVersions", version["id"], {"releaseType": LIST["releaseType"]})
 
 
+if RELEASE:
+    attempt(f"release after approval: {LIST['releaseType']}", release)
+    print("\n".join(notes + [f"::warning::{problem}" for problem in trouble]))
+    raise SystemExit(1 if trouble else 0)
 if NOMINATE:
     attempt(f"release after approval: {LIST['releaseType']}", release)
     answer = attempt("nomination", nominate)

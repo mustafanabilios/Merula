@@ -3,7 +3,7 @@ name: App Store page
 on:
   workflow_dispatch:
     inputs:
-      mode: { description: "check only reads. fill writes the draft. nominate writes the nomination.", type: choice, options: [check, fill, nominate], default: check }
+      mode: { description: "check only reads. fill writes the draft. nominate writes the nomination.", type: choice, options: [check, fill, release, nominate], default: check }
 concurrency:
   group: store
 permissions:
