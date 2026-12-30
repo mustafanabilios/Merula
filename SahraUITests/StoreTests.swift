@@ -91,8 +91,17 @@ final class StoreTests: XCTestCase {
         app.terminate()
     }
 
-    @MainActor func testEnglish() throws { try walk("en") }
+    /// The first start on a new Simulator can take minutes, and whichever walk comes first would pay for it. Tests run in the order of their names.
+    @MainActor func testABeginning() throws {
+        app = XCUIApplication()
+        app.launchArguments = ["-SahraTemporaryLibrary", "-SahraSamples", try films("en").path, "-SahraStore"]
+        app.launch()
+        sleep(75)
+        app.terminate()
+    }
+
     @MainActor func testArabic() throws { try walk("ar") }
+    @MainActor func testEnglish() throws { try walk("en") }
 
     /// The opening scene and the introduction, page by page.
     @MainActor func testIntroduction() throws {
