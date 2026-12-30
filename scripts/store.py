@@ -160,7 +160,9 @@ def review():
         detail = None
     values = {"notes": LIST["reviewNotes"], "demoAccountRequired": False}
     if detail:
-        patch("appStoreReviewDetails", detail["id"], values)
+        # Apple wants the contact together with every change, so notes that are already right stay untouched.
+        if detail["attributes"].get("notes") != values["notes"]:
+            patch("appStoreReviewDetails", detail["id"], values)
         missing = [k for k in ("contactFirstName", "contactLastName", "contactPhone", "contactEmail") if not detail["attributes"].get(k)]
     else:
         create("appStoreReviewDetails", values, appStoreVersion=("appStoreVersions", version["id"]))
