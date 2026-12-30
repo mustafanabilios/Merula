@@ -20,7 +20,6 @@ def page(path, title, title_ar, text, body, scripts=""):
 <meta property="og:image" content="https://mustafanabilios.github.io/Merula/assets/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F7F1E5" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0B0C10" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{up}assets/favicon.png"><link rel="apple-touch-icon" href="{up}assets/touch.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="{up}assets/style.css">
 </head>
 <body>
