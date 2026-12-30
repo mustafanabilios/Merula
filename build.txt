@@ -1,0 +1,67 @@
+error: unexpected service error: The Xcode build system has crashed. Build again to continue.
+---
+---
+143:error: unexpected service error: The Xcode build system has crashed. Build again to continue.
+144:** TEST BUILD FAILED **
+147:The following build commands failed:
+---
+    cd Sahra.xcodeproj
+    builtin-process-xcframework --xcframework /Users/runner/spm/checkouts/FFmpegBuild/Sources/AetherLibavformat.xcframework --platform ios --environment simulator --target-path /Users/runner/dd/Build/Products/Debug-iphonesimulator
+
+ProcessXCFramework /Users/runner/spm/checkouts/FFmpegBuild/Sources/AetherLibswscale.xcframework /Users/runner/dd/Build/Products/Debug-iphonesimulator/AetherLibswscale.framework ios simulator
+    cd Sahra.xcodeproj
+    builtin-process-xcframework --xcframework /Users/runner/spm/checkouts/FFmpegBuild/Sources/AetherLibswscale.xcframework --platform ios --environment simulator --target-path /Users/runner/dd/Build/Products/Debug-iphonesimulator
+
+ProcessXCFramework /Users/runner/spm/checkouts/FFmpegBuild/Sources/AetherLibswresample.xcframework /Users/runner/dd/Build/Products/Debug-iphonesimulator/AetherLibswresample.framework ios simulator
+    cd Sahra.xcodeproj
+    builtin-process-xcframework --xcframework /Users/runner/spm/checkouts/FFmpegBuild/Sources/AetherLibswresample.xcframework --platform ios --environment simulator --target-path /Users/runner/dd/Build/Products/Debug-iphonesimulator
+
+ProcessXCFramework /Users/runner/spm/checkouts/FFmpegBuild/Sources/AetherLibzvbi.xcframework /Users/runner/dd/Build/Products/Debug-iphonesimulator/AetherLibzvbi.framework ios simulator
+    cd Sahra.xcodeproj
+    builtin-process-xcframework --xcframework /Users/runner/spm/checkouts/FFmpegBuild/Sources/AetherLibzvbi.xcframework --platform ios --environment simulator --target-path /Users/runner/dd/Build/Products/Debug-iphonesimulator
+
+ProcessXCFramework /Users/runner/spm/checkouts/FFmpegBuild/Sources/AetherLibzimg.xcframework /Users/runner/dd/Build/Products/Debug-iphonesimulator/AetherLibzimg.framework ios simulator
+    cd Sahra.xcodeproj
+    builtin-process-xcframework --xcframework /Users/runner/spm/checkouts/FFmpegBuild/Sources/AetherLibzimg.xcframework --platform ios --environment simulator --target-path /Users/runner/dd/Build/Products/Debug-iphonesimulator
+
+ProcessXCFramework /Users/runner/spm/checkouts/FFmpegBuild/Sources/AetherLibavutil.xcframework /Users/runner/dd/Build/Products/Debug-iphonesimulator/AetherLibavutil.framework ios simulator
+    cd Sahra.xcodeproj
+    builtin-process-xcframework --xcframework /Users/runner/spm/checkouts/FFmpegBuild/Sources/AetherLibavutil.xcframework --platform ios --environment simulator --target-path /Users/runner/dd/Build/Products/Debug-iphonesimulator
+
+ProcessXCFramework /Users/runner/spm/checkouts/FFmpegBuild/Sources/AetherLibavfilter.xcframework /Users/runner/dd/Build/Products/Debug-iphonesimulator/AetherLibavfilter.framework ios simulator
+    cd Sahra.xcodeproj
+    builtin-process-xcframework --xcframework /Users/runner/spm/checkouts/FFmpegBuild/Sources/AetherLibavfilter.xcframework --platform ios --environment simulator --target-path /Users/runner/dd/Build/Products/Debug-iphonesimulator
+
+ProcessXCFramework /Users/runner/spm/checkouts/FFmpegBuild/Sources/AetherLibavcodec.xcframework /Users/runner/dd/Build/Products/Debug-iphonesimulator/AetherLibavcodec.framework ios simulator
+    cd Sahra.xcodeproj
+    builtin-process-xcframework --xcframework /Users/runner/spm/checkouts/FFmpegBuild/Sources/AetherLibavcodec.xcframework --platform ios --environment simulator --target-path /Users/runner/dd/Build/Products/Debug-iphonesimulator
+
+SwiftDriver AetherEngine normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'AetherEngine' from project 'AetherEngine')
+    cd Sahra.xcodeproj
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AetherEngine -Onone @/Users/runner/dd/Build/Intermediates.noindex/AetherEngine.build/Debug-iphonesimulator/AetherEngine.build/Objects-normal/x86_64/AetherEngine.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE -DXcode -Xfrontend -s
+
+SwiftEmitModule normal x86_64 Emitting\ module\ for\ AetherEngine (in target 'AetherEngine' from project 'AetherEngine')
+
+EmitSwiftModule normal x86_64 (in target 'AetherEngine' from project 'AetherEngine')
+    cd Sahra.xcodeproj
+    
+
+SwiftCompile normal x86_64 Compiling\ PerFrameBenchmark.swift /Users/runner/spm/checkouts/AetherEngine/Sources/AetherEngine/Diagnostics/PerFrameBenchmark.swift (in target 'AetherEngine' from project 'AetherEngine')
+SwiftCompile normal x86_64 /Users/runner/spm/checkouts/AetherEngine/Sources/AetherEngine/Diagnostics/PerFrameBenchmark.swift (in target 'AetherEngine' from project 'AetherEngine')
+    cd Sahra.xcodeproj
+    
+
+SwiftDriverJobDiscovery normal x86_64 Compiling PerFrameBenchmark.swift (in target 'AetherEngine' from project 'AetherEngine')
+
+SwiftDriver\ Compilation AetherEngine normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'AetherEngine' from project 'AetherEngine')
+    cd Sahra.xcodeproj
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AetherEngine -Onone @/Users/runner/dd/Build/Intermediates.noindex/AetherEngine.build/Debug-iphonesimulator/AetherEngine.build/Objects-normal/x86_64/AetherEngine.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE -DXcode -Xfront
+
+error: unexpected service error: The Xcode build system has crashed. Build again to continue.
+** TEST BUILD FAILED **
+
+
+The following build commands failed:
+	SwiftDriver\ Compilation AetherEngine normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'AetherEngine' from project 'AetherEngine')
+	Building project Sahra for testing with scheme Sahra
+(2 failures)
