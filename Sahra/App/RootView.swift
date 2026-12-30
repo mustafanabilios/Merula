@@ -124,12 +124,16 @@ private struct MainTabs: View {
     @Environment(\.horizontalSizeClass) private var widthClass
     @State private var place = Place.home
 
+    /// Only iPad turns the sections of the library into a sidebar. The open iPhone Duo is as wide, but would line up all of them in its tab bar,
+    /// so it keeps the three tabs and the filters of an iPhone.
+    private var hasSidebar: Bool { widthClass == .regular && UIDevice.current.userInterfaceIdiom == .pad }
+
     var body: some View {
         TabView(selection: $place) {
             Tab("Home", systemImage: "house", value: Place.home) {
-                HomeScreen { place = widthClass == .regular ? .section($0) : .library; librarySection = $0 }.miniPlayer()
+                HomeScreen { place = hasSidebar ? .section($0) : .library; librarySection = $0 }.miniPlayer()
             }
-            if widthClass == .regular {
+            if hasSidebar {
                 TabSection("Library") {
                     ForEach(LibrarySection.allCases) { section in
                         Tab(value: Place.section(section)) {
@@ -149,11 +153,11 @@ private struct MainTabs: View {
             }
         }
         .tabViewStyle(.sidebarAdaptable)
-        .onAppear { if LaunchOptions.startsInLibrary { place = widthClass == .regular ? .section(.all) : .library } }
-        .onChange(of: widthClass) { _, new in
+        .onAppear { if LaunchOptions.startsInLibrary { place = hasSidebar ? .section(.all) : .library } }
+        .onChange(of: hasSidebar) { _, now in
             // A resized window keeps its place.
-            if new == .regular, place == .library { place = .section(librarySection) }
-            if new != .regular, case .section(let section) = place { librarySection = section; place = .library }
+            if now, place == .library { place = .section(librarySection) }
+            if !now, case .section(let section) = place { librarySection = section; place = .library }
         }
     }
 
