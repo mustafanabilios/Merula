@@ -1,0 +1,8 @@
+Test Case '-[SahraUITests.StoreTests testABeginning]' started.
+Test Case '-[SahraUITests.StoreTests testABeginning]' passed (148.809 seconds).
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[SahraUITests.StoreTests testPicture1]' started.
+Test Case '-[SahraUITests.StoreTests testPicture1]' passed (167.827 seconds).
+Test Case '-[SahraUITests.StoreTests testWords]' started.
+Test Case '-[SahraUITests.StoreTests testWords]' passed (170.013 seconds).
+** TEST EXECUTE SUCCEEDED **
