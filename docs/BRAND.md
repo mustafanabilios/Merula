@@ -21,3 +21,9 @@ app: 2.35 seconds the first time, 1.5 after that. The library loads behind it, a
 Motion it is a still picture for less than a second.
 
 **First Song**, the short film inside the app, the films on the App Store pictures and their names are our own work. No picture of a real film is used anywhere.
+
+## App Store header and search picture
+
+- **Header** (`store/creative/header.png`, 3840 × 1646): one idea. The bird is a projector; where its light falls, the night turns into a film. No words, so one picture serves every language.
+- **Search results** (`store/creative/<language>/search.jpg`, 3840 × 2560): what the app does, at a glance. A real screen, one short line in the reader's language, and the bird that sings it.
+- Everything that matters stays inside Apple's safe area: 1646 × 661 in the middle of the header, 2168 × 1030 in the middle of the search picture.

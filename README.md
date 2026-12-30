@@ -6,7 +6,7 @@ A video and music player for iPhone, iPhone Duo and iPad. Open a film, press pla
 
 - iOS and iPadOS 18 or later, Swift 6, SwiftUI
 - Plays MP4, MOV, MKV, WebM, AVI, WMV, FLV, MPEG, TS, VOB, OGV, HLS and more
-- Arabic and English, right-to-left throughout
+- Ten languages: English, Arabic (right to left throughout), German, French, Spanish, Portuguese, Japanese, Korean, Chinese and Russian. The texts are in `scripts/languages`
 - No account, no ads, no tracking
 
 Website: <https://mustafanabilios.github.io/Merula/> · The project started under the working title Sahra, and folders, targets and the bundle ID still carry it.
