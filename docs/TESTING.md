@@ -1,15 +1,23 @@
 # What was tested
 
-Everything here ran on GitHub's Macs: Xcode 26.6, iOS 26 Simulator, iPhone 17 and iPad Pro 11-inch. **Nothing has run on a real iPhone
-or iPad yet.** What only a real device can show is listed at the end, as open work and not as a promise.
+Everything here ran on GitHub's Macs, in the Simulator. **What only a real device can show is listed at the end**, as open work and not as a promise.
 
-Run it again with the workflow [Build and test](../.github/workflows/build.yml).
+Run it again with the workflow [Build and test](../.github/workflows/build.yml), or a part of it with the [Workbench](../.github/workflows/bench.yml).
 
-**Result on 29 December 2026:** 51 logic tests, 33 tests that play real files, and 8 walks through the interface on each of the two
-devices, all passed. The App Store build compiles for real devices, 26 MB, unsigned.
+**Result for version 1.0 (2), 30 December 2026:**
 
-**iOS 18.6** (iPhone 16 Simulator, 29 December): all eight walks through the interface passed, MKV and WebM with a moving picture included.
-The first two attempts had ended before a single test began: Apple's test tool did not start on the new Simulator. The app had not been the reason.
+| | System | Result |
+| --- | --- | --- |
+| 51 logic tests | macOS | passed |
+| 34 tests that play real files | iOS 27.2 (Xcode 27.2) and iOS 26 (Xcode 26.6) | passed |
+| 8 walks through the interface | iPad Pro 11-inch, iOS 27.2 | passed |
+| 8 walks through the interface | iPhone Duo, outer display, iOS 27.2 | 7 passed. The eighth compares two pictures of a film that hardly moves; all five clips showed a picture, and the comparison was corrected |
+| All poses: closed, open, half open upright and on a table | iPhone Duo, iOS 27.2, moved with Device Hub | every screen looked at, English and Arabic |
+| App Store screens, opening scene, introduction | iPhone 17 on iOS 26, iPad Pro 13-inch on iOS 27.2 | looked at, English and Arabic |
+| The main thread during the first 25 seconds, 12 fresh starts | iPhone 17 and iPad Pro 13-inch | never blocked, 0 % processor time at rest |
+| App Store build for real devices | Xcode 27.2 | compiles, 30 MB |
+
+**iOS 18.6** (iPhone 16 Simulator, 29 December, before the new design): all eight walks passed, MKV and WebM with a moving picture included.
 
 ## Formats
 
@@ -79,7 +87,7 @@ encodings, file name reading, subtitle ranking, queue and gestures.
 
 ## Screens
 
-A walk through the app on both devices keeps a picture of every screen: first visit, home, library, player with panels, music, settings,
+A walk through the app keeps a picture of every screen: first visit, home, library, player with panels, music, settings,
 in English and Arabic, light and dark, upright and on its side, and with large text.
 
 ## Not tested, or only on a real device
@@ -90,9 +98,9 @@ in English and Arabic, light and dark, upright and on its side, and with large t
 - Picture in Picture, AirPlay, brightness and volume gestures, haptics, lock screen buttons, headphones, calls that interrupt
 - Long films, very large files, external drives, SMB and iCloud Drive through the Files app
 - OpenSubtitles, SubDL and TMDB with real keys
+- The hinge of a real iPhone Duo
 - VoiceOver by hand; only labels, order and hidden controls were checked
 - Memory leaks with Instruments
-- Installing over TestFlight
 
 ## Known limits
 
