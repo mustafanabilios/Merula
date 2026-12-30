@@ -1,0 +1,125 @@
+com.mustafanabil.sahra: 86213
+trusted true
+click 743 679
+Wrote screenshot to: /Users/runner/look.png
+trusted true
+click 638 679
+Wrote screenshot to: /Users/runner/look.png
+trusted true
+click 709 679
+Wrote screenshot to: /Users/runner/look.png
+trusted true
+click 638 679
+Wrote screenshot to: /Users/runner/look.png
+trusted true
+click 743 679
+com.mustafanabil.sahra: 88337
+Wrote screenshot to: /Users/runner/look.png
+stands 2007 2853
+com.mustafanabil.sahra: 88788
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 90082
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 91032
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 91983
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 92913
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 93823
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 94280
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 95240
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 96186
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 97497
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 98453
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 99401
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 761
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 2207
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 3174
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 4155
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 5070
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 5892
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 6563
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 7455
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 8409
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 9737
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 10705
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 11861
+Wrote screenshot to: /Users/runner/look.png
+trusted true
+click 743 679
+com.mustafanabil.sahra: 13927
+Wrote screenshot to: /Users/runner/look.png
+stands 2007 2853
+trusted true
+click 638 679
+Wrote screenshot to: /Users/runner/look.png
+stands 2853 2007
+com.mustafanabil.sahra: 16008
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 17033
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 17990
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 19316
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 20276
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 21247
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 22567
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 23524
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 24411
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 25365
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 26003
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 26790
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 27748
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 28815
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 30023
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 30985
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 31957
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 33083
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 34245
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 35211
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 36176
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 37500
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 38461
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 39144
+Wrote screenshot to: /Users/runner/look.png
+trusted true
+click 675 679
