@@ -11,6 +11,8 @@ udid() { xcrun simctl list devices available -j | python3 -c "import json,sys;d=
 # tour name udid [prefix for the pictures]
 tour() {
   xcrun simctl boot $2 2>/dev/null; xcrun simctl bootstatus $2 -b > /dev/null 2>&1; xcrun simctl status_bar $2 override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+  # A film left behind by the last round would show up in the library.
+  xcrun simctl uninstall $2 com.mustafanabil.sahra 2>/dev/null
   rm -rf $HOME/ui.xcresult shots-ui; xcodebuild test-without-building $P -destination "id=$2" -only-testing:${UI:-SahraUITests} -parallel-testing-enabled NO -resultBundlePath $HOME/ui.xcresult > $HOME/ui.log 2>&1
   echo "ui $1 $?" >> "$OUT/status.txt"; grep -E "error:|Test Case|TEST " $HOME/ui.log | clean | cut -c1-500 >> "$OUT/ui.txt"
   grep -q "Test Case" $HOME/ui.log || tail -c 6000 $HOME/ui.log >> "$OUT/ui.txt"
