@@ -14,6 +14,54 @@
       "state": "translated",
       "value": "ميرولا"
      }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Merula"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Merula"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Merula"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Merula"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Merula"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Merula"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Merula"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Merula"
+     }
     }
    }
   },
@@ -29,6 +77,54 @@
      "stringUnit": {
       "state": "translated",
       "value": "تشغّل ميرولا الفيديوهات من عناوين على شبكتك عندما تفتح واحدًا منها."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Merula spielt Videos von Adressen in deinem eigenen Netzwerk ab, wenn du eine öffnest."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Merula lit les vidéos situées sur votre propre réseau quand vous en ouvrez une."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Merula reproduce videos de direcciones de tu propia red cuando abres una."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O Merula reproduz vídeos de endereços da sua própria rede quando você abre um deles."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ご自身のネットワーク上のアドレスを開いたときに、Merulaがそのビデオを再生します。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "내 네트워크에 있는 주소를 열면 Merula가 그 비디오를 재생합니다."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "当你打开自己网络中的地址时，Merula 会播放其中的视频。"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Merula воспроизводит видео по адресам в вашей сети, когда вы их открываете."
      }
     }
    }

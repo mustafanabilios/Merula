@@ -15,6 +15,18 @@ final class StoreTests: XCTestCase {
         "After Midnight": "بعد منتصف الليل"
     ]
 
+    /// Languages after English and Arabic: what the two films on the pictures say, and the region that belongs to the language.
+    private static let others: [String: (north: String, harbour: String, region: String)] = [
+        "de": ("Von hier sieht man den ganzen Himmel.", "Lass das Licht für mich an.", "de_DE"),
+        "fr": ("D’ici, on voit tout le ciel.", "Laisse la lumière allumée.", "fr_FR"),
+        "es": ("Desde aquí se ve todo el cielo.", "Déjame la luz encendida.", "es_MX"),
+        "pt-BR": ("Daqui dá para ver o céu inteiro.", "Deixa a luz acesa para mim.", "pt_BR"),
+        "ru": ("Отсюда видно всё небо.", "Оставь для меня свет.", "ru_RU"),
+        "ja": ("ここからは、空がぜんぶ見える。", "明かりをつけておいてね。", "ja_JP"),
+        "ko": ("여기선 하늘이 다 보여.", "불을 켜 두고 기다려 줘.", "ko_KR"),
+        "zh-Hans": ("从这里，能看见整片天空。", "为我留一盏灯。", "zh_CN")
+    ]
+
     @MainActor private func films(_ language: String) throws -> URL {
         let source = try XCTUnwrap(Bundle(for: StoreTests.self).url(forResource: "Samples", withExtension: nil))
         let folder = FileManager.default.temporaryDirectory.appending(path: "Store-\(language)", directoryHint: .isDirectory)
@@ -22,6 +34,18 @@ final class StoreTests: XCTestCase {
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         for file in try FileManager.default.contentsOfDirectory(at: source, includingPropertiesForKeys: nil) where !file.lastPathComponent.hasPrefix("IMG_") {
             var name = file.lastPathComponent
+            if let line = Self.others[language] {
+                if name.hasPrefix("قهوة") { continue }
+                // The films keep their English names, as they do on most phones; only the subtitles change.
+                guard name.hasSuffix(".srt") else { try FileManager.default.copyItem(at: file, to: folder.appending(path: name)); continue }
+                guard name.hasSuffix(".en.srt"), name.hasPrefix("True.North") || name.hasPrefix("Harbour.Lights") else { continue }
+                let isNorth = name.hasPrefix("True.North")
+                let text = try String(contentsOf: file, encoding: .utf8)
+                    .replacingOccurrences(of: isNorth ? "You can see the whole sky from here." : "Leave the light on for me.", with: isNorth ? line.north : line.harbour)
+                name = name.replacingOccurrences(of: ".en.srt", with: ".\(language.prefix(2)).srt")
+                try text.write(to: folder.appending(path: name), atomically: true, encoding: .utf8)
+                continue
+            }
             // Only the language on the picture may come on by itself.
             if name.hasSuffix(".srt"), !name.hasSuffix(".\(language).srt") { continue }
             if language == "ar", let pair = Self.arabicNames.first(where: { name.hasPrefix($0.key) }) { name = pair.value + name.dropFirst(pair.key.count) }
@@ -33,7 +57,7 @@ final class StoreTests: XCTestCase {
     /// Opens the app the way a picture needs it: the film, the place and the light come as arguments, so nothing has to be found and tapped first.
     @MainActor private func launch(_ language: String, dark: Bool = true, wide: Bool = false, until id: String, extra: [String] = []) throws {
         app = XCUIApplication()
-        app.launchArguments = ["-SahraTemporaryLibrary", "-SahraSamples", try films(language).path, "-AppleLanguages", "(\(language))", "-AppleLocale", language == "ar" ? "ar" : "en_US",
+        app.launchArguments = ["-SahraTemporaryLibrary", "-SahraSamples", try films(language).path, "-AppleLanguages", "(\(language))", "-AppleLocale", Self.others[language]?.region ?? (language == "ar" ? "ar" : "en_US"),
                                "-SahraStore", "-SahraAppearance", dark ? "dark" : "light"] + extra
         app.launch()
         XCUIDevice.shared.orientation = wide ? .landscapeLeft : .portrait
@@ -98,6 +122,47 @@ final class StoreTests: XCTestCase {
         app.launch()
         sleep(75)
         app.terminate()
+    }
+
+    /// The pictures the App Store page needs, in the languages named by the workbench: TEST_RUNNER_LANGUAGES="de fr".
+    @MainActor func testLanguages() throws {
+        let play = "player.playPause"
+        for language in (ProcessInfo.processInfo.environment["LANGUAGES"] ?? "").split(separator: " ").map(String.init) {
+            try launch(language, until: "resume")
+            snap("home", language)
+            for (name, film) in [("film", "True.North"), ("film-3", "Harbour.Lights.S01E02")] {
+                try launch(language, wide: true, until: play, extra: ["-SahraOpen", film])
+                snap(name, language)
+            }
+            try launch(language, wide: true, until: play, extra: ["-SahraOpen", "True.North", "-SahraKeepsControls"])
+            snap("controls", language)
+            try launch(language, dark: false, until: "add", extra: ["-SahraPlace", "library"])
+            snap("library", language)
+            try launch(language, dark: false, until: "listening.playPause", extra: ["-SahraOpen", "After Midnight"])
+            snap("listening", language)
+            app.terminate()
+            guard device == "iphone" else { continue }
+            // Long words show themselves in the introduction, the settings and the panels.
+            app = XCUIApplication()
+            app.launchArguments = ["-SahraTemporaryLibrary", "-SahraIntroduction", "-AppleLanguages", "(\(language))", "-AppleLocale", Self.others[language]?.region ?? "en_US", "-SahraAppearance", "light"]
+            app.launch()
+            XCUIDevice.shared.orientation = .portrait
+            isWide = false
+            let next = app.buttons["welcome.next"].firstMatch
+            guard next.waitForExistence(timeout: 60) else { continue }
+            for page in 1...4 {
+                sleep(3)
+                snap("welcome-\(page)", language)
+                if page < 4 { next.tap() }
+            }
+            app.terminate()
+            try launch(language, until: play, extra: ["-SahraOpen", "True.North", "-SahraKeepsControls"])
+            app.buttons["player.subtitles"].firstMatch.tap()
+            _ = app.buttons["panel.close"].firstMatch.waitForExistence(timeout: 30)
+            sleep(2)
+            snap("panel", language)
+            app.terminate()
+        }
     }
 
     @MainActor func testArabic() throws { try walk("ar") }

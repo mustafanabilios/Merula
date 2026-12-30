@@ -73,6 +73,14 @@
 	<array>
 		<string>en</string>
 		<string>ar</string>
+		<string>de</string>
+		<string>fr</string>
+		<string>es</string>
+		<string>pt-BR</string>
+		<string>ja</string>
+		<string>ko</string>
+		<string>zh-Hans</string>
+		<string>ru</string>
 	</array>
 	<key>CFBundleName</key>
 	<string>Merula</string>

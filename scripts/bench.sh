@@ -3,6 +3,7 @@
 source scripts/bench.conf
 # A machine started for one job says what it wants; otherwise bench.conf decides.
 STEPS=${WANT_STEPS:-$STEPS}; DEVICES=${WANT_DEVICES:-$DEVICES}; UNIT=${WANT_UNIT:-$UNIT}
+export TEST_RUNNER_LANGUAGES=$LANGUAGES
 OUT=$1; SPM=$HOME/spm; rm -rf "$OUT"; mkdir -p "$OUT/shots"
 # The engine asks for Xcode 27. The older compiler needs more patience with one of its expressions.
 FLAGS=(); [[ "$(xcodebuild -version)" == *"Xcode 26"* ]] && FLAGS=('OTHER_SWIFT_FLAGS=$(inherited) -Xfrontend -solver-scope-threshold=100000000 -Xfrontend -solver-memory-threshold=4000000000 -Xfrontend -solver-expression-time-threshold=900')
@@ -68,6 +69,10 @@ duo)
   APP=$(find $HOME/dd -path "*Debug-iphonesimulator/Sahra.app" -type d | head -1); CLIPS=$(find $HOME/dd -path "*SahraUITests.xctest/Samples" -type d | head -1)
   { xcodebuild -version; grep -oE "SDK_2[67][0-9]*" $HOME/build.log | sort | uniq -c; } > "$OUT/duo.txt" 2>&1
   scripts/duo.sh "$OUT" $D "$APP" "$CLIPS"; echo "duo $?" >> "$OUT/status.txt";;
+duolang)
+  D=$(udid "iPhone Duo"); xcrun simctl boot $D 2>/dev/null; xcrun simctl bootstatus $D -b > /dev/null 2>&1
+  APP=$(find $HOME/dd -path "*Debug-iphonesimulator/Sahra.app" -type d | head -1); CLIPS=$(find $HOME/dd -path "*SahraUITests.xctest/Samples" -type d | head -1)
+  scripts/duo.sh "$OUT" $D "$APP" "$CLIPS" "$LANGUAGES"; echo "duolang $?" >> "$OUT/status.txt";;
 load)
   # How busy is the app while nobody touches it? A screen at rest should cost next to nothing.
   APP=$(find $HOME/dd -path "*Debug-iphonesimulator/Sahra.app" -type d | head -1); CLIPS=$(find $HOME/dd -path "*SahraUITests.xctest/Samples" -type d | head -1)

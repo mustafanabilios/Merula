@@ -159,6 +159,14 @@
 				en,
 				ar,
 				Base,
+				de,
+				fr,
+				es,
+				"pt-BR",
+				ja,
+				ko,
+				"zh-Hans",
+				ru,
 			);
 			mainGroup = 5A4400000000000000000002;
 			minimizedProjectReferenceProxies = 1;

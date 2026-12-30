@@ -83,3 +83,5 @@ json.dump({"sourceLanguage":"en","strings":dict(sorted(strings.items())),"versio
 info={"CFBundleDisplayName":("Merula","ميرولا"),"NSLocalNetworkUsageDescription":("Merula plays videos from addresses on your own network when you open one.","تشغّل ميرولا الفيديوهات من عناوين على شبكتك عندما تفتح واحدًا منها.")}
 json.dump({"sourceLanguage":"en","strings":{k:{"localizations":{"en":unit(e),"ar":unit(a)}} for k,(e,a) in info.items()},"version":"1.0"},open("Sahra/Resources/InfoPlist.xcstrings","w"),ensure_ascii=False,indent=1)
 print(len(strings),"strings")
+# The other languages live in scripts/languages.
+import subprocess; subprocess.run([sys.executable, "scripts/add_languages.py", "--write"], check=True)
