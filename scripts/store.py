@@ -104,6 +104,16 @@ print("Age rating still open:", [k for k, v in rating["attributes"].items() if v
 for locale, item in texts.items():
     sets = api("GET", f"appStoreVersionLocalizations/{item['id']}/appScreenshotSets", include="appScreenshots", limit=50)
     print("Screenshots", locale, {s["attributes"]["screenshotDisplayType"]: len(s["relationships"]["appScreenshots"]["data"]) for s in sets["data"]})
+def probe():
+    library = api("GET", f"apps/{app['id']}/assetLibrary")
+    print("LIBRARY", json.dumps(library)[:1500])
+    print("REFDATA", json.dumps(api("GET", "appAssetLibraryRefData"))[:9000])
+    print("IMAGES", json.dumps(api("GET", f"appAssetLibraries/{library['data']['id']}/images"))[:3000])
+for look in (probe, lambda: print("NOMINATIONS", json.dumps(api("GET", "nominations", **{"filter[state]": "DRAFT,SUBMITTED", "limit": 50}))[:4000])):
+    try:
+        look()
+    except Refused as problem:
+        print("PROBE", problem)
 if not FILL:
     raise SystemExit(0)
 
