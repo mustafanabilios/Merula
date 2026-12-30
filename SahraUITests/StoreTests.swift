@@ -127,29 +127,28 @@ final class StoreTests: XCTestCase {
     /// The language the workbench asks for: TEST_RUNNER_LANGUAGES=de.
     private var asked: String { ProcessInfo.processInfo.environment["LANGUAGES"] ?? "de" }
 
-    /// The pictures the App Store page needs. Asks the app nothing, because one unanswered question on a slow machine would cost all of them: it only opens, waits and looks.
-    @MainActor func testPictures() throws {
+    /// One picture for the App Store page. Asks the app nothing, because one unanswered question on a slow machine would cost all of them: it only opens, waits and looks. Each picture is a test of its own for the same reason.
+    @MainActor private func picture(_ name: String, dark: Bool = true, wide: Bool = false, _ extra: [String] = []) throws {
         let language = asked
-        func picture(_ name: String, dark: Bool = true, wide: Bool = false, _ extra: [String] = []) throws {
-            app = XCUIApplication()
-            app.launchArguments = ["-SahraTemporaryLibrary", "-SahraSamples", try films(language).path, "-AppleLanguages", "(\(language))", "-AppleLocale", Self.others[language]?.region ?? "en_US",
-                                   "-SahraStore", "-SahraAppearance", dark ? "dark" : "light"] + extra
-            app.launch()
-            XCUIDevice.shared.orientation = wide ? .landscapeLeft : .portrait
-            isWide = wide
-            // Some of these machines need a minute until the film is there.
-            for _ in 0..<24 where !isFilled() { sleep(6) }
-            sleep(Self.pause / 2 + 4)
-            for _ in 0..<10 where !isFilled() { sleep(6) }
-            snap(name, language)
-        }
-        try picture("home")
-        try picture("film", wide: true, ["-SahraOpen", "True.North"])
-        try picture("film-3", wide: true, ["-SahraOpen", "Harbour.Lights.S01E02"])
-        try picture("controls", wide: true, ["-SahraOpen", "True.North", "-SahraKeepsControls"])
-        try picture("library", dark: false, ["-SahraPlace", "library"])
-        try picture("listening", dark: false, ["-SahraOpen", "After Midnight"])
+        app = XCUIApplication()
+        app.launchArguments = ["-SahraTemporaryLibrary", "-SahraSamples", try films(language).path, "-AppleLanguages", "(\(language))", "-AppleLocale", Self.others[language]?.region ?? "en_US",
+                               "-SahraStore", "-SahraAppearance", dark ? "dark" : "light"] + extra
+        app.launch()
+        XCUIDevice.shared.orientation = wide ? .landscapeLeft : .portrait
+        isWide = wide
+        // Some of these machines need a minute until the film is there.
+        for _ in 0..<24 where !isFilled() { sleep(6) }
+        sleep(Self.pause / 2 + 4)
+        for _ in 0..<10 where !isFilled() { sleep(6) }
+        snap(name, language)
     }
+
+    @MainActor func testPicture1() throws { try picture("home") }
+    @MainActor func testPicture2() throws { try picture("library", dark: false, ["-SahraPlace", "library"]) }
+    @MainActor func testPicture3() throws { try picture("listening", dark: false, ["-SahraOpen", "After Midnight"]) }
+    @MainActor func testPicture4() throws { try picture("controls", wide: true, ["-SahraOpen", "True.North", "-SahraKeepsControls"]) }
+    @MainActor func testPicture5() throws { try picture("film", wide: true, ["-SahraOpen", "True.North"]) }
+    @MainActor func testPicture6() throws { try picture("film-3", wide: true, ["-SahraOpen", "Harbour.Lights.S01E02"]) }
 
     /// Whether there is something to see, and not one colour with a sign in the middle.
     @MainActor private func isFilled() -> Bool {

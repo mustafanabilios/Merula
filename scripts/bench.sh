@@ -51,7 +51,7 @@ store)
 languages)
   # The same pictures in each language, one at a time, so that a bad moment costs only one of them.
   IFS=, read -ra NAMES <<< "$DEVICES"; UI=SahraUITests/StoreTests/testABeginning; tour "${NAMES[0]}" "$(udid "${NAMES[0]}")"
-  KEEP=yes; for L in $LANGUAGES; do export TEST_RUNNER_LANGUAGES=$L; for UI in SahraUITests/StoreTests/testPictures ${WORDS:+SahraUITests/StoreTests/testWords}; do tour "${NAMES[0]}" "$(udid "${NAMES[0]}")"; done; echo "$(date -u +%T) $L" >> "$OUT/steps.txt"; done; KEEP=;;
+  KEEP=yes; for L in $LANGUAGES; do export TEST_RUNNER_LANGUAGES=$L; UI="$(for K in ${PICTURES:-1 2 3 4 5 6}; do echo SahraUITests/StoreTests/testPicture$K; done) ${WORDS:+SahraUITests/StoreTests/testWords}"; tour "${NAMES[0]}" "$(udid "${NAMES[0]}")"; echo "$(date -u +%T) $L" >> "$OUT/steps.txt"; done; KEEP=;;
 ios18)
   # The oldest system Sahra supports.
   xcrun simctl list runtimes | grep -q "iOS 18" || xcodebuild -downloadPlatform iOS -buildVersion 18.6 > $HOME/platform.log 2>&1 || tail -5 $HOME/platform.log > "$OUT/platform.txt"
