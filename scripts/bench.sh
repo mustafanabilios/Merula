@@ -75,6 +75,17 @@ load)
       for I in 1 2 3; do echo "$N $LOOK cpu $(ps -o %cpu= -p $PID)" >> "$OUT/load.txt"; sleep 2; done
       within 40 sample $PID 4 -file "$OUT/sample-$T-$LOOK.txt" > /dev/null 2>&1; xcrun simctl io $D screenshot --type=jpeg "$OUT/shots/load-$T-$LOOK.jpg" > /dev/null 2>&1; [ -z "$PUBLISH" ] || $PUBLISH "$OUT"
     done; within 60 xcrun simctl shutdown $D; done;;
+clip)
+  # The opening scene as a film, to judge its movement.
+  D=$(udid "iPhone 17"); within 300 xcrun simctl bootstatus $D -b > /dev/null 2>&1; within 60 xcrun simctl install $D "$(find $HOME/dd -path "*Debug-iphonesimulator/Sahra.app" -type d | head -1)"
+  xcrun simctl status_bar $D override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+  for L in en ar; do
+    LOOK=$([ $L = en ] && echo light || echo dark); xcrun simctl ui $D appearance $LOOK
+    xcrun simctl terminate $D com.mustafanabil.sahra 2>/dev/null; sleep 3
+    xcrun simctl io $D recordVideo --codec=h264 --force "$OUT/clip-$L.mov" > /dev/null 2>&1 & REC=$!; sleep 4
+    within 60 xcrun simctl launch $D com.mustafanabil.sahra -SahraTemporaryLibrary -SahraIntroduction -AppleLanguages "($L)" -SahraAppearance $LOOK > /dev/null 2>&1; sleep 16
+    kill -INT $REC; wait $REC
+  done; ls -la "$OUT"/clip-* >> "$OUT/status.txt";;
 device)
   rm -rf $HOME/Sahra.xcarchive; scripts/archive.sh $HOME/Sahra.xcarchive CODE_SIGNING_ALLOWED=NO > "$OUT/device.txt" 2>&1
   echo "device $?" >> "$OUT/status.txt"; A=$HOME/Sahra.xcarchive/Products/Applications/Sahra.app
