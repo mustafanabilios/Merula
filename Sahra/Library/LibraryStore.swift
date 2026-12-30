@@ -59,6 +59,10 @@ final class LibraryStore {
         return Dictionary(folders.map { ($0.id, $0.bookmark) }, uniquingKeysWith: { a, _ in a })
     }
 
+    private func linkedFolder(_ id: UUID) -> LinkedFolder? {
+        try? context.fetch(FetchDescriptor<LinkedFolder>(predicate: #Predicate { $0.id == id })).first
+    }
+
     func save() {
         do { try context.save() } catch { Log.library.error("Saving failed: \(error.localizedDescription, privacy: .public)") }
     }
@@ -73,16 +77,22 @@ final class LibraryStore {
         PlaybackCheckpoint.clear()
     }
 
-    func open(_ item: MediaItem) throws -> FileLease {
+    /// Finding a file again can take seconds when it lives on a drive or a server that is away, so the screen does not wait for it.
+    func open(_ item: MediaItem) async throws -> FileLease {
         guard let location = item.location else { throw FileAccessError.missing }
+        let id = item.id
         do {
-            let opened = try FileLocator.open(location, folders: folderBookmarks)
+            let opened = try await FileLocator.open(location, folders: folderBookmarks)
+            // The entry may have been removed meanwhile.
+            guard let item = self.item(id) else { throw FileAccessError.missing }
             if let fresh = opened.refreshedBookmark { item.location = .bookmark(fresh) }
             if item.isMissing { item.isMissing = false }
             return opened.lease
         } catch {
-            item.isMissing = true
-            save()
+            if let item = self.item(id) {
+                item.isMissing = true
+                save()
+            }
             throw error
         }
     }
@@ -129,12 +139,12 @@ final class LibraryStore {
         return item
     }
 
-    /// A file another app handed over. A copy in the inbox moves into Sahra's folder instead of being copied again.
+    /// A file another app handed over. A copy in the inbox moves into Merula's folder instead of being copied again.
     func receive(_ url: URL) async -> MediaItem? {
         var target = url
         if let path = AppFolders.ownPath(of: url), path.hasPrefix("Inbox/") {
             let print = try? await Self.fingerprint(url)
-            if let print, let known = self.item(fingerprint: print.fingerprint), (try? open(known)) != nil {
+            if let print, let known = self.item(fingerprint: print.fingerprint), (try? await open(known)) != nil {
                 // The same video, shared again: keep the one that is already here.
                 try? FileManager.default.removeItem(at: url)
                 return known
@@ -231,12 +241,13 @@ final class LibraryStore {
         save()
     }
 
-    /// Looks for new files in Sahra's folder and in every linked one.
+    /// Looks for new files in Merula's folder and in every linked one.
     func refresh() {
         guard syncTask == nil else { return }
         syncTask = Task {
             await syncOwnFolder()
-            for folder in (try? context.fetch(FetchDescriptor<LinkedFolder>())) ?? [] { await sync(folder) }
+            // One at a time by number: a folder can leave the library while another one is being read.
+            for id in folderBookmarks.keys { if let folder = linkedFolder(id) { await sync(folder) } }
             queueUninspected()
             startInspecting()
             syncTask = nil
@@ -259,8 +270,10 @@ final class LibraryStore {
     }
 
     private func sync(_ folder: LinkedFolder) async {
-        guard let lease = try? FileLocator.openFolder(folder.bookmark) else { return }
         let id = folder.id
+        // The folder may have been taken out of the library while a slow drive answered.
+        guard let lease = try? await FileLocator.openFolder(folder.bookmark),
+              linkedFolder(id) != nil else { return }
         let found = await Self.mediaFiles(in: lease.url)
         let entries = items(#Predicate { $0.folderID == id })
         let known = Dictionary(entries.compactMap { item -> (String, MediaItem)? in
@@ -308,7 +321,7 @@ final class LibraryStore {
     func waitForInspection() async { await inspectionTask?.value }
 
     private func inspect(_ id: UUID) async {
-        guard let item = self.item(id), let lease = try? open(item) else { return }
+        guard let item = self.item(id), let lease = try? await open(item) else { return }
         let interval = Log.signposter.beginInterval("Inspect")
         defer { Log.signposter.endInterval("Inspect", interval) }
         do {

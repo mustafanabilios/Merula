@@ -30,7 +30,7 @@ nonisolated enum AppFolders {
         return url
     }
 
-    /// Path of a file inside Sahra's own folder. The container moves between installs, so only this part is stored.
+    /// Path of a file inside Merula's own folder. The container moves between installs, so only this part is stored.
     static func ownPath(of url: URL) -> String? {
         let root = own.resolvingSymlinksInPath().standardizedFileURL.path + "/"
         let path = url.resolvingSymlinksInPath().standardizedFileURL.path
@@ -56,7 +56,8 @@ nonisolated enum FileLocator {
         let refreshedBookmark: Data?
     }
 
-    static func open(_ location: MediaLocation, folders: [UUID: Data]) throws -> Opened {
+    @concurrent
+    static func open(_ location: MediaLocation, folders: [UUID: Data]) async throws -> Opened {
         switch location {
         case .remote(let url): return Opened(lease: FileLease(url: url), refreshedBookmark: nil)
         case .ownFolder(let path): return try checked(FileLease(url: AppFolders.own.appending(path: path)))
@@ -71,7 +72,8 @@ nonisolated enum FileLocator {
         }
     }
 
-    static func openFolder(_ bookmark: Data) throws -> FileLease {
+    @concurrent
+    static func openFolder(_ bookmark: Data) async throws -> FileLease {
         let (url, _) = try resolve(bookmark)
         return FileLease(url: url, scope: url.startAccessingSecurityScopedResource() ? url : nil)
     }

@@ -8,7 +8,7 @@ nonisolated enum MediaLocation: Codable, Sendable, Equatable {
     case bookmark(Data)
     /// A file inside a linked folder.
     case linkedFolder(id: UUID, path: String)
-    /// A file in Sahra's own folder in the Files app.
+    /// A file in Merula's own folder in the Files app.
     case ownFolder(path: String)
     case remote(URL)
 }

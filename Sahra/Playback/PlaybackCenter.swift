@@ -153,7 +153,8 @@ final class PlaybackCenter {
         loading = Task {
             previous?.pause()
             do {
-                let lease = try library.open(item)
+                let lease = try await library.open(item)
+                try Task.checkCancellation()
                 self.lease = lease
                 await AudioSession.activate(forVideo: !item.isAudio)
                 let choice = await MediaInspector.engineChoice(for: lease.url, container: item.isInspected && !item.isRemote ? item.container : nil)
@@ -165,10 +166,10 @@ final class PlaybackCenter {
                 remainingAttempts = attempts
                 await tryNextEngine(url: lease.url, at: start, autoplay: true)
             } catch is CancellationError {
-            } catch let error as FileAccessError {
-                fail(error == .missing ? .missingFile : .accessDenied)
             } catch {
-                fail(.unsupported)
+                // Another title was chosen while this one was being looked for.
+                guard !Task.isCancelled else { return }
+                fail(switch error as? FileAccessError { case .missing: .missingFile; case .denied: .accessDenied; case nil: .unsupported })
             }
         }
     }
