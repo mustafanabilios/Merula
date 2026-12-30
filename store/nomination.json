@@ -22,7 +22,10 @@
   "ru"
  ],
  "supplementalMaterialsUris": [
-  "https://mustafanabilios.github.io/Merula/"
+  "https://mustafanabilios.github.io/Merula/",
+  "https://mustafanabilios.github.io/Merula/assets/art-header.jpg",
+  "https://mustafanabilios.github.io/Merula/assets/art-search.jpg",
+  "https://mustafanabilios.github.io/Merula/assets/shot-duo.jpg"
  ],
  "hasInAppEvents": false,
  "launchInSelectMarketsFirst": false,
