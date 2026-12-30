@@ -1,0 +1,130 @@
+Xcode 27.3
+Build version 27C47
+   6 SDK_270300
+com.mustafanabil.sahra: 82128
+trusted true
+click 743 679
+Wrote screenshot to: /Users/runner/look.png
+trusted true
+click 638 679
+Wrote screenshot to: /Users/runner/look.png
+trusted true
+click 709 679
+Wrote screenshot to: /Users/runner/look.png
+trusted true
+click 638 679
+Wrote screenshot to: /Users/runner/look.png
+trusted true
+click 709 679
+com.mustafanabil.sahra: 84606
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 85750
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 86705
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 87657
+Wrote screenshot to: /Users/runner/look.png
+trusted true
+click 638 679
+com.mustafanabil.sahra: 89004
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 89772
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 90325
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 91254
+Wrote screenshot to: /Users/runner/look.png
+trusted true
+click 638 679
+trusted true
+click 743 679
+com.mustafanabil.sahra: 92597
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 93421
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 94059
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 94781
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 95612
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 95818
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 96736
+Wrote screenshot to: /Users/runner/look.png
+trusted true
+click 638 679
+com.mustafanabil.sahra: 97857
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 98443
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 98928
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 360
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 1459
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 2349
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 3231
+Wrote screenshot to: /Users/runner/look.png
+trusted true
+click 638 679
+trusted true
+click 709 679
+com.mustafanabil.sahra: 4939
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 5684
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 6513
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 7341
+Wrote screenshot to: /Users/runner/look.png
+trusted true
+click 638 679
+com.mustafanabil.sahra: 8558
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 9351
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 10147
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 11252
+Wrote screenshot to: /Users/runner/look.png
+trusted true
+click 638 679
+trusted true
+click 743 679
+com.mustafanabil.sahra: 12446
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 13422
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 14219
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 15009
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 15996
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 16912
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 17690
+Wrote screenshot to: /Users/runner/look.png
+trusted true
+click 638 679
+com.mustafanabil.sahra: 18269
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 18993
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 19652
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 20433
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 21250
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 22328
+Wrote screenshot to: /Users/runner/look.png
+com.mustafanabil.sahra: 23096
+Wrote screenshot to: /Users/runner/look.png
+trusted true
+click 638 679
+trusted true
+click 675 679

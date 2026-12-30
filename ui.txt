@@ -1,0 +1,18 @@
+Test Case '-[SahraUITests.TourTests testArabic]' started.
+Test Case '-[SahraUITests.TourTests testArabic]' passed (41.887 seconds).
+Test Case '-[SahraUITests.TourTests testFirstVisit]' started.
+Test Case '-[SahraUITests.TourTests testFirstVisit]' passed (15.094 seconds).
+Test Case '-[SahraUITests.TourTests testLargeText]' started.
+Test Case '-[SahraUITests.TourTests testLargeText]' passed (20.554 seconds).
+Test Case '-[SahraUITests.TourTests testLibraryAndMusic]' started.
+Test Case '-[SahraUITests.TourTests testLibraryAndMusic]' passed (41.809 seconds).
+Test Case '-[SahraUITests.TourTests testSettings]' started.
+Test Case '-[SahraUITests.TourTests testSettings]' passed (25.981 seconds).
+Test Case '-[SahraUITests.TourTests testSubtitlesAndLandscape]' started.
+Test Case '-[SahraUITests.TourTests testSubtitlesAndLandscape]' passed (30.373 seconds).
+Test Case '-[SahraUITests.TourTests testTheOtherEngineShowsAPicture]' started.
+SahraUITests/TourTests.swift:194: error: -[SahraUITests.TourTests testTheOtherEngineShowsAPicture] : XCTAssertNotEqual failed: ("[61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 55, 55, 55, 56, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 124, 124, 125, 114, 63, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61
+Test Case '-[SahraUITests.TourTests testTheOtherEngineShowsAPicture]' failed (167.574 seconds).
+Test Case '-[SahraUITests.TourTests testWatching]' started.
+Test Case '-[SahraUITests.TourTests testWatching]' passed (85.982 seconds).
+** TEST EXECUTE FAILED **
