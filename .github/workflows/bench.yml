@@ -30,7 +30,7 @@ jobs:
           WANT_DEVICES: ${{ inputs.devices }}
           WANT_UNIT: ${{ inputs.unit }}
         run: |
-          sudo xcode-select -s "$(ls -d /Applications/Xcode_2[67]*.app | grep -viE 'beta|candidate' | sort -V | tail -1)"; xcodebuild -version; uname -m; sysctl -n hw.ncpu hw.memsize
+          sudo xcode-select -s "$(for X in /Applications/Xcode_2[67]*.app; do realpath "$X"; done | grep -viE 'beta|candidate' | sort -V | tail -1)"; xcodebuild -version; uname -m; sysctl -n hw.ncpu hw.memsize
           xcrun simctl list devices available | grep -E "^--|iPhone 1[78] |Duo|iPad Pro 1" | head -40; ls -d /Applications/Xcode*
           END=$((SECONDS + ${{ inputs.minutes }} * 60)); LAST=; IDLE=$SECONDS
           while [ $SECONDS -lt $END ] && [ $((SECONDS - IDLE)) -lt 2400 ]; do

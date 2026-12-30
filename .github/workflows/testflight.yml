@@ -34,7 +34,7 @@ jobs:
           [ -z "$MISSING" ] || { echo "::error::Add these repository secrets first (Settings, Secrets and variables, Actions):$MISSING"; exit 1; }
       - name: Xcode
         run: |
-          sudo xcode-select -s "$(ls -d /Applications/Xcode_2[67]*.app | grep -viE 'beta|candidate' | sort -V | tail -1)"
+          sudo xcode-select -s "$(for X in /Applications/Xcode_2[67]*.app; do realpath "$X"; done | grep -viE 'beta|candidate' | sort -V | tail -1)"
           xcodebuild -version
       - name: Keys for online services
         env:

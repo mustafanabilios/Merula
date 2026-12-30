@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Xcode
         run: |
-          sudo xcode-select -s "$(ls -d /Applications/Xcode_2[67]*.app | grep -viE 'beta|candidate' | sort -V | tail -1)"
+          sudo xcode-select -s "$(for X in /Applications/Xcode_2[67]*.app; do realpath "$X"; done | grep -viE 'beta|candidate' | sort -V | tail -1)"
           xcodebuild -version
       - name: Build, tests, screenshots and device build
         env:
