@@ -124,45 +124,51 @@ final class StoreTests: XCTestCase {
         app.terminate()
     }
 
-    /// The pictures the App Store page needs, in the languages named by the workbench: TEST_RUNNER_LANGUAGES="de fr".
-    @MainActor func testLanguages() throws {
-        let play = "player.playPause"
-        for language in (ProcessInfo.processInfo.environment["LANGUAGES"] ?? "").split(separator: " ").map(String.init) {
-            try launch(language, until: "resume")
-            snap("home", language)
-            for (name, film) in [("film", "True.North"), ("film-3", "Harbour.Lights.S01E02")] {
-                try launch(language, wide: true, until: play, extra: ["-SahraOpen", film])
-                snap(name, language)
-            }
-            try launch(language, wide: true, until: play, extra: ["-SahraOpen", "True.North", "-SahraKeepsControls"])
-            snap("controls", language)
-            try launch(language, dark: false, until: "add", extra: ["-SahraPlace", "library"])
-            snap("library", language)
-            try launch(language, dark: false, until: "listening.playPause", extra: ["-SahraOpen", "After Midnight"])
-            snap("listening", language)
-            app.terminate()
-            guard device == "iphone" else { continue }
-            // Long words show themselves in the introduction, the settings and the panels.
+    /// The language the workbench asks for: TEST_RUNNER_LANGUAGES=de.
+    private var asked: String { ProcessInfo.processInfo.environment["LANGUAGES"] ?? "de" }
+
+    /// The pictures the App Store page needs. Asks the app nothing, because one unanswered question on a slow machine would cost all of them: it only opens, waits and looks.
+    @MainActor func testPictures() throws {
+        let language = asked
+        func picture(_ name: String, dark: Bool = true, wide: Bool = false, _ extra: [String] = []) throws {
             app = XCUIApplication()
-            app.launchArguments = ["-SahraTemporaryLibrary", "-SahraIntroduction", "-AppleLanguages", "(\(language))", "-AppleLocale", Self.others[language]?.region ?? "en_US", "-SahraAppearance", "light"]
+            app.launchArguments = ["-SahraTemporaryLibrary", "-SahraSamples", try films(language).path, "-AppleLanguages", "(\(language))", "-AppleLocale", Self.others[language]?.region ?? "en_US",
+                                   "-SahraStore", "-SahraAppearance", dark ? "dark" : "light"] + extra
             app.launch()
-            XCUIDevice.shared.orientation = .portrait
-            isWide = false
-            let next = app.buttons["welcome.next"].firstMatch
-            guard next.waitForExistence(timeout: 60) else { continue }
-            for page in 1...4 {
-                sleep(3)
-                snap("welcome-\(page)", language)
-                if page < 4 { next.tap() }
-            }
-            app.terminate()
-            try launch(language, until: play, extra: ["-SahraOpen", "True.North", "-SahraKeepsControls"])
-            app.buttons["player.subtitles"].firstMatch.tap()
-            _ = app.buttons["panel.close"].firstMatch.waitForExistence(timeout: 30)
-            sleep(2)
-            snap("panel", language)
-            app.terminate()
+            XCUIDevice.shared.orientation = wide ? .landscapeLeft : .portrait
+            isWide = wide
+            sleep(Self.pause + 12)
+            snap(name, language)
         }
+        try picture("home")
+        try picture("film", wide: true, ["-SahraOpen", "True.North"])
+        try picture("film-3", wide: true, ["-SahraOpen", "Harbour.Lights.S01E02"])
+        try picture("controls", wide: true, ["-SahraOpen", "True.North", "-SahraKeepsControls"])
+        try picture("library", dark: false, ["-SahraPlace", "library"])
+        try picture("listening", dark: false, ["-SahraOpen", "After Midnight"])
+    }
+
+    /// Where long words show themselves: the introduction and a panel of the player.
+    @MainActor func testWords() throws {
+        let language = asked
+        app = XCUIApplication()
+        app.launchArguments = ["-SahraTemporaryLibrary", "-SahraIntroduction", "-AppleLanguages", "(\(language))", "-AppleLocale", Self.others[language]?.region ?? "en_US", "-SahraAppearance", "light"]
+        app.launch()
+        XCUIDevice.shared.orientation = .portrait
+        isWide = false
+        let next = app.buttons["welcome.next"].firstMatch
+        XCTAssertTrue(next.waitForExistence(timeout: 120))
+        for page in 1...4 {
+            sleep(3)
+            snap("welcome-\(page)", language)
+            if page < 4 { next.tap() }
+        }
+        app.terminate()
+        try launch(language, until: "player.playPause", extra: ["-SahraOpen", "True.North", "-SahraKeepsControls"])
+        app.buttons["player.subtitles"].firstMatch.tap()
+        _ = app.buttons["panel.close"].firstMatch.waitForExistence(timeout: 30)
+        sleep(2)
+        snap("panel", language)
     }
 
     @MainActor func testArabic() throws { try walk("ar") }
