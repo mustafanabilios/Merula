@@ -20,6 +20,7 @@ Never: bypassing DRM, unofficial sources for films or subtitles, keys in the cod
 - `release/1.0`, `release/1.1`, …: one for each version, and it stays. A new round starts its branch from the last release branch, so everything carries over and every version can be found again.
 - `main` holds the newest version that was sent to Apple. The workflows are started from there.
 - `design` holds the tools and raw screens behind the App Store pictures. See its README.
+- `capture-…`: results of the Workbench. New rounds use the names that already exist instead of adding more.
 - The number: a round with a feature raises the second place (1.1 → 1.2), a round with only fixes the third (1.1 → 1.1.1).
 
 ## A round, step by step
@@ -33,8 +34,9 @@ Never: bypassing DRM, unofficial sources for films or subtitles, keys in the cod
 7. **Checks.** Logic tests, media tests, walks through the interface on all three devices. Nothing goes to Apple with a failing test.
 8. **TestFlight** with the new number, built with Xcode 27.
 9. **App Store page.** New version, "What's New" text in all twelve listings, better keywords where the last ones did not work, a new screenshot if the feature deserves one, honest notes for App Review.
-10. **App Review**, released automatically after approval.
-11. **Summary** for Mustafa in Palestinian Arabic, short, for a phone: what was wrong, what got better, the new feature and why this one, what could not be tested without a real device. Then a line in the log below, and `main` moves to the new release.
+10. **Summary** for Mustafa in Palestinian Arabic, short, for a phone: what was wrong, what got better, the new feature and why this one, and what to try on his phone, because no round can test on a real device. It says when the version goes to Apple.
+11. **48 hours** for him to try the TestFlight build (his decision of 30 December 2026). Schedule the next step in the same chat for that hour.
+12. **App Review**: read what he wrote in the meantime. If he did not object, send the version, released automatically after approval. If he found something, repair it first, with a new build. Then a line in the log below, and `main` moves to the new release.
 
 ## What's New in the app
 
