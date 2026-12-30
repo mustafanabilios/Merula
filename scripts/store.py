@@ -207,11 +207,11 @@ for locale in LIST["locales"]:
 
 # MARK: Build
 
-ready = next((b for b in builds["data"] if b["train"] == LIST["version"] and b["attributes"]["processingState"] == "VALID"), None)
+ready = next((b for b in builds["data"] if b["train"] == LIST["version"] and b["attributes"]["processingState"] == "VALID" and int(b["attributes"]["version"]) >= LIST["firstBuild"]), None)
 if ready:
     attempt(f"build {ready['attributes']['version']} chosen", lambda: api("PATCH", f"appStoreVersions/{version['id']}/relationships/build", {"type": "builds", "id": ready["id"]}))
 else:
-    trouble.append(f"No processed build of version {LIST['version']} yet. Run this again once TestFlight shows it.")
+    trouble.append(f"No processed build {LIST['version']} ({LIST['firstBuild']}) or later yet. Run this again once TestFlight shows it.")
 
 print("\n".join(notes))
 summary = os.environ.get("GITHUB_STEP_SUMMARY")
