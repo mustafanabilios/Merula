@@ -12,7 +12,7 @@ udid() { xcrun simctl list devices available -j | python3 -c "import json,sys;d=
 # tour name udid [prefix for the pictures]
 tour() {
   # Two Simulators at once are too much for these machines.
-  xcrun simctl shutdown all 2>/dev/null
+  [ "$KEEP" = yes ] || xcrun simctl shutdown all 2>/dev/null
   xcrun simctl boot $2 2>/dev/null; xcrun simctl bootstatus $2 -b > /dev/null 2>&1; xcrun simctl status_bar $2 override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
   # A film left behind by the last round would show up in the library.
   xcrun simctl uninstall $2 com.mustafanabil.sahra 2>/dev/null
@@ -51,7 +51,7 @@ store)
 languages)
   # The same pictures in each language, one at a time, so that a bad moment costs only one of them.
   IFS=, read -ra NAMES <<< "$DEVICES"; UI=SahraUITests/StoreTests/testABeginning; tour "${NAMES[0]}" "$(udid "${NAMES[0]}")"
-  for L in $LANGUAGES; do export TEST_RUNNER_LANGUAGES=$L; for UI in SahraUITests/StoreTests/testPictures ${WORDS:+SahraUITests/StoreTests/testWords}; do tour "${NAMES[0]}" "$(udid "${NAMES[0]}")"; done; echo "$(date -u +%T) $L" >> "$OUT/steps.txt"; done;;
+  KEEP=yes; for L in $LANGUAGES; do export TEST_RUNNER_LANGUAGES=$L; for UI in SahraUITests/StoreTests/testPictures ${WORDS:+SahraUITests/StoreTests/testWords}; do tour "${NAMES[0]}" "$(udid "${NAMES[0]}")"; done; echo "$(date -u +%T) $L" >> "$OUT/steps.txt"; done; KEEP=;;
 ios18)
   # The oldest system Sahra supports.
   xcrun simctl list runtimes | grep -q "iOS 18" || xcodebuild -downloadPlatform iOS -buildVersion 18.6 > $HOME/platform.log 2>&1 || tail -5 $HOME/platform.log > "$OUT/platform.txt"
