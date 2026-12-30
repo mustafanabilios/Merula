@@ -1,0 +1,16 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Sahra.xcodeproj -scheme Sahra -derivedDataPath /Users/runner/dd -destination id=12ADF36D-B41E-411A-BDD3-93D78C3A2E08 "-only-testing:SahraUITests/StoreTests/testABeginning" -parallel-testing-enabled NO -resultBundlePath /Users/runner/ui.xcresult
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  SMBClient: https://github.com/kishikawakatsumi/SMBClient @ 0.3.1
+  LibDovi: https://github.com/superuser404notfound/LibDovi @ 2.3.0
+  AetherEngine: https://github.com/superuser404notfound/AetherEngine @ 7.87.0
+  FFmpegBuild: https://github.com/superuser404notfound/FFmpegBuild @ 4.4.0
+  SahraCore: /Users/runner/work/Merula/Merula/Packages/SahraCore @ local
+
+Writing result bundle at path:
+	/Users/runner/ui.xcresult
+

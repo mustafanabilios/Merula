@@ -1,0 +1,63 @@
+---
+---
+---
+
+CopyStringsFile /Users/runner/dd/Build/Products/Debug-iphonesimulator/Sahra.app/ar.lproj/Localizable.stringsdict /Users/runner/dd/Build/Intermediates.noindex/Sahra.build/Debug-iphonesimulator/Sahra.build/ar.lproj/Localizable.stringsdict (in target 'Sahra' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.stringsdict --outdir /Users/runner/dd/Build/Products/Debug-iphonesimulator/Sahra.app/ar.lproj -- /Users/runner/dd/Build/Intermediates.noindex/Sahra.build/Debug-iphonesimulator/Sahra.build/ar.lproj/Localizable.stringsdict
+/Users/runner/dd/Build/Intermediates.noindex/Sahra.build/Debug-iphonesimulator/Sahra.build/ar.lproj/Localizable.stringsdict:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Sahra' from project 'Sahra')
+
+CopyStringsFile /Users/runner/dd/Build/Products/Debug-iphonesimulator/Sahra.app/ar.lproj/Localizable.strings /Users/runner/dd/Build/Intermediates.noindex/Sahra.build/Debug-iphonesimulator/Sahra.build/ar.lproj/Localizable.strings (in target 'Sahra' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/dd/Build/Products/Debug-iphonesimulator/Sahra.app/ar.lproj -- /Users/runner/dd/Build/Intermediates.noindex/Sahra.build/Debug-iphonesimulator/Sahra.build/ar.lproj/Localizable.strings
+/Users/runner/dd/Build/Intermediates.noindex/Sahra.build/Debug-iphonesimulator/Sahra.build/ar.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Sahra' from project 'Sahra')
+
+ConstructStubExecutorLinkFileList /Users/runner/dd/Build/Intermediates.noindex/Sahra.build/Debug-iphonesimulator/Sahra.build/Sahra-ExecutorLinkFileList-normal-x86_64.txt (in target 'Sahra' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    construct-stub-executor-link-file-list /Users/runner/dd/Build/Products/Debug-iphonesimulator/Sahra.app/Sahra.debug.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecu
+note: Using stub executor library with Swift entry point. (in target 'Sahra' from project 'Sahra')
+
+Ld /Users/runner/dd/Build/Products/Debug-iphonesimulator/Sahra.app/Sahra normal (in target 'Sahra' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios18.0-simulator -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/dd/Build/Products/Debug-iphonesimulator -F/Users/runner/dd/Build/Products/Debug-ipho
+
+ExtractAppIntentsMetadata (in target 'Sahra' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Users/runner/Library/Developer/DVTDownloads/MetalToolchain/mounts/5f4a441a6d0a11f2e9b28c67384263afe92320f7/Metal.xctoolchain --module-name Sahra --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhon
+2026-12-30 12:46:25.637 appintentsmetadataprocessor[26721:569101] Starting appintentsmetadataprocessor export
+2026-12-30 12:46:25.643 appintentsmetadataprocessor[26721:569101] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/dd/Build/Products/Debug-iphonesimulator/Sahra.app (in target 'Sahra' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/dd/Build/Products/Debug-iphonesimulator/Sahra.app/Sahra.debug.dylib --scan-folder /Users/runner/dd/Build/Products/Debug-iphonesimulator/Sahra.app/Frameworks --scan-folder /Users/runner/dd/Build/Products/Debug-iphonesimulator/Sahra.app/PlugIns --scan-folder /Users/runner/dd/Build/Products/Debug-iphonesimulator/Sahra.app/Sy
+Ignoring --strip-bitcode because --sign was not passed
+
+Ld /Users/runner/dd/Build/Products/Debug-iphonesimulator/Sahra.app/PlugIns/SahraTests.xctest/SahraTests normal (in target 'SahraTests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios18.0-simulator -bundle -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Use
+
+ProcessInfoPlistFile /Users/runner/dd/Build/Products/Debug-iphonesimulator/Sahra.app/PlugIns/SahraTests.xctest/Info.plist /Users/runner/dd/Build/Intermediates.noindex/Sahra.build/Debug-iphonesimulator/SahraTests.build/empty-SahraTests.plist (in target 'SahraTests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-infoPlistUtility /Users/runner/dd/Build/Intermediates.noindex/Sahra.build/Debug-iphonesimulator/SahraTests.build/empty-SahraTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -scanforprivacyfile /Users/runner/dd/Build/Products/Debug-iphonesimulator/Sahra.app/PlugIns/SahraTests.xctest/AetherEngine_AetherEngine.b
+
+ExtractAppIntentsMetadata (in target 'SahraTests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Users/runner/Library/Developer/DVTDownloads/MetalToolchain/mounts/5f4a441a6d0a11f2e9b28c67384263afe92320f7/Metal.xctoolchain --module-name SahraTests --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/
+2026-12-30 12:46:38.375 appintentsmetadataprocessor[27228:570255] Starting appintentsmetadataprocessor export
+2026-12-30 12:46:38.384 appintentsmetadataprocessor[27228:570255] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/dd/Build/Products/Debug-iphonesimulator/Sahra.app/PlugIns/SahraTests.xctest (in target 'SahraTests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/dd/Build/Products/Debug-iphonesimulator/Sahra.app/PlugIns/SahraTests.xctest/SahraTests --scan-folder /Users/runner/dd/Build/Products/Debug-iphonesimulator/Sahra.app/PlugIns/SahraTests.xctest/Frameworks --scan-folder /Users/runner/dd/Build/Products/Debug-iphonesimulator/Sahra.app/PlugIns/SahraTests.xctest/PlugIns --scan-fo
+Ignoring --strip-bitcode because --sign was not passed
+
+Validate /Users/runner/dd/Build/Products/Debug-iphonesimulator/Sahra.app (in target 'Sahra' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-validationUtility /Users/runner/dd/Build/Products/Debug-iphonesimulator/Sahra.app -shallow-bundle -infoplist-subpath Info.plist
+
+ProcessInfoPlistFile /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/PlugIns/SahraUITests.xctest/Info.plist /Users/runner/dd/Build/Intermediates.noindex/Sahra.build/Debug-iphonesimulator/SahraUITests.build/empty-SahraUITests.plist (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-infoPlistUtility /Users/runner/dd/Build/Intermediates.noindex/Sahra.build/Debug-iphonesimulator/SahraUITests.build/empty-SahraUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/dd/Build/Intermediates.noindex/Sahra.build/Debug-iphonesimulator/SahraUITests.build/ProductType
+
+** TEST BUILD SUCCEEDED **
+
