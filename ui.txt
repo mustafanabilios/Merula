@@ -1,0 +1,3 @@
+Test Case '-[SahraUITests.StoreTests testABeginning]' started.
+Test Case '-[SahraUITests.StoreTests testABeginning]' passed (107.004 seconds).
+Test Case '-[SahraUITests.StoreTests testArabic]' started.
