@@ -150,7 +150,16 @@ def nominate():
     return api("POST", "nominations", {"type": "nominations", "attributes": wish, "relationships": {"relatedApps": {"data": [{"type": "apps", "id": app["id"]}]}}})
 
 
+def release():
+    """Whether Apple puts the version out by itself after approval, or waits for the button."""
+    if version is None:
+        raise Refused("no version is open for changes")
+    if version["attributes"].get("releaseType") != LIST["releaseType"]:
+        patch("appStoreVersions", version["id"], {"releaseType": LIST["releaseType"]})
+
+
 if NOMINATE:
+    attempt(f"release after approval: {LIST['releaseType']}", release)
     answer = attempt("nomination", nominate)
     print(json.dumps((answer or {}).get("data", {}).get("attributes", {}), ensure_ascii=False, indent=1))
     print("\n".join(notes))
@@ -166,6 +175,7 @@ if version is None:
     version = create("appStoreVersions", {"platform": "IOS", "versionString": LIST["version"]}, app=("apps", app["id"]))
     texts = {x["attributes"]["locale"]: x for x in api("GET", f"appStoreVersions/{version['id']}/appStoreVersionLocalizations")["data"]}
 attempt("version and copyright", lambda: patch("appStoreVersions", version["id"], {"versionString": LIST["version"], "copyright": LIST["copyright"]}))
+attempt(f"release after approval: {LIST['releaseType']}", release)
 attempt("categories", lambda: patch("appInfos", info["id"], relationships={
     "primaryCategory": {"data": {"type": "appCategories", "id": LIST["primaryCategory"]}}, "secondaryCategory": {"data": {"type": "appCategories", "id": LIST["secondaryCategory"]}}}))
 

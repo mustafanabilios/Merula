@@ -100,5 +100,6 @@
  "sharedPictures": {
   "en-GB": "en-US",
   "es-ES": "es-MX"
- }
+ },
+ "releaseType": "MANUAL"
 }
