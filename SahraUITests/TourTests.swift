@@ -191,7 +191,8 @@ final class TourTests: XCTestCase {
             sleep(2)
             let second = middle()
             XCTAssertGreaterThan(first.max() ?? 0, 60, "\(name) stays black")
-            XCTAssertNotEqual(first, second, "\(name) does not move")
+            // The long film crosses the screen once in half an hour, which two seconds do not show.
+            if !name.hasPrefix("Long") { XCTAssertNotEqual(first, second, "\(name) does not move") }
             app.terminate()
         }
     }
