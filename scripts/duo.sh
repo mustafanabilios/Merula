@@ -46,12 +46,20 @@ press $TURN; desk half-turned-2; look half-turned-2-home
 [ -z "$PUBLISH" ] || $PUBLISH "$OUT"
 # Nothing on the inner display: the buttons did not work, and the rest would be black pictures.
 [ $(stat -f %z "$OUT/shots/duo-en-open-home.jpg") -gt 120000 ] || { echo "the phone stayed closed" >> "$LOG"; exit 1; }
+# Turns the open phone until the app lies (wide) or stands (tall). The buttons only turn it further, and nobody knows how it stood before.
+turn_to() { local I SIZE; for I in 1 2 3 4; do look probe; SIZE=$(sips -g pixelWidth -g pixelHeight $HOME/look.png | awk '/pixel/{print $2}' | tr '\n' ' '); set -- $1 $SIZE; echo "stands $2 $3" >> "$LOG"; { [ $1 = wide ] && [ $2 -gt $3 ]; } || { [ $1 = tall ] && [ $2 -lt $3 ]; } && break; press $TURN; sleep 3; done; rm -f "$OUT/shots/duo-$L-probe.jpg"; }
 if [ -n "$ONLY" ]; then
-  # Three poses, all languages in each: standing on a table, open and lying, open and upright. The phone stands as after two turns.
-  press $HALF; press $TURN; for L in $ONLY; do play True.North -SahraKeepsControls; look half-b-controls; done; desk half; [ -z "$PUBLISH" ] || $PUBLISH "$OUT"
-  press $TURN; press $OPEN; for L in $ONLY; do play True.North; look open-a-film; play Harbour.Lights.S01E02; look open-a-film-3; play True.North -SahraKeepsControls; look open-a-controls; done; desk open; [ -z "$PUBLISH" ] || $PUBLISH "$OUT"
-  press $TURN; for L in $ONLY; do play "After Midnight"; look open-b-listening; start -SahraAppearance dark; sleep 12; look open-b-home; start -SahraAppearance light -SahraPlace library; sleep 12; look open-b-library; done; desk upright
-  press $TURN; press $CLOSED; exit 0
+  # All languages in one pose, then the next pose. POSES says which: table wide tall.
+  for POSE in ${POSES:-table wide tall}; do
+    L=${ONLY%% *}; [ $POSE = table ] && press $HALF || press $OPEN
+    start -SahraAppearance dark; sleep 8; turn_to $([ $POSE = wide ] && echo wide || echo tall)
+    for L in $ONLY; do case $POSE in
+      table) play True.North -SahraKeepsControls; look half-b-controls;;
+      wide) play True.North; look open-a-film; play Harbour.Lights.S01E02; look open-a-film-3; play True.North -SahraKeepsControls; look open-a-controls;;
+      tall) play "After Midnight"; look open-b-listening; start -SahraAppearance dark; sleep 12; look open-b-home; start -SahraAppearance light -SahraPlace library; sleep 12; look open-b-library;;
+    esac; done; desk $POSE; [ -z "$PUBLISH" ] || $PUBLISH "$OUT"
+  done
+  press $CLOSED; exit 0
 fi
 for L in en ar; do
   [ $L = en ] && { NORTH="True.North"; HARBOUR="Harbour.Lights.S01E02"; SONG="After Midnight"; } || { NORTH="أقصى الشمال"; HARBOUR="أضواء الميناء S01E02"; SONG="بعد منتصف الليل"; }
