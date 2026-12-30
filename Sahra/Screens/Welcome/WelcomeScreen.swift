@@ -246,7 +246,15 @@ private struct SubtitlesArt: View {
     let isCurrent: Bool
     @State private var index = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    private static let lines = ["Leave the light on for me.", "اترك الضوء مضاءً لأجلي.", "Laisse la lumière allumée pour moi.", "Déjame la luz encendida.", "Işığı benim için açık bırak.", "明かりをつけておいて。"]
+    private static let songs = [
+        ("en", "Leave the light on for me."), ("ar", "اترك الضوء مضاءً لأجلي."), ("fr", "Laisse la lumière allumée."), ("es", "Déjame la luz encendida."), ("tr", "Işığı benim için açık bırak."),
+        ("ja", "明かりをつけておいてね。"), ("de", "Lass das Licht für mich an."), ("pt", "Deixa a luz acesa para mim."), ("ko", "불을 켜 두고 기다려 줘."), ("zh", "为我留一盏灯。"), ("ru", "Оставь для меня свет.")
+    ]
+    /// The language on the screen comes first.
+    private static let lines: [String] = {
+        let own = Bundle.main.preferredLocalizations.first.map { Locale(identifier: $0).language.languageCode?.identifier } ?? "en"
+        return songs.filter { $0.0 == own }.map(\.1) + songs.filter { $0.0 != own }.map(\.1)
+    }()
 
     var body: some View {
         Still(name: "WelcomeHarbour") {
