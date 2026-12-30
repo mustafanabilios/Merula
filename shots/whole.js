@@ -1,0 +1,8 @@
+function wholeBird(c,P,{open=0,lid=1,bob=0,wing=0,flying=0,tail=0}={}){ // side view, head of radius 1 at 0,0
+  c.save(); c.translate(0,bob); const g=c.createLinearGradient(0,-1,-1.5,3); g.addColorStop(0,P.headA); g.addColorStop(1,P.headB);
+  if(!flying){ c.strokeStyle='#121317'; c.lineWidth=.14; c.lineCap='round'; for(const x of [-1.25,-.75]){ c.beginPath(); c.moveTo(x,2.6); c.lineTo(x+.05,3.45-bob); c.stroke(); } }
+  c.fillStyle=g; c.save(); flying?c.translate(-2.95,1.0):c.translate(-2.35,1.75); c.rotate((flying?.06:.52)+tail); c.beginPath(); c.moveTo(.6,-.55); c.quadraticCurveTo(-1.4,-.42,-2.75,-.30); c.quadraticCurveTo(-3.0,.0,-2.75,.26); c.quadraticCurveTo(-1.2,.5,.6,.62); c.fill(); c.restore();
+  c.beginPath(); if(flying){ c.ellipse(-1.55,.75,2.05,1.05,.18,0,7); } else { c.moveTo(.93,.36); c.bezierCurveTo(1.25,1.6,.2,3.0,-1.1,2.9); c.bezierCurveTo(-2.5,2.8,-3.35,2.2,-3.1,1.55); c.bezierCurveTo(-2.6,.9,-1.5,.4,-.92,-.4); } c.fill();
+  if(flying){ for(const [s,a] of [[-1,.9],[1,1]]){ c.save(); c.translate(-1.4,.35); c.globalAlpha=a; c.scale(1,-Math.cos(wing)*(s<0?.82:1)); c.beginPath(); c.moveTo(.85,0); c.quadraticCurveTo(.5,2.6,-1.5,4.1); c.quadraticCurveTo(-1.9,4.0,-1.7,3.4); c.quadraticCurveTo(-1.5,1.4,-1.35,0); c.closePath(); c.fillStyle=s<0?P.headA:P.headB; c.fill(); c.restore(); } }
+  else { c.beginPath(); c.moveTo(-.55,1.15); c.bezierCurveTo(-.4,2.3,-1.7,2.6,-3.0,2.05); c.bezierCurveTo(-2.3,1.9,-1.4,1.3,-.55,1.15); c.fillStyle='rgba(150,156,176,.16)'; c.fill(); }
+  c.restore(); c.save(); c.translate(0,bob); window.headShape(c,P); beak(c,P,open); eye(c,P,1,lid); c.restore(); }

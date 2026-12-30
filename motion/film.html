@@ -1,0 +1,4 @@
+<body style="margin:0;background:#000"><canvas id=c width=1280 height=720></canvas><script src=word.js></script><script src=bird.js></script><script src=film.js></script><script>
+const img={}; window.ready=Promise.all(['caravan','tide','harbour','north'].map(n=>new Promise(r=>{ img[n]=new Image(); img[n].onload=r; img[n].src='still-'+n+'.jpg'; }))); const cx=document.getElementById('c').getContext('2d',{willReadFrequently:true});
+window.shot=t=>{ frame(cx,t,img); return document.getElementById('c').toDataURL('image/jpeg',.94); };
+</script>

@@ -1,0 +1,4 @@
+<body style="margin:0;background:#4b5563"><canvas id=c></canvas><script src=word.js></script><script src=bird.js></script><script>
+const T=[0,.12,.26,.42,.56,.68,.80,.94,1.10,1.28,1.46,1.62,1.80,2.0,2.12,2.24],w=236,h=512,s=2; const c=document.getElementById('c'); c.width=8*(w+8)*s; c.height=4*(h+8)*s; c.style.width=c.width/s+'px'; const x=c.getContext('2d');
+[LIGHT,DARK].forEach((P,r)=>T.forEach((t,i)=>{ const k=document.createElement('canvas'); k.width=w*s;k.height=h*s; const q=k.getContext('2d'); q.scale(s,s); splash(q,w,h,t,P,r==1); x.fillStyle=r?'#3d5a80':'#9db4c0'; const X=(i%8)*(w+8)*s,Y=(r*2+Math.floor(i/8))*(h+8)*s; x.fillRect(X,Y,w*s,h*s); x.drawImage(k,X,Y); }));
+</script>
