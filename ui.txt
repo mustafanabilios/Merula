@@ -1,0 +1,24 @@
+Test Case '-[SahraUITests.StoreTests testABeginning]' started.
+Test Case '-[SahraUITests.StoreTests testABeginning]' passed (137.293 seconds).
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[SahraUITests.StoreTests testPictures]' started.
+Test Case '-[SahraUITests.StoreTests testPictures]' passed (511.129 seconds).
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[SahraUITests.StoreTests testWords]' started.
+Test Case '-[SahraUITests.StoreTests testWords]' passed (131.848 seconds).
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[SahraUITests.StoreTests testPictures]' started.
+Test Case '-[SahraUITests.StoreTests testPictures]' passed (454.727 seconds).
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[SahraUITests.StoreTests testWords]' started.
+Test Case '-[SahraUITests.StoreTests testWords]' passed (144.995 seconds).
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[SahraUITests.StoreTests testPictures]' started.
+Test Case '-[SahraUITests.StoreTests testPictures]' passed (481.100 seconds).
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[SahraUITests.StoreTests testWords]' started.
+Test Case '-[SahraUITests.StoreTests testWords]' passed (227.600 seconds).
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[SahraUITests.StoreTests testPictures]' started.
+Test Case '-[SahraUITests.StoreTests testPictures]' passed (467.377 seconds).
+** TEST EXECUTE SUCCEEDED **
