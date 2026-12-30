@@ -1,0 +1,4 @@
+Test Case '-[SahraUITests.StoreTests testABeginning]' started.
+Test Case '-[SahraUITests.StoreTests testABeginning]' passed (220.857 seconds).
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[SahraUITests.StoreTests testPicture1]' started.
