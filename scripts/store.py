@@ -3,7 +3,7 @@
 
     store.py check   reads and compares, changes nothing
     store.py fill    writes the draft. It never submits anything for review and never touches prices, agreements or contact details.
-    store.py nominate   writes the nomination for featuring from nomination.json. It goes to Apple only when "submitted" in that file is true.
+    store.py nominate   writes the nomination for featuring from nomination.json. Its description and notes live only in App Store Connect, because this repository is public. It goes to Apple only when "submitted" in that file is true.
 
 Needs ASC_KEY_ID, ASC_ISSUER_ID and ASC_PRIVATE_KEY. Before writing, the present texts are saved to $BACKUP."""
 import concurrent.futures, hashlib, json, os, pathlib, re, sys, time, urllib.error, urllib.parse, urllib.request
@@ -137,7 +137,7 @@ for state in ("DRAFT", "SUBMITTED"):
     except Refused as problem:
         print("Nominations:", problem)
 for n in nominations:
-    print("Nomination:", json.dumps(n["attributes"], ensure_ascii=False))
+    print("Nomination:", {k: n["attributes"].get(k) for k in ("name", "state", "submittedDate", "publishStartDate")})
 
 # MARK: Nomination
 
@@ -161,7 +161,6 @@ def release():
 if NOMINATE:
     attempt(f"release after approval: {LIST['releaseType']}", release)
     answer = attempt("nomination", nominate)
-    print(json.dumps((answer or {}).get("data", {}).get("attributes", {}), ensure_ascii=False, indent=1))
     print("\n".join(notes))
     for problem in trouble:
         print(f"::warning::{problem}")

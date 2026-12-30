@@ -2,8 +2,6 @@
  "name": "Merula: a video player that finds your subtitles",
  "type": "APP_LAUNCH",
  "submitted": true,
- "description": "Merula is a video player for the films people already own: home videos, MKV files, lectures, recordings. It is named after the blackbird, which sings at dusk when films begin. Its beak is the play button.\n\nOpen a film and it plays, whatever the format. Merula finds subtitles in the language you read: inside the file, next to it, or online. It can show two languages at once, which helps families and people learning a language. It returns to the exact second, even after an empty battery.\n\nIt is a native SwiftUI app. On a half-open iPhone Duo the film stands above the fold while the controls lie flat on the table. iPad has its own layout and works with a keyboard. Picture in Picture and AirPlay are included.\n\nMerula launches in ten languages and was designed right to left for Arabic from the first day. No ads, no account, no tracking: videos never leave the device.\n\nIt was made by a pediatrician in Khan Younis, Gaza, entirely from his phone.",
- "notes": "The maker: Mustafa Nabil is a pediatrician in Khan Younis, Gaza. He built Merula entirely from his phone, without a Mac or any other computer.\n\nAccessibility: VoiceOver, Dynamic Type and Reduce Motion. Captions change in size, color, weight, background and height.\n\nInclusivity: ten languages, with Arabic as a first language of the app.\n\nEasy to try: a 40 second film we made ourselves is built in, so no file is needed.",
  "publishStartDate": "2027-01-21T09:00:00Z",
  "deviceFamilies": [
   "IPHONE",
