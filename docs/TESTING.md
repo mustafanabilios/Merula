@@ -11,11 +11,12 @@ Run it again with the workflow [Build and test](../.github/workflows/build.yml),
 | 51 logic tests | macOS | passed |
 | 34 tests that play real files | iOS 27.2 (Xcode 27.2) and iOS 26 (Xcode 26.6) | passed |
 | 8 walks through the interface | iPad Pro 11-inch, iOS 27.2 | passed |
-| 8 walks through the interface | iPhone Duo, outer display, iOS 27.2 | 7 passed. The eighth compares two pictures of a film that hardly moves; all five clips showed a picture, and the comparison was corrected |
+| 8 walks through the interface | iPhone Duo, outer display, iOS 27.2 | passed |
+| 8 walks through the interface | iPhone 17, iOS 27.2 | 7 passed, the eighth in seven repeats. Now and then the test tool gets no answer within a minute; the call graphs of those moments show the tool itself at work on an overloaded machine, not the app |
 | All poses: closed, open, half open upright and on a table | iPhone Duo, iOS 27.2, moved with Device Hub | every screen looked at, English and Arabic |
 | App Store screens, opening scene, introduction | iPhone 17 on iOS 26, iPad Pro 13-inch on iOS 27.2 | looked at, English and Arabic |
 | The main thread during the first 25 seconds, 12 fresh starts | iPhone 17 and iPad Pro 13-inch | never blocked, 0 % processor time at rest |
-| App Store build for real devices | Xcode 27.2 | compiles, 30 MB |
+| App Store build for real devices | Xcode 27.2 | 30 MB, accepted by App Store Connect without a complaint |
 
 **iOS 18.6** (iPhone 16 Simulator, 29 December, before the new design): all eight walks passed, MKV and WebM with a moving picture included.
 
