@@ -137,7 +137,10 @@ final class StoreTests: XCTestCase {
             app.launch()
             XCUIDevice.shared.orientation = wide ? .landscapeLeft : .portrait
             isWide = wide
-            sleep(Self.pause + 12)
+            // Some of these machines need a minute until the film is there.
+            for _ in 0..<24 where !isFilled() { sleep(6) }
+            sleep(Self.pause / 2 + 4)
+            for _ in 0..<10 where !isFilled() { sleep(6) }
             snap(name, language)
         }
         try picture("home")
@@ -146,6 +149,18 @@ final class StoreTests: XCTestCase {
         try picture("controls", wide: true, ["-SahraOpen", "True.North", "-SahraKeepsControls"])
         try picture("library", dark: false, ["-SahraPlace", "library"])
         try picture("listening", dark: false, ["-SahraOpen", "After Midnight"])
+    }
+
+    /// Whether there is something to see, and not one colour with a sign in the middle.
+    @MainActor private func isFilled() -> Bool {
+        let side = 40
+        var pixels = [UInt8](repeating: 0, count: side * side * 4)
+        guard let picture = XCUIScreen.main.screenshot().image.cgImage,
+              let context = CGContext(data: &pixels, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side * 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return true }
+        context.draw(picture, in: CGRect(x: 0, y: 0, width: side, height: side))
+        var counts: [Int: Int] = [:]
+        for index in stride(from: 0, to: pixels.count, by: 4) { counts[Int(pixels[index] >> 5) << 6 | Int(pixels[index + 1] >> 5) << 3 | Int(pixels[index + 2] >> 5), default: 0] += 1 }
+        return (counts.values.max() ?? 0) < side * side * 80 / 100
     }
 
     /// Where long words show themselves: the introduction and a panel of the player.
