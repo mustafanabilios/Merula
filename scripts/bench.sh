@@ -77,6 +77,18 @@ load)
       for I in 1 2 3; do echo "$N $LOOK cpu $(ps -o %cpu= -p $PID)" >> "$OUT/load.txt"; sleep 2; done
       within 40 sample $PID 4 -file "$OUT/sample-$T-$LOOK.txt" > /dev/null 2>&1; xcrun simctl io $D screenshot --type=jpeg "$OUT/shots/load-$T-$LOOK.jpg" > /dev/null 2>&1; [ -z "$PUBLISH" ] || $PUBLISH "$OUT"
     done; within 60 xcrun simctl shutdown $D; done;;
+stall)
+  # Does anything hold up the main thread while the app starts and fills its library? Eight fresh starts, each one watched from the first moment.
+  APP=$(find $HOME/dd -path "*Debug-iphonesimulator/Sahra.app" -type d | head -1); CLIPS=$(find $HOME/dd -path "*SahraUITests.xctest/Samples" -type d | head -1)
+  IFS=, read -ra NAMES <<< "$DEVICES"
+  for N in "${NAMES[@]}"; do D=$(udid "$N"); T=${N// /-}; within 420 xcrun simctl bootstatus $D -b > /dev/null 2>&1
+    for I in 1 2 3 4 5 6; do
+      within 60 xcrun simctl uninstall $D com.mustafanabil.sahra; within 240 xcrun simctl install $D "$APP"
+      PID=$(within 240 xcrun simctl launch $D com.mustafanabil.sahra -SahraTemporaryLibrary -SahraStore -SahraSamples "$CLIPS" -AppleLanguages "($([ $((I % 2)) = 0 ] && echo en || echo ar))" | grep -oE "[0-9]+$")
+      within 90 sample $PID 25 5 -file "$OUT/start-$T-$I.txt" > /dev/null 2>&1
+      echo "$N $I pid $PID cpu $(ps -o %cpu= -o time= -p $PID)" >> "$OUT/stall.txt"
+    done; [ -z "$PUBLISH" ] || $PUBLISH "$OUT"
+  done;;
 clip)
   # The opening scene as a film, to judge its movement.
   D=$(udid "iPhone 17"); within 420 xcrun simctl bootstatus $D -b > /dev/null 2>&1; within 240 xcrun simctl install $D "$(find $HOME/dd -path "*Debug-iphonesimulator/Sahra.app" -type d | head -1)"
