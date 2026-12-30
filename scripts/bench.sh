@@ -7,7 +7,7 @@ OUT=$1; SPM=$HOME/spm; rm -rf "$OUT"; mkdir -p "$OUT/shots"
 # The engine asks for Xcode 27. The older compiler needs more patience with one of its expressions.
 FLAGS=(); [[ "$(xcodebuild -version)" == *"Xcode 26"* ]] && FLAGS=('OTHER_SWIFT_FLAGS=$(inherited) -Xfrontend -solver-scope-threshold=100000000 -Xfrontend -solver-memory-threshold=4000000000 -Xfrontend -solver-expression-time-threshold=900')
 P="-project Sahra.xcodeproj -scheme Sahra -derivedDataPath $HOME/dd"
-udid() { xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for k in sorted((k for k in d if 'iOS' in k),reverse=True) for x in d[k] if x['name'].startswith(sys.argv[1])))" "$1"; }
+udid() { xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];n=sys.argv[1];a=[x for k in sorted((k for k in d if 'iOS' in k),reverse=True) for x in d[k]];print(next((x for x in a if x['name']==n),None or next((x for x in a if x['name'].startswith(n)),{'udid':''}))['udid'])" "$1"; }
 # tour name udid [prefix for the pictures]
 tour() {
   xcrun simctl boot $2 2>/dev/null; xcrun simctl bootstatus $2 -b > /dev/null 2>&1; xcrun simctl status_bar $2 override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
@@ -21,7 +21,9 @@ tour() {
 }
 within() { local T=$1; shift; perl -e 'alarm shift; exec @ARGV' $T "$@"; }
 clean() { sed "s#$PWD/##g"; }
-for STEP in $STEPS; do echo "$(date -u +%T) $STEP" >> "$OUT/steps.txt"; case $STEP in
+# A step can be called off while a round runs: a line like SKIP="fast:load" in bench.conf on main.
+called_off() { git fetch -q origin main 2>/dev/null; git show origin/main:scripts/bench.conf 2>/dev/null | grep "^SKIP=" | grep -q "${BRANCH#capture-}:$1"; }
+for STEP in $STEPS; do called_off $STEP && { echo "$(date -u +%T) $STEP called off" >> "$OUT/steps.txt"; continue; }; echo "$(date -u +%T) $STEP" >> "$OUT/steps.txt"; case $STEP in
 core) swift test --package-path Packages/SahraCore > "$OUT/core.txt" 2>&1; echo "core $?" >> "$OUT/status.txt";;
 build)
   scripts/prepare_engine.sh > $HOME/engine.log 2>&1 || tail -20 $HOME/engine.log > "$OUT/engine.txt"
@@ -68,22 +70,22 @@ load)
   # How busy is the app while nobody touches it? A screen at rest should cost next to nothing.
   APP=$(find $HOME/dd -path "*Debug-iphonesimulator/Sahra.app" -type d | head -1); CLIPS=$(find $HOME/dd -path "*SahraUITests.xctest/Samples" -type d | head -1)
   IFS=, read -ra NAMES <<< "$DEVICES"
-  for N in "${NAMES[@]}"; do D=$(udid "$N"); T=${N// /-}; within 300 xcrun simctl bootstatus $D -b > /dev/null 2>&1; echo "$N up $(date -u +%T)" >> "$OUT/load.txt"; within 60 xcrun simctl install $D "$APP"
+  for N in "${NAMES[@]}"; do D=$(udid "$N"); T=${N// /-}; within 420 xcrun simctl bootstatus $D -b > /dev/null 2>&1; echo "$N up $(date -u +%T)" >> "$OUT/load.txt"; within 240 xcrun simctl install $D "$APP"
     for LOOK in dark light large; do
       EXTRA=(-SahraAppearance $LOOK); [ $LOOK = large ] && EXTRA=(-UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL)
-      xcrun simctl terminate $D com.mustafanabil.sahra 2>/dev/null; PID=$(within 60 xcrun simctl launch $D com.mustafanabil.sahra -SahraTemporaryLibrary -SahraSamples "$CLIPS" "${EXTRA[@]}" | grep -oE "[0-9]+$"); sleep 60
+      xcrun simctl terminate $D com.mustafanabil.sahra 2>/dev/null; PID=$(within 240 xcrun simctl launch $D com.mustafanabil.sahra -SahraTemporaryLibrary -SahraSamples "$CLIPS" "${EXTRA[@]}" | grep -oE "[0-9]+$"); sleep 60
       for I in 1 2 3; do echo "$N $LOOK cpu $(ps -o %cpu= -p $PID)" >> "$OUT/load.txt"; sleep 2; done
       within 40 sample $PID 4 -file "$OUT/sample-$T-$LOOK.txt" > /dev/null 2>&1; xcrun simctl io $D screenshot --type=jpeg "$OUT/shots/load-$T-$LOOK.jpg" > /dev/null 2>&1; [ -z "$PUBLISH" ] || $PUBLISH "$OUT"
     done; within 60 xcrun simctl shutdown $D; done;;
 clip)
   # The opening scene as a film, to judge its movement.
-  D=$(udid "iPhone 17"); within 300 xcrun simctl bootstatus $D -b > /dev/null 2>&1; within 60 xcrun simctl install $D "$(find $HOME/dd -path "*Debug-iphonesimulator/Sahra.app" -type d | head -1)"
+  D=$(udid "iPhone 17"); within 420 xcrun simctl bootstatus $D -b > /dev/null 2>&1; within 240 xcrun simctl install $D "$(find $HOME/dd -path "*Debug-iphonesimulator/Sahra.app" -type d | head -1)"
   xcrun simctl status_bar $D override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
   for L in en ar; do
     LOOK=$([ $L = en ] && echo light || echo dark); xcrun simctl ui $D appearance $LOOK
     xcrun simctl terminate $D com.mustafanabil.sahra 2>/dev/null; sleep 3
     xcrun simctl io $D recordVideo --codec=h264 --force "$OUT/clip-$L.mov" > /dev/null 2>&1 & REC=$!; sleep 4
-    within 60 xcrun simctl launch $D com.mustafanabil.sahra -SahraTemporaryLibrary -SahraIntroduction -AppleLanguages "($L)" -SahraAppearance $LOOK > /dev/null 2>&1; sleep 16
+    within 240 xcrun simctl launch $D com.mustafanabil.sahra -SahraTemporaryLibrary -SahraIntroduction -AppleLanguages "($L)" -SahraAppearance $LOOK > /dev/null 2>&1; sleep 16
     kill -INT $REC; wait $REC
   done; ls -la "$OUT"/clip-* >> "$OUT/status.txt";;
 device)
