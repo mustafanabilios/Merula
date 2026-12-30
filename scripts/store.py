@@ -126,6 +126,8 @@ for locale, words in LIST["locales"].items():
 
     def text(locale=locale, words=words):
         values = {k: words[k] for k in ("description", "keywords", "promotionalText")} | {"supportUrl": LIST["urls"]["support"], "marketingUrl": LIST["urls"]["marketing"]}
+        # A new language for the name brings its page along.
+        texts.update({x["attributes"]["locale"]: x for x in api("GET", f"appStoreVersions/{version['id']}/appStoreVersionLocalizations")["data"]})
         if locale in texts:
             patch("appStoreVersionLocalizations", texts[locale]["id"], values)
         else:
@@ -137,8 +139,14 @@ for locale, words in LIST["locales"].items():
 def rate():
     levels = {"alcoholTobaccoOrDrugUseOrReferences", "contests", "gamblingSimulated", "gunsOrOtherWeapons", "horrorOrFearThemes", "matureOrSuggestiveThemes", "medicalOrTreatmentInformation",
               "profanityOrCrudeHumor", "sexualContentGraphicAndNudity", "sexualContentOrNudity", "violenceCartoonOrFantasy", "violenceRealistic", "violenceRealisticProlongedGraphicOrSadistic"}
-    skipped = {"kidsAgeBand", "ageRatingOverride", "ageRatingOverrideV2", "koreaAgeRatingOverride", "developerAgeRatingInfoUrl"}
-    values = {k: ("NONE" if k in levels else False) for k, v in rating["attributes"].items() if v is None and k not in skipped}
+    no = {"advertising", "ageAssurance", "datingAndRelationships", "gambling", "healthOrWellnessTopics", "lootBox", "messagingAndChat", "parentalControls", "sharedLocation",
+          "socialMedia", "socialMediaAgeRestricted", "unrestrictedWebAccess", "userGeneratedContent"}
+    # Not questions, or only for apps made for children.
+    skipped = {"kidsAgeBand", "ageRatingOverride", "ageRatingOverrideV2", "koreaAgeRatingOverride", "developerAgeRatingInfoUrl", "gracRatingClassificationNumber"}
+    still_open = {k for k, v in rating["attributes"].items() if v is None} - skipped
+    values = {k: "NONE" if k in levels else False for k in still_open & (levels | no)}
+    if still_open - levels - no:
+        trouble.append("New age rating questions, please answer them yourself: " + ", ".join(sorted(still_open - levels - no)))
     if values:
         patch("ageRatingDeclarations", rating["id"], values)
 
