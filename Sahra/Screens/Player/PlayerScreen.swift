@@ -94,7 +94,8 @@ struct PlayerScreen: View {
                         .accessibilityHidden(true)
                     if player.isSoundOnly { SoundOnlyBackdrop() }
 
-                    SubtitleOverlay(controlsVisible: interface.showsControls && !interface.isLocked)
+                    // On a table the controls are somewhere else, so the lines have no reason to move out of their way.
+                    SubtitleOverlay(controlsVisible: interface.showsControls && !interface.isLocked && table == nil)
                         .ignoresSafeArea()
                         .allowsHitTesting(false)
 
