@@ -303,13 +303,12 @@ private struct ResumeArt: View {
                 VStack {
                     Spacer()
                     GeometryReader { proxy in
-                        ZStack(alignment: .leading) {
-                            Capsule().fill(.white.opacity(0.35))
-                            Capsule().fill(Theme.Colors.beak).frame(width: proxy.size.width * moment)
-                            Circle().fill(.white.opacity(0.35)).frame(width: 54, height: 54).overlay { Circle().stroke(.white.opacity(0.8), lineWidth: 1.5) }
-                                .scaleEffect(0.7 + 0.3 * touch).opacity(touch).offset(x: proxy.size.width * moment - 27)
-                        }
-                        .frame(height: 6)
+                        Capsule().fill(.white.opacity(0.35))
+                            .overlay(alignment: .leading) { Capsule().fill(Theme.Colors.beak).frame(width: proxy.size.width * moment) }
+                            .overlay(alignment: .leading) {
+                                Circle().fill(.white.opacity(0.35)).frame(width: 54, height: 54).overlay { Circle().stroke(.white.opacity(0.8), lineWidth: 1.5) }
+                                    .scaleEffect(0.7 + 0.3 * touch).opacity(touch).offset(x: proxy.size.width * moment - 27)
+                            }
                     }
                     .frame(height: 6)
                     .padding(.horizontal, 20).padding(.bottom, 22)

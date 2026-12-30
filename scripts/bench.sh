@@ -17,6 +17,7 @@ tour() {
   xcrun xcresulttool export attachments --path $HOME/ui.xcresult --output-path shots-ui > /dev/null 2>&1; python3 scripts/collect_shots.py
   for F in shots/*; do cp "$F" "$OUT/shots/$3$(basename "$F")"; done; rm -rf shots shots-ui; [ -z "$PUBLISH" ] || $PUBLISH "$OUT"
 }
+within() { local T=$1; shift; perl -e 'alarm shift; exec @ARGV' $T "$@"; }
 clean() { sed "s#$PWD/##g"; }
 for STEP in $STEPS; do echo "$(date -u +%T) $STEP" >> "$OUT/steps.txt"; case $STEP in
 core) swift test --package-path Packages/SahraCore > "$OUT/core.txt" 2>&1; echo "core $?" >> "$OUT/status.txt";;
@@ -65,13 +66,13 @@ load)
   # How busy is the app while nobody touches it? A screen at rest should cost next to nothing.
   APP=$(find $HOME/dd -path "*Debug-iphonesimulator/Sahra.app" -type d | head -1); CLIPS=$(find $HOME/dd -path "*SahraUITests.xctest/Samples" -type d | head -1)
   IFS=, read -ra NAMES <<< "$DEVICES"
-  for N in "${NAMES[@]}"; do D=$(udid "$N"); T=${N// /-}; xcrun simctl boot $D 2>/dev/null; xcrun simctl bootstatus $D -b > /dev/null 2>&1; xcrun simctl install $D "$APP"
+  for N in "${NAMES[@]}"; do D=$(udid "$N"); T=${N// /-}; within 300 xcrun simctl bootstatus $D -b > /dev/null 2>&1; echo "$N up $(date -u +%T)" >> "$OUT/load.txt"; within 60 xcrun simctl install $D "$APP"
     for LOOK in dark light large; do
       EXTRA=(-SahraAppearance $LOOK); [ $LOOK = large ] && EXTRA=(-UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL)
-      xcrun simctl terminate $D com.mustafanabil.sahra 2>/dev/null; PID=$(xcrun simctl launch $D com.mustafanabil.sahra -SahraTemporaryLibrary -SahraSamples "$CLIPS" "${EXTRA[@]}" | grep -oE "[0-9]+$"); sleep 60
+      xcrun simctl terminate $D com.mustafanabil.sahra 2>/dev/null; PID=$(within 60 xcrun simctl launch $D com.mustafanabil.sahra -SahraTemporaryLibrary -SahraSamples "$CLIPS" "${EXTRA[@]}" | grep -oE "[0-9]+$"); sleep 60
       for I in 1 2 3; do echo "$N $LOOK cpu $(ps -o %cpu= -p $PID)" >> "$OUT/load.txt"; sleep 2; done
-      sample $PID 4 -file "$OUT/sample-$T-$LOOK.txt" > /dev/null 2>&1; xcrun simctl io $D screenshot --type=jpeg "$OUT/shots/load-$T-$LOOK.jpg" > /dev/null 2>&1
-    done; xcrun simctl shutdown $D; done;;
+      within 40 sample $PID 4 -file "$OUT/sample-$T-$LOOK.txt" > /dev/null 2>&1; xcrun simctl io $D screenshot --type=jpeg "$OUT/shots/load-$T-$LOOK.jpg" > /dev/null 2>&1; [ -z "$PUBLISH" ] || $PUBLISH "$OUT"
+    done; within 60 xcrun simctl shutdown $D; done;;
 device)
   rm -rf $HOME/Sahra.xcarchive; scripts/archive.sh $HOME/Sahra.xcarchive CODE_SIGNING_ALLOWED=NO > "$OUT/device.txt" 2>&1
   echo "device $?" >> "$OUT/status.txt"; A=$HOME/Sahra.xcarchive/Products/Applications/Sahra.app
