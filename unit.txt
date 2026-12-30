@@ -1,0 +1,48 @@
+◇ Test run started.
+[0m✔ Test readsWhatIsInsideAFile() passed after 9.551 seconds.
+✔ Test readsSongDetailsAndCover() passed after 0.486 seconds.
+[0m✔ Test aWrongExtensionIsSeenThrough() passed after 0.830 seconds.
+✔ Test theSameFileIsRecognisedUnderAnotherName() passed after 0.508 seconds.
+✔ Test removingNeverTouchesTheOriginal() passed after 0.405 seconds.
+✔ Test rubbishIsTurnedAway() passed after 0.054 seconds.
+✔ Test aSharedCopyMovesInsteadOfDoubling() passed after 0.813 seconds.
+✔ Test aLinkedFolderIsKeptInStep() passed after 0.343 seconds.
+◇ Test aCrashDoesNotLoseThePosition() started.
+✔ Test aCrashDoesNotLoseThePosition() passed after 0.349 seconds.
+✔ Test settingsSurviveAnUpdateThatAddsNewOnes() passed after 0.056 seconds.
+✔ Suite LibraryTests passed after 13.423 seconds.
+NOW|mp4-h264-aac.mp4
+MATRIX|mp4-h264-aac.mp4|MP4|H.264|AAC|apple|yes|yes|0.25|0.09
+NOW|mov-h264-alac.mov
+MATRIX|mov-h264-alac.mov|QuickTime|H.264|ALAC|apple|yes|yes|0.33|0.10
+NOW|mov-prores-pcm.mov
+MATRIX|mov-prores-pcm.mov|QuickTime|ProRes|PCM|universal|yes|yes|0.62|0.41
+NOW|mkv-h264-aac.mkv
+MATRIX|mkv-h264-aac.mkv|MKV|H.264|AAC|universal|yes|yes|0.65|0.08
+NOW|mkv-hevc-ac3-subs.mkv
+MATRIX|mkv-hevc-ac3-subs.mkv|MKV|HEVC|Dolby Digital|universal|yes|yes|3.20|0.31
+NOW|mkv-h264-dts.mkv
+MATRIX|mkv-h264-dts.mkv|MKV|H.264|DTS|universal|yes|yes|0.48|0.16
+NOW|mkv-h264-truehd.mkv
+MATRIX|mkv-h264-truehd.mkv|MKV|H.264|Dolby TrueHD|universal|yes|yes|0.61|0.63
+NOW|mkv-av1-opus.mkv
+MATRIX|mkv-av1-opus.mkv|MKV|AV1|Opus|universal|yes|yes|1.54|1.00
+NOW|webm-vp9-opus.webm
+MATRIX|webm-vp9-opus.webm|WebM|VP9|Opus|universal|yes|yes|1.00|0.88
+NOW|avi-mpeg4-mp3.avi
+MATRIX|avi-mpeg4-mp3.avi|AVI|MPEG-4|MP3|universal|yes|yes|5.40|1.23
+NOW|ts-mpeg2-mp2.ts
+ioSessionGetProperty (kMXSessionProperty_BadgeType) failed with error: 4294967246 (sessionID: 0x0)
+MATRIX|ts-mpeg2-mp2.ts|MPEG-TS|MPEG-2|MP2|universal|yes|yes|0.65|0.15
+NOW|vob-mpeg2-ac3.vob
+MATRIX|vob-mpeg2-ac3.vob|MPEG|MPEG-2|Dolby Digital|universal|yes|yes|0.73|1.23
+NOW|wmv-wmv2-wmav2.wmv
+MATRIX|wmv-wmv2-wmav2.wmv|WMV|WMV 8|WMA|universal|yes|yes|0.76|0.16
+NOW|flv-flv1-mp3.flv
+MATRIX|flv-flv1-mp3.flv|FLV|Sorenson|MP3|universal|yes|yes|2.05|0.11
+NOW|ogv-theora-vorbis.ogv
+MATRIX|ogv-theora-vorbis.ogv|Ogg|Theora|Vorbis|universal|yes|yes|0.90|0.71
+NOW|mp3.mp3
+2026-12-30 01:46:09.441508+0000 Sahra[75133:205646] [error] command buffer error: 3743, 1, 2, no debug info
+2026-12-30 01:46:10.075309+0000 Sahra[75133:205646] [error] command buffer error: 3744, 1, 2, no debug info
+2026-12-30 01:46:19.675789+0000 Sahra[75133:211322] [error] command buffer error: 3745, 1, 4, no debug info

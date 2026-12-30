@@ -1,0 +1,7 @@
+Test Case '-[SahraUITests.StoreTests testArabic]' started.
+Test Case '-[SahraUITests.StoreTests testArabic]' passed (675.908 seconds).
+Test Case '-[SahraUITests.StoreTests testEnglish]' started.
+Test Case '-[SahraUITests.StoreTests testEnglish]' passed (576.463 seconds).
+Test Case '-[SahraUITests.StoreTests testIntroduction]' started.
+Test Case '-[SahraUITests.StoreTests testIntroduction]' passed (154.502 seconds).
+** TEST EXECUTE SUCCEEDED **
