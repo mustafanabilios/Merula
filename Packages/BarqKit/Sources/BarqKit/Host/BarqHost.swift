@@ -97,6 +97,31 @@ public final class BarqHost {
         flow.go(.sendWho)
     }
 
+    // MARK: Picking from the library
+
+    /// Merula shows its library to choose from.
+    public var isPickingFilms = false
+    @ObservationIgnored private var onPicked: (([OutgoingFile]) -> Void)?
+    @ObservationIgnored private var picked: [BarqParcel] = []
+
+    func pickFilms(_ done: @escaping ([OutgoingFile]) -> Void) {
+        onPicked = done
+        picked = []
+        isPickingFilms = true
+    }
+
+    /// The choice is made. It counts once the library has slid away, because a new screen in the middle of that can get lost.
+    public func choose(_ parcels: [BarqParcel]) {
+        picked = parcels
+        isPickingFilms = false
+    }
+
+    public func pickerClosed() {
+        let files = pack(picked)
+        if !files.isEmpty, door != nil { onPicked?(files) }
+        (onPicked, picked) = (nil, [])
+    }
+
     /// Nothing is copied, however big a film is: Barq gets links to the files. It throws the links away when it is done, never the films.
     private func pack(_ parcels: [BarqParcel]) -> [OutgoingFile] {
         guard !parcels.isEmpty else { return [] }
@@ -118,6 +143,7 @@ public final class BarqHost {
         guard door != nil else { return }
         shutDown()
         showsIntroAgain = false
+        isPickingFilms = false
         closingSince = Date()
         door = nil
     }

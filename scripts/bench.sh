@@ -20,6 +20,7 @@ tour() {
   echo "ui $1 $?" >> "$OUT/status.txt"; grep -E "error:|Test Case|TEST " $HOME/ui.log | clean | cut -c1-500 >> "$OUT/ui.txt"
   grep -q "Test Case" $HOME/ui.log || tail -c 6000 $HOME/ui.log >> "$OUT/ui.txt"
   xcrun xcresulttool export attachments --path $HOME/ui.xcresult --output-path shots-ui > /dev/null 2>&1; python3 scripts/collect_shots.py
+  find $HOME/Library/Logs/DiagnosticReports $HOME/Library/Logs/CrashReporter -name "Sahra*" -mmin -90 -exec cp {} "$OUT/" \; 2>/dev/null
   for F in shots/*; do cp "$F" "$OUT/shots/$3$(basename "$F")"; done; rm -rf shots shots-ui; [ -z "$PUBLISH" ] || $PUBLISH "$OUT"
 }
 within() { local T=$1; shift; perl -e 'alarm shift; exec @ARGV' $T "$@"; }
@@ -123,9 +124,9 @@ barq)
   APP=$(find $HOME/dd -path "*Debug-iphonesimulator/Sahra.app" -type d | head -1)
   IFS=, read -ra NAMES <<< "$DEVICES"
   for N in "${NAMES[@]}"; do D=$(udid "$N"); T=${N// /-}; xcrun simctl shutdown all 2>/dev/null; within 420 xcrun simctl bootstatus $D -b > /dev/null 2>&1; within 240 xcrun simctl install $D "$APP"
-    xcrun simctl status_bar $D override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+    xcrun simctl status_bar $D override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3; xcrun simctl privacy $D grant camera com.mustafanabil.sahra
     for LOOK in "en dark" "ar light" ${BARQ_LOOKS:-}; do set -- $LOOK; xcrun simctl ui $D appearance $2
-      for DEMO in ${BARQ_DEMOS:-splash who receive incoming scan web waiting progress getting done sent move failed}; do
+      for DEMO in ${BARQ_DEMOS:-who receive incoming scan web waiting progress getting done sent move failed splash}; do
         xcrun simctl terminate $D com.mustafanabil.sahra 2>/dev/null
         within 240 xcrun simctl launch $D com.mustafanabil.sahra -SahraTemporaryLibrary -SahraAppearance $2 -AppleLanguages "($1)" -demo $DEMO -splashClock 0.42 > /dev/null 2>&1; sleep 9
         within 60 xcrun simctl io $D screenshot --type=jpeg "$OUT/shots/barq-$T-$1-$2-$DEMO.jpg" > /dev/null 2>&1

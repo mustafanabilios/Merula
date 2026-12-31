@@ -34,11 +34,16 @@ struct PickTiles: View {
                 }
             } else {
                 VStack(spacing: 16) {
-                    BigTile(title: "Photos", symbol: "photo.on.rectangle.angled", filled: true) {
-                        Pickers.shared.photos { selection.add(media: $0, then: onReady) }
+                    BigTile(title: "My Films", symbol: "film.stack", filled: true) {
+                        BarqHost.shared.pickFilms { selection.restore($0); onReady() }
                     }
-                    BigTile(title: "Files", symbol: "folder") {
-                        Pickers.shared.files { selection.add(documents: $0, then: onReady) }
+                    HStack(spacing: 16) {
+                        BigTile(title: "Photos", symbol: "photo.on.rectangle.angled") {
+                            Pickers.shared.photos { selection.add(media: $0, then: onReady) }
+                        }
+                        BigTile(title: "Files", symbol: "folder") {
+                            Pickers.shared.files { selection.add(documents: $0, then: onReady) }
+                        }
                     }
                 }
             }

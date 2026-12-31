@@ -125,8 +125,18 @@ struct PrimaryButtonStyle: ButtonStyle {
 
 /// Closes a sheet. A symbol, so that iPhone Duo can place it in the bar at its side.
 struct DoneButton: View {
+    /// As the main button of a bar, which iOS 26 fills with colour. Ink on amber then, like every other button of that kind.
+    var isProminent = false
     let action: () -> Void
-    var body: some View { Button(action: action) { Label("Done", systemImage: "checkmark") }.fontWeight(.semibold) }
+
+    var body: some View {
+        let button = Button(action: action) { Label("Done", systemImage: "checkmark") }.fontWeight(.semibold)
+        if isProminent, #available(iOS 26, *) {
+            button.tint(Theme.Colors.beak).foregroundStyle(Theme.Colors.onAccent)
+        } else {
+            button
+        }
+    }
 }
 
 /// "Adding 3 of 12", above the tab bar.

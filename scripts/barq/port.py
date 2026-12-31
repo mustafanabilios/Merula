@@ -186,6 +186,29 @@ def adapt(root):
                     Text("They got big by being loud. We grow with you, and with your rating.")
                 }
 """, "", "Barq's own rating (since 1.4)", optional=True)
+    # Films from the library come first, photos and files share the row below.
+    swap(root, "UI/SendViews.swift", """                VStack(spacing: 16) {
+                    BigTile(title: "Photos", symbol: "photo.on.rectangle.angled", filled: true) {
+                        Pickers.shared.photos { selection.add(media: $0, then: onReady) }
+                    }
+                    BigTile(title: "Files", symbol: "folder") {
+                        Pickers.shared.files { selection.add(documents: $0, then: onReady) }
+                    }
+                }
+""", """                VStack(spacing: 16) {
+                    BigTile(title: "My Films", symbol: "film.stack", filled: true) {
+                        BarqHost.shared.pickFilms { selection.restore($0); onReady() }
+                    }
+                    HStack(spacing: 16) {
+                        BigTile(title: "Photos", symbol: "photo.on.rectangle.angled") {
+                            Pickers.shared.photos { selection.add(media: $0, then: onReady) }
+                        }
+                        BigTile(title: "Files", symbol: "folder") {
+                            Pickers.shared.files { selection.add(documents: $0, then: onReady) }
+                        }
+                    }
+                }
+""", "the choice of what to send")
     # After receiving a film, the one thing to do is to watch it.
     swap(root, "UI/TransferView.swift", 'BigButton(title: "See the files", symbol: "folder", filled: false) { openReceivedFolder() }', "ArrivedButton()", "the button for received files")
     swap(root, "UI/TransferView.swift", '\n            BigButton(title: "OK") {\n', '\n            BigButton(title: "OK", filled: !(transfer.direction == .received && transfer.savedToFiles > 0 && BarqHost.shared.hasFilms)) {\n',

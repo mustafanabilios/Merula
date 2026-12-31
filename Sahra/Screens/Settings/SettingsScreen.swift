@@ -29,7 +29,7 @@ struct SettingsScreen: View {
             }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { DoneButton { dismiss() }.accessibilityIdentifier("settings.done") } }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { DoneButton(isProminent: true) { dismiss() }.accessibilityIdentifier("settings.done") } }
         }
         .barqCover(.settings)
     }

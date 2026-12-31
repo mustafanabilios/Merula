@@ -16,16 +16,23 @@ enum BarqDoor {
 
     /// Opens Barq with these titles ready to go. A film takes its subtitles along.
     static func send(_ items: [MediaItem], from library: LibraryStore) async {
+        let parcels = await pack(items, from: library)
+        if !parcels.isEmpty { BarqHost.shared.open(from: .library, sending: parcels) }
+    }
+
+    /// All or nothing: nobody should think that a film went along when it did not.
+    static func pack(_ items: [MediaItem], from library: LibraryStore) async -> [BarqParcel] {
         var parcels: [BarqParcel] = []
-        var lost: String?
         for item in items where !item.isRemote {
-            guard let lease = try? await library.open(item) else { lost = item.fileName; continue }
+            guard let lease = try? await library.open(item) else {
+                library.problem = .unreadable(item.fileName)
+                return []
+            }
             let picture = await ArtworkStore.shared.image(for: item.id, pixels: 720)?.cgImage
             parcels.append(BarqParcel(url: lease.url, name: lease.url.lastPathComponent, picture: picture, lease: lease))
             for (name, file) in await subtitles(of: item, at: lease.url) { parcels.append(BarqParcel(url: file, name: name)) }
         }
-        // All or nothing: nobody should think that a film went along when it did not.
-        if let lost { library.problem = .unreadable(lost) } else if !parcels.isEmpty { BarqHost.shared.open(from: .library, sending: parcels) }
+        return parcels
     }
 
     /// One subtitle for each language, named after the film, so that any player on the other phone finds it.
@@ -83,6 +90,7 @@ private struct BarqRoom: View {
         }
         .animation(Motion.scene, value: host.needsIntro)
         .sheet(isPresented: $host.showsIntroAgain) { BarqIntro(onStart: { host.showsIntroAgain = false }) }
+        .sheet(isPresented: $host.isPickingFilms, onDismiss: { host.pickerClosed() }) { FilmPicker() }
         // Barq's screens are made for an upright phone. iPad and the open iPhone Duo have room for them either way.
         .onChange(of: width == .regular && height == .regular, initial: true) { _, isRoomy in
             AppDelegate.hold(isRoomy ? .allButUpsideDown : .portrait, in: scene)

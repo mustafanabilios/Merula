@@ -54,7 +54,12 @@ struct RootView: View {
             }
         }
         .barqCover(.library)
-        .onChange(of: player.isPlayerPresented) { _, shown in if shown { model.sheet = nil } }
+        .onChange(of: player.isPlayerPresented) { _, shown in
+            guard shown else { return }
+            model.sheet = nil
+            // A film found by searching would start behind the keyboard.
+            UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+        }
         .importAlert($library.problem)
         .task { await prepare() }
     }
@@ -89,7 +94,7 @@ struct RootView: View {
     }
 }
 
-private extension View {
+extension View {
     func importAlert(_ item: Binding<ImportProblem?>) -> some View {
         alert(item.wrappedValue?.title ?? "", isPresented: Binding(get: { item.wrappedValue != nil }, set: { if !$0 { item.wrappedValue = nil } })) {
             Button("OK", role: .cancel) {}

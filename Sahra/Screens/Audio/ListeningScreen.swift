@@ -99,7 +99,7 @@ struct ListeningScreen: View {
             NavigationStack {
                 QueuePanel().frame(maxWidth: .infinity, maxHeight: .infinity).background(Color(red: 0.07, green: 0.08, blue: 0.10))
                     .navigationTitle("Up Next").navigationBarTitleDisplayMode(.inline)
-                    .toolbar { ToolbarItem(placement: .confirmationAction) { DoneButton { showsQueue = false } } }
+                    .toolbar { ToolbarItem(placement: .confirmationAction) { DoneButton(isProminent: true) { showsQueue = false } } }
             }
             .environment(\.colorScheme, .dark)
             .presentationDetents([.medium, .large])

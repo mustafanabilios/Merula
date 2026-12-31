@@ -58,7 +58,7 @@ struct DetailsSheet: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {
-                        DoneButton { dismiss() }
+                        DoneButton(isProminent: true) { dismiss() }
                     }
                 }
         }
