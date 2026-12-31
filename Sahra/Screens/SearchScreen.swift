@@ -33,7 +33,7 @@ struct SearchScreen: View {
             Group { if isEmpty { start } else { found(results, hits) } }
                 .screenBackground()
                 .navigationTitle("Search")
-                .searchable(text: $text, prompt: Text("Films, series, music"))
+                .searchable(text: $text, placement: Self.placement, prompt: Text("Films, series, music"))
         }
         .task { await files.refresh() }
         .fileImporter(isPresented: Binding(get: { picker != nil }, set: { if !$0 { picker = nil } }),
@@ -45,6 +45,11 @@ struct SearchScreen: View {
                 } else if let item = await library.add(urls).first { player.play(item) }
             }
         }
+    }
+
+    /// iOS 26 turns the tab bar into the search field. Before and after it, the field would hide under the title until somebody pulls.
+    private static var placement: SearchFieldPlacement {
+        if #available(iOS 27, *) { .navigationBarDrawer(displayMode: .always) } else if #available(iOS 26, *) { .automatic } else { .navigationBarDrawer(displayMode: .always) }
     }
 
     // MARK: Before typing

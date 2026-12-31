@@ -130,11 +130,11 @@ struct DoneButton: View {
     let action: () -> Void
 
     var body: some View {
-        let button = Button(action: action) { Label("Done", systemImage: "checkmark") }.fontWeight(.semibold)
         if isProminent, #available(iOS 26, *) {
-            button.tint(Theme.Colors.beak).foregroundStyle(Theme.Colors.onAccent)
+            Button(action: action) { Label { Text("Done") } icon: { Image(systemName: "checkmark").foregroundStyle(Theme.Colors.onAccent) } }
+                .fontWeight(.semibold).tint(Theme.Colors.beak)
         } else {
-            button
+            Button(action: action) { Label("Done", systemImage: "checkmark") }.fontWeight(.semibold)
         }
     }
 }
