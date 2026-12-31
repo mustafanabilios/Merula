@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		5A4400000000000000000080 /* AetherEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 5A4400000000000000000090 /* AetherEngine */; };
 		5A4400000000000000000081 /* SahraCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5A4400000000000000000091 /* SahraCore */; };
+		5A4400000000000000000082 /* BarqKit in Frameworks */ = {isa = PBXBuildFile; productRef = 5A4400000000000000000092 /* BarqKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -86,6 +87,7 @@
 			packageProductDependencies = (
 				5A4400000000000000000090 /* AetherEngine */,
 				5A4400000000000000000091 /* SahraCore */,
+				5A4400000000000000000092 /* BarqKit */,
 			);
 			productName = Sahra;
 			productReference = 5A4400000000000000000020;
@@ -173,6 +175,7 @@
 			packageReferences = (
 				5A44000000000000000000A0 /* XCRemoteSwiftPackageReference "AetherEngine" */,
 				5A44000000000000000000A1 /* XCLocalSwiftPackageReference "Packages/SahraCore" */,
+				5A44000000000000000000A2 /* XCLocalSwiftPackageReference "Packages/BarqKit" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 5A4400000000000000000003 /* Products */;
@@ -200,6 +203,7 @@
 			files = (
 				5A4400000000000000000080 /* AetherEngine in Frameworks */,
 				5A4400000000000000000081 /* SahraCore in Frameworks */,
+				5A4400000000000000000082 /* BarqKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -277,7 +281,7 @@
 				GCC_OPTIMIZATION_LEVEL = 0;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited) SDK_$(SDK_VERSION_MINOR)";
@@ -303,7 +307,7 @@
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) SDK_$(SDK_VERSION_MINOR)";
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -319,6 +323,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/Sahra.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -342,6 +347,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/Sahra.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -456,6 +462,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/SahraCore;
 		};
+		5A44000000000000000000A2 /* XCLocalSwiftPackageReference "Packages/BarqKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/BarqKit;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
@@ -478,6 +488,10 @@
 		5A4400000000000000000091 /* SahraCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = SahraCore;
+		};
+		5A4400000000000000000092 /* BarqKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = BarqKit;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

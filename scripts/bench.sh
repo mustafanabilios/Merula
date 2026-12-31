@@ -24,8 +24,8 @@ tour() {
 }
 within() { local T=$1; shift; perl -e 'alarm shift; exec @ARGV' $T "$@"; }
 clean() { sed "s#$PWD/##g"; }
-# A step can be called off while a round runs: a line like SKIP="fast:load" in bench.conf on main.
-called_off() { git fetch -q origin main 2>/dev/null; git show origin/main:scripts/bench.conf 2>/dev/null | grep "^SKIP=" | grep -q "${BRANCH#capture-}:$1"; }
+# A step can be called off while a round runs: a line like SKIP="fast:load" in bench.conf.
+called_off() { git fetch -q origin "${REF:-main}" 2>/dev/null; git show FETCH_HEAD:scripts/bench.conf 2>/dev/null | grep "^SKIP=" | grep -q "${BRANCH#capture-}:$1"; }
 for STEP in $STEPS; do called_off $STEP && { echo "$(date -u +%T) $STEP called off" >> "$OUT/steps.txt"; continue; }; echo "$(date -u +%T) $STEP" >> "$OUT/steps.txt"; case $STEP in
 core) swift test --package-path Packages/SahraCore > "$OUT/core.txt" 2>&1; echo "core $?" >> "$OUT/status.txt";;
 build)

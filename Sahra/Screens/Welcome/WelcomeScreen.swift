@@ -28,7 +28,7 @@ struct WelcomeScreen: View {
             case .formats: "MKV, MP4, AVI, WebM and many more. Nothing to convert, nothing to wait for."
             case .subtitles: "Open a film and Merula looks for subtitles in your language. Which one do you read?"
             case .resume: "Stop any film, any time. Merula remembers the second. Swipe to jump, hold for double speed."
-            case .privacy: "No ads, no account, no tracking. Your videos never leave your device."
+            case .privacy: "No ads, no account, no tracking. Your videos are never uploaded anywhere."
             }
         }
     }

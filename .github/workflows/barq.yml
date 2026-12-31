@@ -1,0 +1,57 @@
+name: Barq in Merula
+# After scripts/sync_barq.sh: is the copy exactly what the script makes, and do films really travel between Merula, Barq, Android and a browser?
+on:
+  workflow_dispatch:
+    inputs:
+      scenarios: { description: "JSON list", default: '["merula-to-merula","barq-to-merula","merula-to-barq","film","android","web"]' }
+      barq_ref: { description: "Barq branch, tag or commit to test against", default: "main" }
+concurrency:
+  group: barq-${{ github.ref }}
+permissions:
+  contents: read
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syncing the recorded Barq again changes nothing
+        run: |
+          scripts/sync_barq.sh "$(sed -n 's/^- Commit: `\(.*\)`$/\1/p' Packages/BarqKit/Sources/BarqKit/Vendor/VENDORED.md)"
+          git add -A; git diff --cached --stat; git diff --cached --quiet
+  build:
+    runs-on: macos-26-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: mustafanabilios/Barq, ref: "${{ inputs.barq_ref }}", path: barq }
+      - name: Build both apps for the simulator
+        run: |
+          sudo xcode-select -s "$(for X in /Applications/Xcode_2[67]*.app; do realpath "$X"; done | grep -viE 'beta|candidate' | sort -V | tail -1)"; xcodebuild -version
+          WANT_STEPS=build scripts/bench.sh "$HOME/out"; grep -q "^build 0" "$HOME/out/status.txt" || { cat "$HOME/out/build.txt"; exit 1; }
+          mkdir "$RUNNER_TEMP/apps"; cp -R "$HOME/dd/Build/Products/Debug-iphonesimulator/Sahra.app" "$RUNNER_TEMP/apps/"
+          brew install xcodegen > /dev/null; cd barq && xcodegen generate > /dev/null
+          xcodebuild build -project Barq.xcodeproj -scheme Barq -configuration Debug -destination 'generic/platform=iOS Simulator' ARCHS=$(uname -m) \
+            -derivedDataPath "$RUNNER_TEMP/dd2" CODE_SIGNING_ALLOWED=NO > barq.log 2>&1 || { grep -E "error:" barq.log | sort -u | head; exit 1; }
+          cp -R "$RUNNER_TEMP/dd2/Build/Products/Debug-iphonesimulator/Barq.app" "$RUNNER_TEMP/apps/"
+          tar czf "$GITHUB_WORKSPACE/apps.tgz" -C "$RUNNER_TEMP/apps" .
+      - uses: actions/upload-artifact@v4
+        with: { name: apps, path: apps.tgz, retention-days: 3 }
+  test:
+    needs: [build]
+    strategy:
+      fail-fast: false
+      matrix: { scenario: "${{ fromJSON(inputs.scenarios) }}" }
+    runs-on: macos-26-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: mustafanabilios/Barq, ref: "${{ inputs.barq_ref }}", path: barq }
+      - uses: actions/download-artifact@v4
+        with: { name: apps }
+      - name: Run
+        run: |
+          sudo xcode-select -s "$(for X in /Applications/Xcode_2[67]*.app; do realpath "$X"; done | grep -viE 'beta|candidate' | sort -V | tail -1)"
+          mkdir apps && tar xzf apps.tgz -C apps
+          scripts/barq/interop.sh "${{ matrix.scenario }}" "$PWD/apps/Sahra.app" "$PWD/apps/Barq.app" "$PWD/barq"

@@ -1,3 +1,4 @@
+import BarqKit
 import SahraCore
 import SwiftData
 import SwiftUI
@@ -8,6 +9,9 @@ struct SettingsScreen: View {
     var body: some View {
         NavigationStack {
             List {
+                Section {
+                    BarqCard { BarqHost.shared.open(from: .settings) }.listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
+                }
                 Section {
                     link("Playback", "play.circle") { PlaybackSettings() }
                     link("Subtitles", "captions.bubble") { SubtitleSettings() }
@@ -27,6 +31,7 @@ struct SettingsScreen: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { DoneButton { dismiss() }.accessibilityIdentifier("settings.done") } }
         }
+        .barqCover(.settings)
     }
 
     private func link(_ title: LocalizedStringKey, _ symbol: String, @ViewBuilder destination: @escaping () -> some View) -> some View {
@@ -311,6 +316,7 @@ private struct PrivacySettings: View {
                 point("iphone", "Everything stays on your device. There’s no account, no ads and no tracking.")
                 point("captions.bubble", "Finding subtitles sends a title and a file fingerprint, only if you leave it on.")
                 point("film", "Your videos are never uploaded.")
+                point("bolt", "Films you send with Barq go straight to the other phone, never through a server.")
                 Link(destination: AppLinks.privacy) { Label("Privacy Policy", systemImage: "arrow.up.forward").foregroundStyle(Theme.Colors.accent) }
             }
             Section {
@@ -368,7 +374,10 @@ private struct AboutSettings: View {
                 external("Help and Contact", "questionmark.circle", AppLinks.support)
                 external("Privacy Policy", "hand.raised", AppLinks.privacy)
             }
-            Section { Button("Show the Introduction Again") { preferences.welcomeVersion = 0; dismissAll() } }
+            Section {
+                NavigationLink("What’s New") { WhatsNewList().navigationTitle("What’s New").navigationBarTitleDisplayMode(.inline) }
+                Button("Show the Introduction Again") { preferences.welcomeVersion = 0; dismissAll() }
+            }
             Section { NavigationLink("Acknowledgements") { Acknowledgements().navigationTitle("Acknowledgements").navigationBarTitleDisplayMode(.inline) } }
         }
     }

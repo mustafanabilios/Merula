@@ -89,6 +89,8 @@ final class Preferences {
     var library: LibraryPreferences { didSet { save(library, "library") } }
     /// The version of the introduction this person has seen. 0 shows it at the next chance.
     var welcomeVersion: Int { didSet { store.set(welcomeVersion, forKey: "welcome.version") } }
+    /// The version whose news this person has seen.
+    var newsVersion: String { didSet { store.set(newsVersion, forKey: "news.version") } }
     var appearance: AppAppearance { didSet { store.set(appearance.rawValue, forKey: "preferences.appearance") } }
 
     @ObservationIgnored private let store: UserDefaults
@@ -100,6 +102,7 @@ final class Preferences {
         audio = Self.load("audio", from: store)
         library = Self.load("library", from: store)
         welcomeVersion = store.integer(forKey: "welcome.version")
+        newsVersion = store.string(forKey: "news.version") ?? ""
         appearance = store.string(forKey: "preferences.appearance").flatMap(AppAppearance.init) ?? .system
     }
 

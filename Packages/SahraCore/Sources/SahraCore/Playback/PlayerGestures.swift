@@ -12,6 +12,11 @@ public enum PlayerGestures {
         return position < 0.35 ? .leading : position > 0.65 ? .trailing : .center
     }
 
+    /// Whether a tap lands where the play button sits, or close to it. `shift`: how far the button moved aside for the fold of an iPhone Duo.
+    public static func isMiddle(x: Double, y: Double, width: Double, height: Double, shift: Double = 0) -> Bool {
+        hypot(x - width / 2 - shift, y - height / 2) <= max(80, min(width, height) * 0.12)
+    }
+
     /// What a drag means, or nil while it is too short, starts on a system edge, or is too diagonal to tell.
     public static func drag(start: (x: Double, y: Double), translation: (x: Double, y: Double),
                             size: (width: Double, height: Double), edge: (top: Double, bottom: Double, side: Double)) -> Drag? {

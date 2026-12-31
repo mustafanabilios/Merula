@@ -1,3 +1,4 @@
+import BarqKit
 import SahraCore
 import SwiftData
 import SwiftUI
@@ -37,11 +38,16 @@ final class AppModel {
     @ObservationIgnored let preferences: Preferences
     @ObservationIgnored let library: LibraryStore
     @ObservationIgnored let subtitleService: SubtitleService
+    @ObservationIgnored let files: FileSearch
     @ObservationIgnored let player: PlaybackCenter
     /// Screens over the app that have to make room when a film starts.
     var sheet: AppSheet?
     /// The opening scene covers the app until it has played.
     var showsSplash = !LaunchOptions.skipsIntroduction
+    /// Where in the library to go next. The tabs take it from here.
+    var destination: LibrarySection?
+    /// Films on their way from Barq into the library.
+    @ObservationIgnored private var arrivals: [URL: Task<UUID?, Never>] = [:]
     var showsWelcome: Bool { !LaunchOptions.skipsIntroduction && preferences.welcomeVersion < WelcomeScreen.version }
 
     init(inMemory: Bool = LaunchOptions.usesTemporaryLibrary, subtitleService: SubtitleService = SubtitleService()) {
@@ -61,12 +67,31 @@ final class AppModel {
         let finder = ArtworkFinder(key: { ServiceKey.tmdb.value })
         library = LibraryStore(context: container.mainContext, preferences: preferences, artworkFinder: finder)
         self.subtitleService = subtitleService
+        files = inMemory ? FileSearch(store: LaunchOptions.temporaryDefaults) : FileSearch()
         player = PlaybackCenter(library: library, preferences: preferences,
                                 subtitles: SubtitleController(library: library, service: subtitleService, preferences: preferences))
+        if !LaunchOptions.hostsTests { BarqDoor.connect(to: self) }
+    }
+
+    /// Barq has put a film into Merula's folder.
+    func arrive(_ url: URL) { arrivals[url] = Task { await library.adopt(url)?.id } }
+
+    /// Straight to what has just arrived: one film starts, several wait side by side.
+    func watch(_ urls: [URL]) async {
+        sheet = nil
+        var items: [MediaItem] = []
+        for url in urls { if let id = await arrivals[url]?.value, let item = library.item(id) { items.append(item) } }
+        arrivals = [:]
+        if items.count == 1 { player.play(items[0]) } else if !items.isEmpty { destination = .recent }
     }
 
     /// A file or link from another app: into the library and straight onto the screen.
     func open(_ url: URL) async {
+        // Films that are moving between two phones go first. The new one waits in the library.
+        guard BarqHost.shared.makeRoom() else {
+            if url.isFileURL { _ = await library.receive(url) } else { _ = try? library.addLink(url.absoluteString) }
+            return
+        }
         sheet = nil
         if url.isFileURL {
             if MediaExtensions.subtitle.contains(url.pathExtension.lowercased()) {
@@ -98,7 +123,7 @@ final class AppModel {
 }
 
 enum AppSheet: Identifiable, Hashable {
-    case settings, addLink
+    case settings, addLink, news
     case details(UUID)
     var id: Self { self }
 }
@@ -131,6 +156,11 @@ nonisolated enum LaunchOptions {
     /// A film or song that opens by itself, by the start of its file name, and the library instead of Home.
     static var opens: String? { value("-SahraOpen") }
     static var startsInLibrary: Bool { value("-SahraPlace") == "library" }
+    /// A folder that search may look into, as if somebody had just chosen it.
+    static var searchFolder: String? { value("-SahraSearchFolder") }
+    static var showsNews: Bool { arguments.contains("-SahraNews") }
+    /// What the workflow "Barq in Merula" wants to see: "send", "android" or "web".
+    static var barqProbe: String? { value("-SahraBarqProbe") }
     static var isForStore: Bool { arguments.contains("-SahraStore") }
     /// Slow test machines need more than a few seconds to find a button.
     static var keepsControls: Bool { arguments.contains("-SahraKeepsControls") }
@@ -149,6 +179,11 @@ nonisolated enum LaunchOptions {
 final class AppDelegate: NSObject, UIApplicationDelegate {
     /// The rotate button holds the player in landscape until it closes.
     static var orientations: UIInterfaceOrientationMask = .allButUpsideDown
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        BarqHost.appWillFinishLaunching()
+        return true
+    }
 
     func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
         UIDevice.current.userInterfaceIdiom == .pad ? .all : Self.orientations

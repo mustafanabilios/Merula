@@ -155,6 +155,18 @@ final class LibraryStore {
         return await add([target]).first
     }
 
+    /// A film that came from another phone. It already lies in Merula's folder; its subtitles lie next to it and are found when it opens.
+    func adopt(_ url: URL) async -> MediaItem? {
+        guard let print = try? await Self.fingerprint(url) else { return nil }
+        if let known = self.item(fingerprint: print.fingerprint), known.location != AppFolders.ownPath(of: url).map({ .ownFolder(path: $0) }),
+           (try? await open(known)) != nil {
+            // The same film once more: keep the one that is already here.
+            try? FileManager.default.removeItem(at: url)
+            return known
+        }
+        return await add([url]).first
+    }
+
     private func register(_ url: URL, inFolder folder: (id: UUID, root: URL)?) async throws -> MediaItem {
         let name = url.lastPathComponent
         guard MediaExtensions.isMedia(url) || ContainerSniffer.sniff(fileAt: url) != .unknown else { throw ImportProblem.notMedia(name) }

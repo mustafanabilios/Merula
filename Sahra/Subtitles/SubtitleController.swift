@@ -280,7 +280,7 @@ final class SubtitleController {
     }
 
     @concurrent
-    private nonisolated static func sidecars(of video: URL) async -> [SidecarMatcher.Match] {
+    nonisolated static func sidecars(of video: URL) async -> [SidecarMatcher.Match] {
         let folder = video.deletingLastPathComponent()
         let nearby = [folder] + ["Subs", "Subtitles", "subs", "ترجمة"].map { folder.appending(path: $0) }
         let files = nearby.flatMap { (try? FileManager.default.contentsOfDirectory(at: $0, includingPropertiesForKeys: nil)) ?? [] }

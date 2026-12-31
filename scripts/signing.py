@@ -57,6 +57,12 @@ bundle = next((b for b in ids if b["attributes"]["identifier"] == BUNDLE_ID), No
 if bundle is None:
     bundle = api("POST", "bundleIds", {"type": "bundleIds", "attributes": {"identifier": BUNDLE_ID, "name": "Sahra", "platform": "IOS"}})["data"]
     print(f"Registered {BUNDLE_ID}")
+# Barq joins the Wi-Fi link of an Android phone. The App ID has to allow that before a profile can.
+allowed = {c["attributes"]["capabilityType"] for c in api("GET", f"bundleIds/{bundle['id']}/bundleIdCapabilities")["data"]}
+if "HOT_SPOT" not in allowed:
+    api("POST", "bundleIdCapabilities", {"type": "bundleIdCapabilities", "attributes": {"capabilityType": "HOT_SPOT", "settings": []},
+                                         "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": bundle["id"]}}}})
+    print("Hotspot is now a capability of the App ID")
 if app is None:
     fail(f"One step only a person can do: in App Store Connect choose Apps, +, New App, and pick the bundle ID {BUNDLE_ID}. Then run this again.")
 

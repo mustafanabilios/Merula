@@ -216,4 +216,110 @@ final class TourTests: XCTestCase {
         sleep(3)
         snap("\(device)-18-large-text")
     }
+
+    /// Settings, the page that explains Barq, its one question, its home, and back again.
+    @MainActor func testBarq() throws {
+        try launch()
+        XCTAssertTrue(app.buttons["settings"].firstMatch.waitForExistence(timeout: 90))
+        app.buttons["settings"].firstMatch.tap()
+        let card = app.buttons["settings.barq"].firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 20))
+        sleep(2)
+        snap("\(device)-20-settings-barq")
+        card.tap()
+        let start = app.buttons["barq.start"].firstMatch
+        XCTAssertTrue(start.waitForExistence(timeout: 30))
+        sleep(3)
+        snap("\(device)-21-barq-intro")
+        start.tap()
+        let name = app.textFields["Your name"].firstMatch
+        if name.waitForExistence(timeout: 15) {
+            sleep(1)
+            snap("\(device)-22-barq-name")
+            name.tap()
+            name.typeText("Mustafa\n")
+        }
+        XCTAssertTrue(app.buttons["Receive"].firstMatch.waitForExistence(timeout: 15))
+        sleep(1)
+        snap("\(device)-23-barq-home")
+        app.buttons["Send"].firstMatch.tap()
+        sleep(2)
+        snap("\(device)-24-barq-send")
+        app.buttons["Back"].firstMatch.tap()
+        sleep(1)
+        app.buttons["Close"].firstMatch.tap()
+        XCTAssertTrue(card.waitForExistence(timeout: 15), "Closing Barq leads back to Settings")
+    }
+
+    @MainActor func testSendingFromTheLibrary() throws {
+        try launch()
+        library.tap()
+        let film = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'item.Caravan'")).firstMatch
+        XCTAssertTrue(film.waitForExistence(timeout: 90))
+        sleep(3)
+        film.press(forDuration: 1.2)
+        let send = app.buttons["Send with Barq"].firstMatch
+        XCTAssertTrue(send.waitForExistence(timeout: 10))
+        snap("\(device)-25-film-menu")
+        send.tap()
+        if app.buttons["barq.start"].firstMatch.waitForExistence(timeout: 15) { app.buttons["barq.start"].firstMatch.tap() }
+        let name = app.textFields["Your name"].firstMatch
+        if name.waitForExistence(timeout: 5) { name.tap(); name.typeText("Mustafa\n") }
+        XCTAssertTrue(app.staticTexts["Who gets it?"].firstMatch.waitForExistence(timeout: 15))
+        sleep(2)
+        snap("\(device)-26-barq-who")
+    }
+
+    /// One tap where the play button sits, while no button is to be seen.
+    @MainActor func testOneTapInTheMiddle() throws {
+        try launch(extra: ["-SahraOpen", "Caravan"])
+        app.launchArguments.removeAll { $0 == "-SahraKeepsControls" }
+        app.launch()
+        let play = app.buttons["player.playPause"].firstMatch
+        XCTAssertTrue(play.waitForExistence(timeout: 90))
+        // Playing on, the buttons go away by themselves.
+        expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: play)
+        waitForExpectations(timeout: 40)
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        XCTAssertTrue(play.waitForExistence(timeout: 10), "Paused, the buttons are there")
+        XCTAssertEqual(play.label, "Play")
+        snap("\(device)-27-one-tap")
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        expectation(for: NSPredicate(format: "label == 'Pause'"), evaluatedWith: play)
+        waitForExpectations(timeout: 10)
+    }
+
+    @MainActor func testSearchingFiles() throws {
+        let samples = try XCTUnwrap(Bundle(for: TourTests.self).url(forResource: "Samples", withExtension: nil))
+        app = XCUIApplication()
+        app.launchArguments = ["-SahraTemporaryLibrary", "-SahraSearchFolder", samples.path, "-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-SahraAppearance", "light"]
+        app.launch()
+        XCUIDevice.shared.orientation = .portrait
+        let tab = app.tabBars.buttons["Search"].firstMatch
+        XCTAssertTrue((tab.exists ? tab : app.buttons["Search"].firstMatch).waitForExistence(timeout: 60))
+        (tab.exists ? tab : app.buttons["Search"].firstMatch).tap()
+        sleep(3)
+        snap("\(device)-28-search")
+        let field = app.searchFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        field.tap()
+        field.typeText("tide")
+        let hit = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'hit.Low.Tide'")).firstMatch
+        XCTAssertTrue(hit.waitForExistence(timeout: 20))
+        sleep(1)
+        snap("\(device)-29-search-files")
+        hit.tap()
+        XCTAssertTrue(app.buttons["player.playPause"].firstMatch.waitForExistence(timeout: 30), "One tap plays it")
+        sleep(2)
+        snap("\(device)-30-search-plays")
+    }
+
+    @MainActor func testNews() throws {
+        for (language, dark) in [("en", true), ("ar", false)] {
+            try launch(language: language, dark: dark, extra: ["-SahraNews"])
+            XCTAssertTrue(app.buttons["news.continue"].firstMatch.waitForExistence(timeout: 90))
+            sleep(3)
+            snap("\(device)-31-news-\(language)")
+        }
+    }
 }

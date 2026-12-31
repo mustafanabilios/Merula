@@ -99,7 +99,7 @@ struct PlayerScreen: View {
                         .ignoresSafeArea()
                         .allowsHitTesting(false)
 
-                    PlayerGestureLayer(player: player, interface: interface, levels: levels, preferences: preferences.playback)
+                    PlayerGestureLayer(player: player, interface: interface, levels: levels, preferences: preferences.playback, shift: Self.shift(for: fold, in: proxy.size))
                         .ignoresSafeArea()
                         .accessibilityHidden(true)
                     if player.phase != .failed { PlayerIndicators().allowsHitTesting(false) }

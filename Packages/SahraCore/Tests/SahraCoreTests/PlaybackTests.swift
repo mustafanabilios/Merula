@@ -104,6 +104,13 @@ import Testing
         #expect(PlayerGestures.zone(x: 100, width: 800) == .leading)
         #expect(PlayerGestures.zone(x: 400, width: 800) == .center)
         #expect(PlayerGestures.zone(x: 700, width: 800) == .trailing)
+        // One tap where the play button sits, on a phone held sideways, on iPad, and beside the fold of an open iPhone Duo.
+        #expect(PlayerGestures.isMiddle(x: 420, y: 195, width: 844, height: 390))
+        #expect(!PlayerGestures.isMiddle(x: 420, y: 90, width: 844, height: 390))
+        #expect(!PlayerGestures.isMiddle(x: 540, y: 195, width: 844, height: 390))
+        #expect(PlayerGestures.isMiddle(x: 690, y: 500, width: 1194, height: 834, shift: 0))
+        #expect(!PlayerGestures.isMiddle(x: 400, y: 300, width: 800, height: 600, shift: 210))
+        #expect(PlayerGestures.isMiddle(x: 610, y: 300, width: 800, height: 600, shift: 210))
     }
 }
 

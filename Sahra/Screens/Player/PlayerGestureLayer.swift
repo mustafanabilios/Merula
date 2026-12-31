@@ -8,6 +8,8 @@ struct PlayerGestureLayer: UIViewRepresentable {
     let interface: PlayerInterface
     let levels: SystemLevels
     let preferences: PlaybackPreferences
+    /// How far the play button moves aside for the fold.
+    var shift: CGFloat = 0
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
@@ -19,12 +21,15 @@ struct PlayerGestureLayer: UIViewRepresentable {
         double.numberOfTapsRequired = 2
         let single = UITapGestureRecognizer(target: coordinator, action: #selector(Coordinator.singleTap))
         single.require(toFail: double)
+        // Has the middle to itself, so it never waits to see whether a second tap follows.
+        let middle = UITapGestureRecognizer(target: coordinator, action: #selector(Coordinator.middleTap))
+        coordinator.middle = middle
         let hold = UILongPressGestureRecognizer(target: coordinator, action: #selector(Coordinator.hold))
         hold.minimumPressDuration = 0.4
         let pan = UIPanGestureRecognizer(target: coordinator, action: #selector(Coordinator.pan))
         pan.maximumNumberOfTouches = 1
         let pinch = UIPinchGestureRecognizer(target: coordinator, action: #selector(Coordinator.pinch))
-        for recogniser in [double, single, hold, pan, pinch] as [UIGestureRecognizer] {
+        for recogniser in [middle, double, single, hold, pan, pinch] as [UIGestureRecognizer] {
             recogniser.delegate = coordinator
             view.addGestureRecognizer(recogniser)
         }
@@ -35,6 +40,7 @@ struct PlayerGestureLayer: UIViewRepresentable {
 
     final class Coordinator: NSObject, UIGestureRecognizerDelegate {
         var parent: PlayerGestureLayer
+        var middle: UITapGestureRecognizer?
         private var drag: PlayerGestures.Drag?
         private var dragStart = CGPoint.zero
         private var startLevel = 0.0
@@ -47,6 +53,14 @@ struct PlayerGestureLayer: UIViewRepresentable {
 
         private var player: PlaybackCenter { parent.player }
         private var interface: PlayerInterface { parent.interface }
+
+        /// One tap where the play button sits does what the button does, whether it is visible or not.
+        @objc func middleTap(_ gesture: UITapGestureRecognizer) {
+            if interface.panel != nil { return interface.closePanel() }
+            guard !interface.isLocked else { return interface.toggle() }
+            player.togglePlayPause()
+            tick.impactOccurred()
+        }
 
         @objc func singleTap(_ gesture: UITapGestureRecognizer) {
             if interface.panel != nil { return interface.closePanel() }
@@ -153,6 +167,13 @@ struct PlayerGestureLayer: UIViewRepresentable {
                 interface.indicator = .volume(level)
             case nil: break
             }
+        }
+
+        func gestureRecognizer(_ gesture: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+            guard gesture is UITapGestureRecognizer, let view = gesture.view else { return true }
+            let point = touch.location(in: view)
+            let isMiddle = PlayerGestures.isMiddle(x: point.x, y: point.y, width: view.bounds.width, height: view.bounds.height, shift: parent.shift)
+            return isMiddle == (gesture === middle)
         }
 
         func gestureRecognizer(_ gesture: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool { false }

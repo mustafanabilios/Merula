@@ -179,6 +179,9 @@ struct ItemActions: ViewModifier {
                     }
                 }
                 Button { model.sheet = .details(item.id) } label: { Label("Details", systemImage: "info.circle") }
+                if item.canTravel {
+                    Button { Task { await BarqDoor.send([item], from: library) } } label: { Label("Send with Barq", systemImage: "bolt") }
+                }
                 Divider()
                 Button(role: .destructive) { isRemoving = true } label: { Label("Remove", systemImage: "trash") }
             }

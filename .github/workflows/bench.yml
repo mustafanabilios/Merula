@@ -1,5 +1,5 @@
 name: Workbench
-# Holds one Mac for a while and runs scripts/bench.sh on every new commit, so small fixes do not wait for a runner each time.
+# Holds one Mac for a while and runs scripts/bench.sh on every new commit of the branch it was started from, so small fixes do not wait for a runner each time.
 on:
   workflow_dispatch:
     inputs:
@@ -25,6 +25,7 @@ jobs:
         env:
           REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
           BRANCH: capture-${{ inputs.name }}
+          REF: ${{ github.ref_name }}
           PUBLISH: ${{ github.workspace }}/scripts/publish.sh
           WANT_STEPS: ${{ inputs.steps }}
           WANT_DEVICES: ${{ inputs.devices }}
@@ -34,7 +35,7 @@ jobs:
           xcrun simctl list devices available | grep -E "^--|iPhone 1[78] |Duo|iPad Pro 1" | head -40; ls -d /Applications/Xcode*
           END=$((SECONDS + ${{ inputs.minutes }} * 60)); LAST=; IDLE=$SECONDS
           while [ $SECONDS -lt $END ] && [ $((SECONDS - IDLE)) -lt 2400 ]; do
-            git fetch -q origin main && NOW=$(git rev-parse origin/main)
+            git fetch -q origin "$REF" && NOW=$(git rev-parse FETCH_HEAD)
             if [ "$NOW" != "$LAST" ]; then
               git reset -q --hard $NOW; LAST=$NOW; echo "== $(git log -1 --format='%h %s')"
               ( source scripts/bench.conf; [ "$STOP" = yes ] ) && break

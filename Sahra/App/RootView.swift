@@ -1,3 +1,4 @@
+import BarqKit
 import SahraCore
 import SwiftData
 import SwiftUI
@@ -25,13 +26,19 @@ struct RootView: View {
             if model.showsWelcome {
                 WelcomeScreen { exit in
                     withAnimation(reduceMotion ? Motion.fade : Motion.scene) { model.preferences.welcomeVersion = WelcomeScreen.version }
+                    // Everything is new to somebody who has just arrived.
+                    model.preferences.newsVersion = WhatsNew.version
                     if exit == .sample { Task { await model.playSample() } }
                 }
                 .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 1.04)))
                 .zIndex(1)
             }
             if model.showsSplash, !player.isPlayerPresented {
-                SplashView(isFirst: model.showsWelcome) { model.showsSplash = false }.zIndex(3)
+                SplashView(isFirst: model.showsWelcome) {
+                    model.showsSplash = false
+                    tellNews()
+                }
+                .zIndex(3)
             }
         }
         // A film that another app hands over never waits for the opening scene.
@@ -43,11 +50,21 @@ struct RootView: View {
             case .settings: SettingsScreen()
             case .addLink: AddLinkSheet()
             case .details(let id): DetailsSheet(id: id)
+            case .news: WhatsNewSheet()
             }
         }
+        .barqCover(.library)
         .onChange(of: player.isPlayerPresented) { _, shown in if shown { model.sheet = nil } }
         .importAlert($library.problem)
         .task { await prepare() }
+    }
+
+    /// Once after every update, when the opening scene is over and nobody is in a hurry.
+    private func tellNews() {
+        guard !model.showsWelcome, model.preferences.newsVersion != WhatsNew.version else { return }
+        model.preferences.newsVersion = WhatsNew.version
+        guard !player.isPlayerPresented, model.sheet == nil, BarqHost.shared.door == nil else { return }
+        model.sheet = .news
     }
 
     private func prepare() async {
@@ -55,6 +72,20 @@ struct RootView: View {
         library.refresh()
         if let folder = LaunchOptions.sampleFolder { await Samples.load(from: folder, into: library) }
         if let name = LaunchOptions.opens, let item = library.items().first(where: { $0.fileName.hasPrefix(name) }) { player.play(item) }
+        #if DEBUG
+        if LaunchOptions.showsNews { model.sheet = .news }
+        if let folder = LaunchOptions.searchFolder { await model.files.add(URL(filePath: folder)) }
+        if BarqHost.isUnderTest { BarqHost.shared.openForTest() }
+        if let probe = LaunchOptions.barqProbe {
+            await library.waitForRefresh()
+            BarqHost.shared.introDone()
+            await BarqDoor.send(library.items().filter { $0.fileName.hasPrefix("The Night Bus") }, from: library)
+            await BarqHost.shared.probe(probe)
+            await library.waitForRefresh()
+            for item in library.items() { BarqHost.shared.note("library: \(item.fileName)\(item.isMissing ? " MISSING" : "")") }
+            BarqHost.shared.note("END")
+        }
+        #endif
     }
 }
 
@@ -121,6 +152,7 @@ enum LibrarySection: Hashable, CaseIterable, Identifiable {
 private struct MainTabs: View {
     enum Place: Hashable { case home, library, search, section(LibrarySection) }
 
+    @Environment(AppModel.self) private var model
     @Environment(\.horizontalSizeClass) private var widthClass
     @State private var place = Place.home
 
@@ -154,6 +186,12 @@ private struct MainTabs: View {
         }
         .tabViewStyle(.sidebarAdaptable)
         .onAppear { if LaunchOptions.startsInLibrary { place = hasSidebar ? .section(.all) : .library } }
+        .onChange(of: model.destination) { _, section in
+            guard let section else { return }
+            model.destination = nil
+            librarySection = section
+            place = hasSidebar ? .section(section) : .library
+        }
         .onChange(of: hasSidebar) { _, now in
             // A resized window keeps its place.
             if now, place == .library { place = .section(librarySection) }

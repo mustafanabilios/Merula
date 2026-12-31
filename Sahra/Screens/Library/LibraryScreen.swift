@@ -102,6 +102,13 @@ struct LibraryScreen: View {
                     selection = nil
                 }.disabled(chosen.isEmpty)
             }
+            ToolbarItem(placement: .topBarLeading) {
+                let going = titles.filter { chosen.contains($0.id) && $0.canTravel }
+                Button("Send with Barq", systemImage: "bolt") {
+                    selection = nil
+                    Task { await BarqDoor.send(going, from: library) }
+                }.disabled(going.isEmpty)
+            }
             ToolbarItem(placement: .topBarTrailing) { DoneButton { selection = nil } }
         } else {
             if section != .folders && section != .shows {

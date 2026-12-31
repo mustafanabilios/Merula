@@ -291,7 +291,7 @@ private struct OffsetControl: View {
                 step(-0.5, "−0.5")
                 step(-0.1, "−0.1")
                 Button { player.subtitles.setOffset(0) } label: {
-                    Text(offset == 0 ? "0 s" : "\(offset > 0 ? "+" : "−")\(abs(offset).formatted(.number.precision(.fractionLength(1)))) s")
+                    Text(Self.text(offset))
                         .font(.headline).monospacedDigit().contentTransition(.numericText()).frame(maxWidth: .infinity, minHeight: 44)
                 }
                 .accessibilityLabel("Delay")
@@ -306,6 +306,13 @@ private struct OffsetControl: View {
         .animation(Motion.quick, value: offset)
         .sensoryFeedback(.selection, trigger: offset)
         .environment(\.layoutDirection, .leftToRight)
+    }
+
+    /// "+0.5s", with the unit of the language.
+    private static func text(_ offset: Double) -> String {
+        let length = Measurement(value: abs(offset), unit: UnitDuration.seconds)
+            .formatted(.measurement(width: .narrow, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(offset == 0 ? 0 : 1))))
+        return (offset > 0 ? "+" : offset < 0 ? "−" : "") + length
     }
 
     private func step(_ amount: Double, _ label: String) -> some View {
