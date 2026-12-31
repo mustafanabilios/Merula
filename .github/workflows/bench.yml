@@ -38,9 +38,11 @@ jobs:
             git fetch -q origin "$REF" && NOW=$(git rev-parse FETCH_HEAD)
             if [ "$NOW" != "$LAST" ]; then
               git reset -q --hard $NOW; LAST=$NOW; echo "== $(git log -1 --format='%h %s')"
-              ( source scripts/bench.conf; [ "$STOP" = yes ] ) && break
+              # STOP=yes ends the session after a round, or at once if a round was already done.
+              ( source scripts/bench.conf; [ "$STOP" = yes ] ) && [ -n "$ROUND" ] && break
               OUT=$HOME/out; scripts/bench.sh $OUT || true
-              IDLE=$SECONDS
+              ROUND=done; IDLE=$SECONDS
+              ( source scripts/bench.conf; [ "$STOP" = yes ] ) && break
             fi
             sleep 8
           done
