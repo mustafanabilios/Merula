@@ -58,8 +58,7 @@ Never: bypassing DRM, unofficial sources for films or subtitles, keys in the cod
 
 - 1.0 has to be approved first; App Store Connect opens a new version only then.
 - `store.py`: open a new version, write its "What's New" text, send it to review.
-- The twelve listings: Barq in the description, "Your videos never leave your device" becomes "Your videos are never uploaded", and the same words as in the What's New sheet.
-- Notes for App Review: what Barq is, why it wants the local network, the camera and photos, and how to try it with one device (the browser of a computer on the same Wi-Fi).
+- The texts are ready in `store/listing.json`: Barq in the twelve descriptions, "never uploaded" instead of "never leave your device", `whatsNew` for each language, and notes for App Review with a way to try Barq on one device. A screenshot of Barq is still to be made.
 - The site (privacy, help) goes online by itself when `main` moves to 1.1.
 
 ## Log
