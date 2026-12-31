@@ -4,13 +4,15 @@ on:
   workflow_dispatch:
     inputs:
       scenarios: { description: "JSON list", default: '["merula-to-merula","barq-to-merula","merula-to-barq","film","android","web"]' }
+      runner: { description: "xcode-27 is much faster, when GitHub has one free", default: "macos-26-intel" }
       barq_ref: { description: "Barq branch, tag or commit to test against", default: "main" }
   push:
     # Makes GitHub know this workflow on a release branch. The runs that matter are started by hand.
     branches: ["release/**"]
     paths: [".github/workflows/barq.yml", "scripts/sync_barq.sh", "scripts/barq/**", "Packages/BarqKit/**"]
 concurrency:
-  group: barq-${{ github.ref }}
+  # A push only checks the copy and must not wait for, or push out, a run with real transfers.
+  group: barq-${{ github.event_name }}-${{ github.ref }}
 permissions:
   contents: read
 jobs:
@@ -24,7 +26,7 @@ jobs:
           git add -A; git diff --cached --stat; git diff --cached --quiet
   build:
     if: github.event_name == 'workflow_dispatch'
-    runs-on: macos-26-intel
+    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
@@ -47,7 +49,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix: { scenario: "${{ fromJSON(inputs.scenarios || '[]') }}" }
-    runs-on: macos-26-intel
+    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
