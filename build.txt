@@ -1,0 +1,72 @@
+---
+---
+1734:SwiftCompile normal x86_64 Compiling\ PlaybackErrorInfo.swift,\ PlayerState.swift,\ PresentationAxis.swift,\ PresentationAxisMap.swift,\ ProbeControl.swift,\ RebufferProgress.swift,\ LiveRecordingQueue.swift,\ LiveRecordingSink.swift,\ LiveRecordingTap.swift,\ LiveRecordingWriter.swift,\ RecordingLookbackRing.swift,\ RecordingState.swift,\ PresentationFloor.swift,\ SampleBufferRenderer.swift,\ SubtitleFrameCompositor.swift,\ SeekEvent.swift,\ SessionCacheStatus.swift,\ SessionOptions.swift,
+1736:SwiftCompile normal x86_64 /Users/runner/spm/checkouts/AetherEngine/Sources/AetherEngine/PlaybackErrorInfo.swift (in target 'AetherEngine' from project 'AetherEngine')
+2039:SwiftDriverJobDiscovery normal x86_64 Compiling PlaybackErrorInfo.swift, PlayerState.swift, PresentationAxis.swift, PresentationAxisMap.swift, ProbeControl.swift, RebufferProgress.swift, LiveRecordingQueue.swift, LiveRecordingSink.swift, LiveRecordingTap.swift, LiveRecordingWriter.swift, RecordingLookbackRing.swift, RecordingState.swift, PresentationFloor.swift, SampleBufferRenderer.swift, SubtitleFrameCompositor.swift, SeekEvent.swift, SessionCacheStatus.swift, SessionOptions.swift, Shared
+2254:SwiftCompile normal x86_64 Compiling\ BoundedPlaylistFetch.swift,\ ByteFIFO.swift,\ HLSCarriageProbe.swift,\ HLSIngestError.swift,\ HLSLiveIngestReader.swift,\ HLSPlaylist.swift,\ HLSPlaylistTracker.swift,\ HLSSegmentDecryptor.swift,\ HLSVODIngestReader.swift,\ LiveArrivalCadenceMeter.swift,\ LiveBacklogPacer.swift,\ LiveIngestSourceInfo.swift,\ PackedAudioSegments.swift,\ PersistentHTTP1Transport.swift,\ TransportStreamAudioPresence.swift,\ HTTPDiscIOReader.swift,\ IOReader.swift,\ ProbeIO
+2268:SwiftCompile normal x86_64 /Users/runner/spm/checkouts/AetherEngine/Sources/AetherEngine/IO/HLSIngest/HLSIngestError.swift (in target 'AetherEngine' from project 'AetherEngine')
+2652:SwiftDriverJobDiscovery normal x86_64 Compiling BoundedPlaylistFetch.swift, ByteFIFO.swift, HLSCarriageProbe.swift, HLSIngestError.swift, HLSLiveIngestReader.swift, HLSPlaylist.swift, HLSPlaylistTracker.swift, HLSSegmentDecryptor.swift, HLSVODIngestReader.swift, LiveArrivalCadenceMeter.swift, LiveBacklogPacer.swift, LiveIngestSourceInfo.swift, PackedAudioSegments.swift, PersistentHTTP1Transport.swift, TransportStreamAudioPresence.swift, HTTPDiscIOReader.swift, IOReader.swift, ProbeIOReader.
+2853:SwiftCompile normal x86_64 Compiling\ ISO9660Reader.swift,\ MPLSParser.swift,\ PlayItemRanges.swift,\ SeparateDolbyVisionLayers.swift,\ UDFReader.swift,\ DisplayCriteriaController.swift,\ DisplayCriteriaOwner.swift,\ DisplayPixelSize.swift,\ FrameRateSnap.swift,\ FFmpegErrorConstants.swift,\ AetherEngine+FrameExtractor.swift,\ DolbyVisionStillConverter.swift,\ FrameCache.swift,\ FrameDecodeContext.swift,\ FrameExtractor.swift,\ FrameTypes.swift,\ HDRToneMapper.swift,\ FrameTimeSequence.swif
+2891:SwiftCompile normal x86_64 /Users/runner/spm/checkouts/AetherEngine/Sources/AetherEngine/FFmpegErrorConstants.swift (in target 'AetherEngine' from project 'AetherEngine')
+3251:SwiftDriverJobDiscovery normal x86_64 Compiling ISO9660Reader.swift, MPLSParser.swift, PlayItemRanges.swift, SeparateDolbyVisionLayers.swift, UDFReader.swift, DisplayCriteriaController.swift, DisplayCriteriaOwner.swift, DisplayPixelSize.swift, FrameRateSnap.swift, FFmpegErrorConstants.swift, AetherEngine+FrameExtractor.swift, DolbyVisionStillConverter.swift, FrameCache.swift, FrameDecodeContext.swift, FrameExtractor.swift, FrameTypes.swift, HDRToneMapper.swift, FrameTimeSequence.swift, DASH
+---
+2026-12-31 17:20:17.324 appintentsnltrainingprocessor[30279:80680] No AppShortcuts found - Skipping.
+
+MkDir /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    /bin/mkdir -p /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app
+
+CopyPlistFile /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/Info.plist /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME SahraUITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER com.mustafanabil.sahra.uitests.xctrunner --macro-expansion TESTPRODUCTNAME SahraUITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER com.mustafanabil.sahra.uitests --copy-value UIDeviceFamily /Users/runner/dd/Build/Products/Debug-iphonesimulator
+
+CopyAndPreserveArchs /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/SahraUITests-Runner (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/SahraUITests-Runner -extract x86_64
+
+Copy /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/PkgInfo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app
+
+Copy /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/Framewo
+
+Copy /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/Frameworks/XCUnit.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/
+
+Copy /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app
+
+Copy /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runn
+
+Copy /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.
+
+Copy /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/Framewo
+
+Copy /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITes
+
+Copy /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/Frameworks/Testing.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/Framew
+
+RegisterExecutionPolicyException /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/PlugIns/SahraUITests.xctest (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-RegisterExecutionPolicyException /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/PlugIns/SahraUITests.xctest
+
+Touch /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/PlugIns/SahraUITests.xctest (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    /usr/bin/touch -c /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/PlugIns/SahraUITests.xctest
+
+** TEST BUILD SUCCEEDED **
+

@@ -1,0 +1,13 @@
+Test Case '-[SahraUITests.TourTests testBarq]' started.
+Test Case '-[SahraUITests.TourTests testBarq]' passed (224.235 seconds).
+Test Case '-[SahraUITests.TourTests testNews]' started.
+Test Case '-[SahraUITests.TourTests testNews]' passed (99.496 seconds).
+Test Case '-[SahraUITests.TourTests testOneTapInTheMiddle]' started.
+Test Case '-[SahraUITests.TourTests testOneTapInTheMiddle]' passed (199.587 seconds).
+Test Case '-[SahraUITests.TourTests testSearchingFiles]' started.
+Test Case '-[SahraUITests.TourTests testSearchingFiles]' passed (119.204 seconds).
+Test Case '-[SahraUITests.TourTests testSendingFromTheLibrary]' started.
+SahraUITests/TourTests.swift:275: error: -[SahraUITests.TourTests testSendingFromTheLibrary] : XCTAssertTrue failed
+SahraUITests/TourTests.swift:277: error: -[SahraUITests.TourTests testSendingFromTheLibrary] : Failed to tap "Send with Barq" Button: Timed out while evaluating UI query.
+Test Case '-[SahraUITests.TourTests testSendingFromTheLibrary]' failed (325.680 seconds).
+** TEST EXECUTE FAILED **

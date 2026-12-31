@@ -1,0 +1,10 @@
+◇ Test run started.
+✔ Test aFilmIsSentFromWhereItIs() passed after 0.070 seconds.
+✔ Test cleaningUpNeverReachesTheFilm() passed after 0.027 seconds.
+✔ Test subtitlesGoAlong() passed after 1.106 seconds.
+✔ Test picturesGoToPhotosAndFilmsStay() passed after 0.009 seconds.
+✔ Test whatArrivesIsInTheLibrary() passed after 0.159 seconds.
+✔ Test thePageForBrowsersIsThere() passed after 0.183 seconds.
+✔ Suite BarqTests passed after 1.72026-12-31 17:32:09.052329+0000 Sahra[38456:106393] [library] Nothing readable inside a file: Demuxer: open failed (No such file or directory (-2))
+✔ Test run with 6 tests in 1 suite passed after 2.444 seconds.
+** TEST EXECUTE SUCCEEDED **
