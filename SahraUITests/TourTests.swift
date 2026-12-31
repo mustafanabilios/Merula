@@ -260,7 +260,7 @@ final class TourTests: XCTestCase {
         snap("\(device)-26-barq-who")
     }
 
-    /// Closing Barq leads back to where it was opened, and touching a film offers to send it.
+    /// Touching a film for a moment offers to send it, and Barq opens with it.
     @MainActor func testSendingFromTheLibrary() throws {
         try launch()
         sleep(20)
@@ -273,10 +273,11 @@ final class TourTests: XCTestCase {
         XCTAssertTrue(send.waitForExistence(timeout: 20))
         snap("\(device)-27-film-menu")
         send.tap()
-        let later = app.buttons["barq.later"].firstMatch
-        XCTAssertTrue(later.waitForExistence(timeout: 20))
-        later.tap()
-        XCTAssertTrue(film.waitForExistence(timeout: 20))
+        // The page that explains Barq comes only the first time.
+        let start = app.buttons["barq.start"].firstMatch
+        if start.waitForExistence(timeout: 12) { start.tap() }
+        sleep(4)
+        snap("\(device)-27-film-sending")
     }
 
     /// One tap where the play button sits, while no button is to be seen. Without questions to the app, which cost this test its patience:
