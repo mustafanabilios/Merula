@@ -118,6 +118,19 @@ clip)
     within 240 xcrun simctl launch $D com.mustafanabil.sahra -SahraTemporaryLibrary -SahraIntroduction -AppleLanguages "($L)" -SahraAppearance $LOOK > /dev/null 2>&1; sleep 16
     kill -INT $REC; wait $REC
   done; ls -la "$OUT"/clip-* >> "$OUT/status.txt";;
+barq)
+  # Barq's screens in Merula's colours, posed by Barq itself.
+  APP=$(find $HOME/dd -path "*Debug-iphonesimulator/Sahra.app" -type d | head -1)
+  IFS=, read -ra NAMES <<< "$DEVICES"
+  for N in "${NAMES[@]}"; do D=$(udid "$N"); T=${N// /-}; xcrun simctl shutdown all 2>/dev/null; within 420 xcrun simctl bootstatus $D -b > /dev/null 2>&1; within 240 xcrun simctl install $D "$APP"
+    xcrun simctl status_bar $D override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+    for LOOK in "en dark" "ar light" ${BARQ_LOOKS:-}; do set -- $LOOK; xcrun simctl ui $D appearance $2
+      for DEMO in ${BARQ_DEMOS:-splash who receive incoming scan web waiting progress getting done sent move failed}; do
+        xcrun simctl terminate $D com.mustafanabil.sahra 2>/dev/null
+        within 240 xcrun simctl launch $D com.mustafanabil.sahra -SahraTemporaryLibrary -SahraAppearance $2 -AppleLanguages "($1)" -demo $DEMO -splashClock 0.42 > /dev/null 2>&1; sleep 9
+        within 60 xcrun simctl io $D screenshot --type=jpeg "$OUT/shots/barq-$T-$1-$2-$DEMO.jpg" > /dev/null 2>&1
+      done; [ -z "$PUBLISH" ] || $PUBLISH "$OUT"
+    done; done;;
 device)
   rm -rf $HOME/Sahra.xcarchive; scripts/archive.sh $HOME/Sahra.xcarchive CODE_SIGNING_ALLOWED=NO > "$OUT/device.txt" 2>&1
   echo "device $?" >> "$OUT/status.txt"; A=$HOME/Sahra.xcarchive/Products/Applications/Sahra.app

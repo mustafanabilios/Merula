@@ -121,7 +121,9 @@ android)
   export LC_ALL=en_US.UTF-8
   javac -d "$W/classes" "$SRC"/android/app/src/main/java/com/mustafanabil/barq/engine/*.java $(find "$SRC/interop/java" -name '*.java')
   java -Dsun.jnu.encoding=UTF-8 -Dfile.encoding=UTF-8 -cp "$W/classes" Peer serve 47811 "$W/got" "$W/back" > "$W/java.log" 2>&1 & sleep 2
-  probe android -barqCode "barq://l?s=&p=&a=127.0.0.1&o=47811&k=interop-token&n=Android" && finish_probe 260
+  probe android -barqCode "barq://l?s=&p=&a=127.0.0.1&o=47811&k=interop-token&n=Android"
+  mkdir -p pictures; waitfor "$(probe_log)" LOOK 240 && sleep 4 && sim io "$P" screenshot --type=jpeg pictures/arrived.jpg >/dev/null 2>&1
+  finish_probe 60; sleep 6; sim io "$P" screenshot --type=jpeg pictures/watching.jpg >/dev/null 2>&1
   cat "$W/java.log"; ls -laR "$D"
   check "the Android got the film identical" "cmp '$W/got/$FILM' '$W/before/$FILM'"
   check "its film is in Merula's folder" "cmp '$D/Received/Second Orbit (2024).mp4' '$W/back/Second Orbit (2024).mp4'"

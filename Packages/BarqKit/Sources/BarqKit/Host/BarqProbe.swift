@@ -61,7 +61,8 @@ extension BarqHost {
         let center = TransferCenter.shared
         let came = await wait(60, until: { center.active?.direction == .received && center.active?.isFinal == true })
         check("received from Android: \(String(describing: center.active?.phase))", came && center.active?.phase == .done)
-        await pause(1)
+        note("LOOK")
+        await pause(8) // the script takes a picture of what can be done now
     }
 
     private func web(_ flow: Flow) async {

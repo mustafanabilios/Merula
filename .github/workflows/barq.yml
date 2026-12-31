@@ -60,3 +60,6 @@ jobs:
           sudo xcode-select -s "$(for X in /Applications/Xcode_2[67]*.app; do realpath "$X"; done | grep -viE 'beta|candidate' | sort -V | tail -1)"
           mkdir apps && tar xzf apps.tgz -C apps
           scripts/barq/interop.sh "${{ matrix.scenario }}" "$PWD/apps/Sahra.app" "$PWD/apps/Barq.app" "$PWD/barq"
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && matrix.scenario == 'android' }}
+        with: { name: pictures, path: pictures, if-no-files-found: ignore }
