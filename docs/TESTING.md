@@ -24,12 +24,12 @@ Run it again with the workflow [Build and test](../.github/workflows/build.yml),
 
 | | System | Result |
 | --- | --- | --- |
-| 51 logic tests, 42 tests with real files (8 of them new: Barq, search through files) | macOS, iOS 26 | passed |
+| 51 logic tests, 43 tests with real files (9 of them new: Barq, search through files) | macOS, iOS 26 | passed |
 | Files from Merula to Merula, Barq to Merula, Merula to Barq, the receiver left and opened again in between | two Simulators, Barq 1.3 | 4 of 4 rounds each, byte for byte the same |
 | A film from Merula to Barq's Android test program (Java, on the Mac) and files back | Simulator | identical, the link is off afterwards |
 | A film from the library with two subtitles, from Merula to Barq | two Simulators | identical, the originals untouched, nothing copied |
 | The page for browsers: film out, film in | Simulator and curl | identical, in the library, no port open afterwards |
-| Settings, Barq, choosing films, sending from the library, one tap in the middle, search through files, What's New | iPhone 17 and iPad Pro 11-inch, iOS 27.2 | looked at |
+| Settings, Barq, choosing films, sending from the library, one tap in the middle, search through files, What's New | iPhone 17, iPhone Duo and iPad Pro 11-inch, iOS 27.2 | passed and looked at |
 
 Only two real devices can show how fast Barq is inside Merula, the direct link without a router, joining an Android phone, the camera, iCloud Drive as a
 search folder, and a transfer that goes on in the background.
