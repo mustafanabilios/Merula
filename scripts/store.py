@@ -180,7 +180,7 @@ def links():
                 attempt(f"{kind} address, {locale}", lambda: patch("appStoreVersionLocalizations", item["id"], {field: address(kind, locale)}))
     wish = json.loads((ROOT / "nomination.json").read_text())
     mine = next((n for n in nominations if n["attributes"]["name"] == wish["name"]), None)
-    if mine and mine["attributes"].get("supplementalMaterialsUris") != wish["supplementalMaterialsUris"]:
+    if mine and set(mine["attributes"].get("supplementalMaterialsUris") or []) != set(wish["supplementalMaterialsUris"]):
         attempt("address in the nomination", lambda: patch("nominations", mine["id"], {"supplementalMaterialsUris": wish["supplementalMaterialsUris"]}))
 
 
