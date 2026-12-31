@@ -6,7 +6,7 @@ A video and music player for iPhone, iPhone Duo and iPad. Open a film, press pla
 
 - iOS and iPadOS 18 or later, Swift 6, SwiftUI
 - Plays MP4, MOV, MKV, WebM, AVI, WMV, FLV, MPEG, TS, VOB, OGV, HLS and more
-- Ten languages: English, Arabic (right to left throughout), German, French, Spanish, Portuguese, Japanese, Korean, Chinese and Russian. The texts are in `scripts/languages`
+- Ten languages: English, Arabic (right to left throughout), German, French, Spanish, Portuguese, Japanese, Korean, Chinese and Russian. The texts are in `Sahra/Resources`, and `scripts/strings.py` adds and checks them
 - No account, no ads, no tracking
 
 Website: <https://mustafanabilios.github.io/Merula/> · The project started under the working title Sahra, and folders, targets and the bundle ID still carry it.
@@ -23,6 +23,7 @@ There is no Mac needed. All of these start by hand, under Actions:
 | --- | --- |
 | [Build and test](.github/workflows/build.yml) | Everything once: tests on real media files in the Simulator, screenshots, the App Store build unsigned |
 | [TestFlight](.github/workflows/testflight.yml) | Signs the app and sends it to TestFlight |
+| [Barq in Merula](.github/workflows/barq.yml) | Sends real files between Merula, Barq, Android and a browser. After every sync |
 | [App Store page](.github/workflows/store.yml) | Fills the draft of the App Store page from the folder `store`: texts, pictures, categories, age rating, review notes, build. Never submits |
 | [Site](.github/workflows/site.yml) | Puts the folder `site` online |
 | [Workbench](.github/workflows/bench.yml) | Holds a Mac for quick rounds. Results land on branches called `capture-…` |
@@ -56,6 +57,7 @@ People can also enter their own subtitle keys in Settings; those stay in the Key
 | `Sahra/Playback` | The two engines behind one protocol, and `PlaybackCenter`, which runs playback |
 | `Sahra/Subtitles` | Automatic choice, online providers |
 | `Sahra/Library` | Import, folders, inspection, artwork |
+| `Packages/BarqKit`, `Sahra/Barq` | Barq, the app for sending films from phone to phone, as a part of Merula. `scripts/sync_barq.sh` brings in the newest one |
 | `Sahra/Screens` | Home, Library, Player, Music, Settings |
 | `store` | Everything on the App Store page |
 | `site` | The website, with the privacy policy and the help page |

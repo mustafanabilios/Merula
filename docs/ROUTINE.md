@@ -10,10 +10,17 @@ A round stops and asks him first when something
 - costs money or needs a new account or a paid service,
 - changes the price, adds a purchase or a subscription, or needs an agreement,
 - sends new data off the device, so that the App Privacy answers would change (only he can change those),
-- breaks a promise on the App Store page: no ads, no account, no tracking, videos never leave the device,
+- breaks a promise on the App Store page: no ads, no account, no tracking, videos are never uploaded (what he wanted on 31 December 2026: a person can send them to another phone with Barq),
 - removes something people already use.
 
 Never: bypassing DRM, unofficial sources for films or subtitles, keys in the code, collecting personal information.
+
+## When he writes "update Barq" (حدّث برق)
+
+1. `scripts/sync_barq.sh` on the newest release branch. It takes Barq's `main`, which is what Barq has on the App Store or with App Review.
+2. If it stops, it names the line. Look at what Barq changed there, adapt `scripts/barq/port.py`, run it again. Barq 1.4 was tried on 31 December 2026 and passes.
+3. New permissions, background modes or identifiers in Barq's `Config/Info.plist`? Merula's needs them too.
+4. The workflow "Barq in Merula", then a look at Barq's screens (`-demo <name>`), then TestFlight, and a line to him about what the new Barq brings.
 
 ## Branches
 
@@ -45,12 +52,15 @@ Never: bypassing DRM, unofficial sources for films or subtitles, keys in the cod
 - It can be opened again from Settings, under About.
 - It is rewritten for every version, in all ten languages, and says the same as the "What's New" text in the App Store.
 
-## Waiting for 1.1
+## Before 1.1 can go to Apple
 
-- The What's New sheet itself.
+1.1 was built on 31 December 2026, outside the rhythm, because Mustafa asked for Barq, the tap in the middle and the search through files. Barq is its big feature.
+
+- 1.0 has to be approved first; App Store Connect opens a new version only then.
 - `store.py`: open a new version, write its "What's New" text, send it to review.
-- Russian: "Аккаунт" instead of "Учётная запись", which is too long for its label in the introduction (commit `2370ef9`).
-- The unit after the subtitle delay is always "s"; it should follow the language.
+- The twelve listings: Barq in the description, "Your videos never leave your device" becomes "Your videos are never uploaded", and the same words as in the What's New sheet.
+- Notes for App Review: what Barq is, why it wants the local network, the camera and photos, and how to try it with one device (the browser of a computer on the same Wi-Fi).
+- The site (privacy, help) goes online by itself when `main` moves to 1.1.
 
 ## Log
 

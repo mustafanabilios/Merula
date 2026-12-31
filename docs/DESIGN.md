@@ -37,7 +37,7 @@ With Reduce Motion, movement becomes a short fade. Nothing delays a touch.
 Home ── resume, shelves, library overview
 Library ── All, Movies, TV Shows, Videos, Audio, Recently Added, Favorites, Folders
 Search
-Settings (from Home)
+Settings (from Home) ── Barq, over everything
 Player (over everything) ── panels: Subtitles, Audio, Speed, More
 Music (over everything, or as the mini player)
 ```
@@ -48,8 +48,9 @@ iPad shows the library sections in a sidebar. The player opens its panels at the
 
 | Touch | Does |
 | --- | --- |
-| Tap | Show or hide controls |
-| Double tap left, centre, right | Back, play or pause, forward |
+| Tap anywhere else | Show or hide controls |
+| Tap in the middle, where the play button sits | Play or pause at once, whether the buttons are visible or not |
+| Double tap left, right | Back, forward |
 | Drag sideways | Seek, with a preview. Short drags are precise, long ones cover ground |
 | Drag up or down on the left, right | Brightness, volume |
 | Hold | Double speed until released |
@@ -66,3 +67,9 @@ The player reads the fold (`Design/Fold.swift`, iOS 27.1):
 - **Held like a book**, the film keeps the whole display and only the play buttons move to the right half, out of the fold.
 
 The music screen and the introduction use two equal halves, so the fold falls between them.
+
+## Barq in Merula
+
+Barq is black and white. Inside Merula it wears Merula's colours through `BarqLook`: ink and ivory, and amber for the lightning, for how far a
+transfer is, and for the one filled button. On ivory the travelling picture is printed in ink, in the dark it is made of amber light. The poster of
+the film from the library is what flies. After a film has arrived, the button to press is "Watch Now", not "OK".

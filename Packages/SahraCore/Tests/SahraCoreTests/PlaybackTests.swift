@@ -108,7 +108,7 @@ import Testing
         #expect(PlayerGestures.isMiddle(x: 420, y: 195, width: 844, height: 390))
         #expect(!PlayerGestures.isMiddle(x: 420, y: 90, width: 844, height: 390))
         #expect(!PlayerGestures.isMiddle(x: 540, y: 195, width: 844, height: 390))
-        #expect(PlayerGestures.isMiddle(x: 690, y: 500, width: 1194, height: 834, shift: 0))
+        #expect(PlayerGestures.isMiddle(x: 660, y: 470, width: 1194, height: 834, shift: 0))
         #expect(!PlayerGestures.isMiddle(x: 400, y: 300, width: 800, height: 600, shift: 210))
         #expect(PlayerGestures.isMiddle(x: 610, y: 300, width: 800, height: 600, shift: 210))
     }
