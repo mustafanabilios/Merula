@@ -20,6 +20,19 @@ Run it again with the workflow [Build and test](../.github/workflows/build.yml),
 | The main thread during the first 25 seconds, 12 fresh starts | iPhone 17 and iPad Pro 13-inch | never blocked, 0 % processor time at rest |
 | App Store build for real devices | Xcode 27.2 | 30 MB, accepted by App Store Connect without a complaint |
 
+**What came with version 1.1, 31 December 2026.** The rest of the app was not walked through again.
+
+| | System | Result |
+| --- | --- | --- |
+| 51 logic tests, 42 tests with real files (8 of them new: Barq, search through files) | macOS, iOS 26 | passed |
+| Files from Merula to Merula, Barq to Merula, Merula to Barq, the receiver left and opened again in between | two Simulators, Barq 1.3 | 4 of 4 rounds each, byte for byte the same |
+| A film from the library with two subtitles, from Merula to Barq | two Simulators | identical, the originals untouched, nothing copied |
+| The page for browsers: film out, film in | Simulator and curl | identical, in the library, no port open afterwards |
+| Settings, Barq, choosing films, sending from the library, one tap in the middle, search through files, What's New | iPhone 17 and iPad Pro 11-inch, iOS 27.2 | looked at |
+
+Only two real devices can show how fast Barq is inside Merula, the direct link without a router, joining an Android phone, the camera, iCloud Drive as a
+search folder, and a transfer that goes on in the background.
+
 **iOS 18.6** (iPhone 16 Simulator, 29 December, before the new design): all eight walks passed, MKV and WebM with a moving picture included.
 
 ## Formats

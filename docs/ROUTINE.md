@@ -54,7 +54,7 @@ Never: bypassing DRM, unofficial sources for films or subtitles, keys in the cod
 
 ## Before 1.1 can go to Apple
 
-1.1 was built on 31 December 2026, outside the rhythm, because Mustafa asked for Barq, the tap in the middle and the search through files. Barq is its big feature.
+1.1 was built on 31 December 2026, outside the rhythm, because Mustafa asked for Barq, the tap in the middle and the search through files. Barq is its big feature. The round of 9 January sends it if that has not happened yet, and then goes on with 1.2.
 
 - 1.0 has to be approved first; App Store Connect opens a new version only then.
 - `store.py`: open a new version, write its "What's New" text, send it to review.
