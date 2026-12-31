@@ -5,6 +5,10 @@ on:
     inputs:
       scenarios: { description: "JSON list", default: '["merula-to-merula","barq-to-merula","merula-to-barq","film","android","web"]' }
       barq_ref: { description: "Barq branch, tag or commit to test against", default: "main" }
+  push:
+    # Makes GitHub know this workflow on a release branch. The runs that matter are started by hand.
+    branches: ["release/**"]
+    paths: [".github/workflows/barq.yml", "scripts/sync_barq.sh", "scripts/barq/**", "Packages/BarqKit/**"]
 concurrency:
   group: barq-${{ github.ref }}
 permissions:
@@ -19,6 +23,7 @@ jobs:
           scripts/sync_barq.sh "$(sed -n 's/^- Commit: `\(.*\)`$/\1/p' Packages/BarqKit/Sources/BarqKit/Vendor/VENDORED.md)"
           git add -A; git diff --cached --stat; git diff --cached --quiet
   build:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: macos-26-intel
     timeout-minutes: 90
     steps:
@@ -41,7 +46,7 @@ jobs:
     needs: [build]
     strategy:
       fail-fast: false
-      matrix: { scenario: "${{ fromJSON(inputs.scenarios) }}" }
+      matrix: { scenario: "${{ fromJSON(inputs.scenarios || '[]') }}" }
     runs-on: macos-26-intel
     timeout-minutes: 90
     steps:
