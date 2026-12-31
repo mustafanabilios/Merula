@@ -181,7 +181,7 @@ def links():
     wish = json.loads((ROOT / "nomination.json").read_text())
     mine = next((n for n in nominations if n["attributes"]["name"] == wish["name"]), None)
     if mine and set(mine["attributes"].get("supplementalMaterialsUris") or []) != set(wish["supplementalMaterialsUris"]):
-        attempt("address in the nomination", lambda: patch("nominations", mine["id"], {"supplementalMaterialsUris": wish["supplementalMaterialsUris"]}))
+        attempt("address in the nomination", lambda: patch("nominations", mine["id"], {k: wish[k] for k in ("submitted", "supplementalMaterialsUris")}))
 
 
 if LINKS:
