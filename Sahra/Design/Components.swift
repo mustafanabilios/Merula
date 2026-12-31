@@ -125,14 +125,13 @@ struct PrimaryButtonStyle: ButtonStyle {
 
 /// Closes a sheet. A symbol, so that iPhone Duo can place it in the bar at its side.
 struct DoneButton: View {
-    /// As the main button of a bar, which iOS 26 fills with colour. Ink on amber then, like every other button of that kind.
+    /// As the main button of a bar. iOS 26 fills it with colour and draws the symbol white, which nobody can see on amber.
     var isProminent = false
     let action: () -> Void
 
     var body: some View {
         if isProminent, #available(iOS 26, *) {
-            Button(action: action) { Label { Text("Done") } icon: { Image(systemName: "checkmark").foregroundStyle(Theme.Colors.onAccent) } }
-                .fontWeight(.semibold).tint(Theme.Colors.beak)
+            Button(action: action) { Label("Done", systemImage: "checkmark") }.fontWeight(.semibold).tint(Color(hex: 0x8A5200))
         } else {
             Button(action: action) { Label("Done", systemImage: "checkmark") }.fontWeight(.semibold)
         }

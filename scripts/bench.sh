@@ -93,7 +93,7 @@ hang)
   # The test tool sometimes waits in vain for an answer from the app. Is the app stuck, or is the machine slow?
   IFS=, read -ra NAMES <<< "$DEVICES"; xcrun simctl shutdown all 2>/dev/null; D=$(udid "${NAMES[0]}"); within 420 xcrun simctl bootstatus $D -b > /dev/null 2>&1
   scripts/hang.sh "$OUT" & WATCH=$!
-  xcodebuild test-without-building $P -destination "id=$D" -only-testing:SahraUITests/TourTests/testLargeText -only-testing:SahraUITests/TourTests/testArabic -parallel-testing-enabled NO -test-iterations 7 -resultBundlePath $HOME/hang.xcresult > $HOME/hang.log 2>&1
+  xcodebuild test-without-building $P -destination "id=$D" $(for T in ${HANG:-SahraUITests/TourTests/testLargeText SahraUITests/TourTests/testArabic}; do echo "-only-testing:$T"; done) -parallel-testing-enabled NO -test-iterations ${TIMES:-7} -resultBundlePath $HOME/hang.xcresult > $HOME/hang.log 2>&1
   echo "hang $?" >> "$OUT/status.txt"; kill $WATCH 2>/dev/null; rm -rf $HOME/hang.xcresult; grep -E "error:|Test Case|TEST " $HOME/hang.log | clean | cut -c1-400 > "$OUT/hang-tests.txt"; { sysctl -n hw.memsize; vm_stat; uptime; } >> "$OUT/hang-tests.txt";;
 stall)
   # Does anything hold up the main thread while the app starts and fills its library? Eight fresh starts, each one watched from the first moment.
