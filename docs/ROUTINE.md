@@ -59,7 +59,9 @@ Never: bypassing DRM, unofficial sources for films or subtitles, keys in the cod
 - 1.0 has to be approved first; App Store Connect opens a new version only then.
 - `store.py`: open a new version, write its "What's New" text, send it to review.
 - The texts are ready in `store/listing.json`: Barq in the twelve descriptions, "never uploaded" instead of "never leave your device", `whatsNew` for each language, and notes for App Review with a way to try Barq on one device. A screenshot of Barq is still to be made.
-- The site (privacy, help) goes online by itself when `main` moves to 1.1.
+- The privacy and support pages live on Mustafa's website, <https://mnapp.pages.dev/merula/privacy> and `/merula/support` (Arabic: `/ar/merula/…`),
+  whose source is `src/content/docs.ts` in his repository `website`. Before 1.1 goes to Apple the privacy page has to say what Barq does. When `main`
+  moves to 1.1, the old pages in `site` send everybody on to the new ones.
 
 ## Log
 

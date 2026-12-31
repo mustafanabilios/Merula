@@ -133,6 +133,13 @@ struct FileSearchTests {
         #expect(files.hits(for: "tide", without: []).isEmpty)
     }
 
+    /// The site has every page in English and Arabic, and nothing else.
+    @Test func thePagesOfTheWebsite() {
+        #expect(MerulaPages.page("merula/privacy", language: "en").absoluteString == "https://mnapp.pages.dev/merula/privacy")
+        #expect(MerulaPages.page("merula/support", language: "ar").absoluteString == "https://mnapp.pages.dev/ar/merula/support")
+        #expect(MerulaPages.page("merula", language: "de") == MerulaPages.page("merula", language: nil))
+    }
+
     @Test func theNewsAreAboutThisVersion() {
         #expect(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String == WhatsNew.version)
         #expect(WhatsNew.rows.count <= 4)

@@ -65,6 +65,16 @@ def swap(root, name, old, new, why, count=1, optional=False):
     path.write_text(text.replace(old, new), encoding="utf-8")
 
 
+def link(root, name, which, ours):
+    """Points one of Barq's links at Merula's own page, whatever address Barq has there: received films and permissions are Merula's."""
+    path = root / name
+    text, found = re.subn(rf"static let {which} = URL\(.*\)!", f"static let {which} = {ours}", read(path))
+    if found != 1:
+        problems.append(f"{name}: the {which} link\n    looked for: static let {which} = URL(string:")
+        return
+    path.write_text(text, encoding="utf-8")
+
+
 def cut_block(root, name, start, why):
     """Removes a top-level declaration, from the line `start` to its closing brace."""
     path = root / name
@@ -119,8 +129,8 @@ def adapt(root):
     swap(root, app, "        .onOpenURL(perform: open)\n", "", "opening files from other apps (Merula's own job)")
     swap(root, app, "        return true\n    }\n\n    private func open(_ url: URL) {", "        return BarqHost.shared.playsSplash\n    }\n\n    private func open(_ url: URL) {",
          "when the lightning is shown")
-    swap(root, app, "https://mustafanabilios.github.io/Barq/support.html", "https://mustafanabilios.github.io/Merula/support/", "the help link")
-    swap(root, app, "https://mustafanabilios.github.io/Barq/privacy.html", "https://mustafanabilios.github.io/Merula/privacy/", "the privacy link")
+    link(root, app, "help", "MerulaPages.support")
+    link(root, app, "privacy", "MerulaPages.privacy")
     swap(root, settings, "sawIntro = defaults.bool(forKey: Key.sawIntro)", "sawIntro = true // Merula's own page comes first", "whether Barq's first pages were seen")
 
     # 2. Settings keys and the history file get names of their own.

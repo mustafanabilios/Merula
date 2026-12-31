@@ -1,14 +1,19 @@
 {
  "bundleId": "com.mustafanabil.sahra",
  "version": "1.1",
- "firstBuild": 4,
+ "firstBuild": 5,
  "copyright": "2026 Mustafa Nabil",
  "primaryCategory": "PHOTO_AND_VIDEO",
  "secondaryCategory": "ENTERTAINMENT",
  "urls": {
-  "support": "https://mustafanabilios.github.io/Merula/support/",
-  "marketing": "https://mustafanabilios.github.io/Merula/",
-  "privacy": "https://mustafanabilios.github.io/Merula/privacy/"
+  "support": "https://mnapp.pages.dev/merula/support",
+  "marketing": "https://mnapp.pages.dev/merula",
+  "privacy": "https://mnapp.pages.dev/merula/privacy",
+  "ar-SA": {
+   "support": "https://mnapp.pages.dev/ar/merula/support",
+   "marketing": "https://mnapp.pages.dev/ar/merula",
+   "privacy": "https://mnapp.pages.dev/ar/merula/privacy"
+  }
  },
  "locales": {
   "en-US": {

@@ -317,7 +317,7 @@ private struct PrivacySettings: View {
                 point("captions.bubble", "Finding subtitles sends a title and a file fingerprint, only if you leave it on.")
                 point("film", "Your videos are never uploaded.")
                 point("bolt", "Films you send with Barq go straight to the other phone, never through a server.")
-                Link(destination: AppLinks.privacy) { Label("Privacy Policy", systemImage: "arrow.up.forward").foregroundStyle(Theme.Colors.accent) }
+                Link(destination: MerulaPages.privacy) { Label("Privacy Policy", systemImage: "arrow.up.forward").foregroundStyle(Theme.Colors.accent) }
             }
             Section {
                 Button("Clear Watch History", role: .destructive) { isClearing = true }
@@ -331,13 +331,6 @@ private struct PrivacySettings: View {
     private func point(_ symbol: String, _ text: LocalizedStringKey) -> some View {
         Label { Text(text) } icon: { Image(systemName: symbol).foregroundStyle(Theme.Colors.accent) }.padding(.vertical, 4)
     }
-}
-
-/// Pages on the web. The site lives in the `site` folder of the repository.
-nonisolated enum AppLinks {
-    static let site = URL(string: "https://mustafanabilios.github.io/Merula/")!
-    static let privacy = site.appending(path: "privacy/")
-    static let support = site.appending(path: "support/")
 }
 
 private struct AboutSettings: View {
@@ -370,9 +363,9 @@ private struct AboutSettings: View {
                 .frame(maxWidth: .infinity).padding(.vertical, 12)
             }
             Section {
-                external("Website", "globe", AppLinks.site)
-                external("Help and Contact", "questionmark.circle", AppLinks.support)
-                external("Privacy Policy", "hand.raised", AppLinks.privacy)
+                external("Website", "globe", MerulaPages.home)
+                external("Help and Contact", "questionmark.circle", MerulaPages.support)
+                external("Privacy Policy", "hand.raised", MerulaPages.privacy)
             }
             Section {
                 NavigationLink("What’s New") { WhatsNewList().navigationTitle("What’s New").navigationBarTitleDisplayMode(.inline) }

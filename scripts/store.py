@@ -3,6 +3,7 @@
 
     store.py check   reads and compares, changes nothing
     store.py fill    writes the draft. It never submits anything for review and never touches prices, agreements or contact details.
+    store.py links   writes only the addresses of the website, on the newest version even if it waits for review, and in the nomination. Apple decides which of them may still change.
     store.py release    changes only whether the version comes out by itself after approval ("releaseType" in listing.json).
     store.py nominate   writes the nomination for featuring from nomination.json. Its description and notes live only in App Store Connect, because this repository is public. It goes to Apple only when "submitted" in that file is true.
 
@@ -12,7 +13,7 @@ import jwt
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "store"
 LIST = json.loads((ROOT / "listing.json").read_text())
-FILL, NOMINATE, RELEASE = (sys.argv[1:] == [mode] for mode in ("fill", "nominate", "release"))
+FILL, NOMINATE, RELEASE, LINKS = (sys.argv[1:] == [mode] for mode in ("fill", "nominate", "release", "links"))
 OPEN = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY"}
 # Folder in store/screenshots/<language>: Apple's name for the place. iPhone Duo is not in Apple's reference yet, but accepted.
 PLACES = {"iphone": "APP_IPHONE_61", "duo": "APP_IPHONE_DUO", "ipad": "APP_IPAD_PRO_3GEN_129"}
@@ -33,7 +34,7 @@ class Refused(Exception):
 
 
 def api(method, path, body=None, **query):
-    if method != "GET" and not (FILL or NOMINATE or RELEASE):
+    if method != "GET" and not (FILL or NOMINATE or RELEASE or LINKS):
         raise SystemExit(f"check must not write: {method} {path}")
     now = int(time.time())
     token = jwt.encode({"iss": ISSUER, "iat": now, "exp": now + 900, "aud": "appstoreconnect-v1"}, KEY, algorithm="ES256", headers={"kid": KEY_ID})
@@ -54,6 +55,11 @@ def api(method, path, body=None, **query):
             except Exception:
                 pass
             raise Refused(f"{method} {path.split('?')[0]} ({problem.code}): {text[:600]}")
+
+
+def address(kind, locale):
+    """The website speaks English and Arabic."""
+    return LIST["urls"].get(locale, LIST["urls"])[kind]
 
 
 def attempt(what, action):
@@ -96,12 +102,16 @@ for b in builds["data"]:
 infos = api("GET", f"apps/{app['id']}/appInfos")["data"]
 info = next((i for i in infos if i["attributes"].get("appStoreState") in OPEN or i["attributes"].get("state") in OPEN), infos[0])
 names = {x["attributes"]["locale"]: x for x in api("GET", f"appInfos/{info['id']}/appInfoLocalizations")["data"]}
-texts = {x["attributes"]["locale"]: x for x in api("GET", f"appStoreVersions/{version['id']}/appStoreVersionLocalizations")["data"]} if version else {}
+newest = version or (versions[0] if versions else None)
+shown = {x["attributes"]["locale"]: x for x in api("GET", f"appStoreVersions/{newest['id']}/appStoreVersionLocalizations")["data"]} if newest else {}
+texts = shown if version else {}
 rating = api("GET", f"appInfos/{info['id']}/ageRatingDeclaration")["data"]
-backup = {"app": app["attributes"], "names": {k: v["attributes"] for k, v in names.items()}, "texts": {k: v["attributes"] for k, v in texts.items()}, "rating": rating["attributes"]}
+backup = {"app": app["attributes"], "names": {k: v["attributes"] for k, v in names.items()}, "texts": {k: v["attributes"] for k, v in shown.items()}, "rating": rating["attributes"]}
 if os.environ.get("BACKUP"):
     pathlib.Path(os.environ["BACKUP"]).write_text(json.dumps(backup, ensure_ascii=False, indent=1))
 print("Names:", {k: v["attributes"]["name"] for k, v in names.items()})
+for locale in sorted(set(names) | set(shown)):
+    print("Addresses", locale, [names.get(locale, {}).get("attributes", {}).get("privacyPolicyUrl"), *(shown.get(locale, {}).get("attributes", {}).get(k) for k in ("supportUrl", "marketingUrl"))])
 print("Age rating still open:", [k for k, v in rating["attributes"].items() if v is None])
 for locale, item in texts.items():
     sets = api("GET", f"appStoreVersionLocalizations/{item['id']}/appScreenshotSets", include="appScreenshots", limit=50)
@@ -138,7 +148,7 @@ for state in ("DRAFT", "SUBMITTED"):
     except Refused as problem:
         print("Nominations:", problem)
 for n in nominations:
-    print("Nomination:", {k: n["attributes"].get(k) for k in ("name", "state", "submittedDate", "publishStartDate")})
+    print("Nomination:", {k: n["attributes"].get(k) for k in ("name", "state", "submittedDate", "publishStartDate", "supplementalMaterialsUris")})
 
 # MARK: Nomination
 
@@ -159,6 +169,25 @@ def release():
         patch("appStoreVersions", version["id"], {"releaseType": LIST["releaseType"]})
 
 
+def links():
+    """Only the addresses, and only where they differ. Everything else on the page stays as it is."""
+    for locale, item in names.items():
+        if item["attributes"].get("privacyPolicyUrl") != address("privacy", locale):
+            attempt(f"privacy address, {locale}", lambda: patch("appInfoLocalizations", item["id"], {"privacyPolicyUrl": address("privacy", locale)}))
+    for locale, item in shown.items():
+        for field, kind in (("supportUrl", "support"), ("marketingUrl", "marketing")):
+            if item["attributes"].get(field) != address(kind, locale):
+                attempt(f"{kind} address, {locale}", lambda: patch("appStoreVersionLocalizations", item["id"], {field: address(kind, locale)}))
+    wish = json.loads((ROOT / "nomination.json").read_text())
+    mine = next((n for n in nominations if n["attributes"]["name"] == wish["name"]), None)
+    if mine and mine["attributes"].get("supplementalMaterialsUris") != wish["supplementalMaterialsUris"]:
+        attempt("address in the nomination", lambda: patch("nominations", mine["id"], {"supplementalMaterialsUris": wish["supplementalMaterialsUris"]}))
+
+
+if LINKS:
+    links()
+    print("\n".join(notes + [f"::warning::{problem}" for problem in trouble]))
+    raise SystemExit(0)
 if RELEASE:
     attempt(f"release after approval: {LIST['releaseType']}", release)
     print("\n".join(notes + [f"::warning::{problem}" for problem in trouble]))
@@ -185,14 +214,14 @@ attempt("categories", lambda: patch("appInfos", info["id"], relationships={
 
 for locale, words in LIST["locales"].items():
     def name(locale=locale, words=words):
-        values = {"name": words["name"], "subtitle": words["subtitle"], "privacyPolicyUrl": LIST["urls"]["privacy"]}
+        values = {"name": words["name"], "subtitle": words["subtitle"], "privacyPolicyUrl": address("privacy", locale)}
         if locale in names:
             return patch("appInfoLocalizations", names[locale]["id"], values)
         return create("appInfoLocalizations", {"locale": locale, **values}, appInfo=("appInfos", info["id"]))
     attempt(f"name, subtitle and privacy address, {locale}", name)
 
     def text(locale=locale, words=words):
-        values = {k: words[k] for k in ("description", "keywords", "promotionalText")} | {"supportUrl": LIST["urls"]["support"], "marketingUrl": LIST["urls"]["marketing"]}
+        values = {k: words[k] for k in ("description", "keywords", "promotionalText")} | {"supportUrl": address("support", locale), "marketingUrl": address("marketing", locale)}
         # A new language for the name brings its page along.
         texts.update({x["attributes"]["locale"]: x for x in api("GET", f"appStoreVersions/{version['id']}/appStoreVersionLocalizations")["data"]})
         if locale in texts:

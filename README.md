@@ -9,7 +9,7 @@ A video and music player for iPhone, iPhone Duo and iPad. Open a film, press pla
 - Ten languages: English, Arabic (right to left throughout), German, French, Spanish, Portuguese, Japanese, Korean, Chinese and Russian. The texts are in `Sahra/Resources`, and `scripts/strings.py` adds and checks them
 - No account, no ads, no tracking
 
-Website: <https://mustafanabilios.github.io/Merula/> · The project started under the working title Sahra, and folders, targets and the bundle ID still carry it.
+Website: <https://mnapp.pages.dev/merula> · The project started under the working title Sahra, and folders, targets and the bundle ID still carry it.
 
 ## Build
 
@@ -60,5 +60,5 @@ People can also enter their own subtitle keys in Settings; those stay in the Key
 | `Packages/BarqKit`, `Sahra/Barq` | Barq, the app for sending films from phone to phone, as a part of Merula. `scripts/sync_barq.sh` brings in the newest one |
 | `Sahra/Screens` | Home, Library, Player, Music, Settings |
 | `store` | Everything on the App Store page |
-| `site` | The website, with the privacy policy and the help page |
+| `site` | Signposts from the first website to <https://mnapp.pages.dev/merula>, and pictures for the nomination |
 | `docs` | [Brand](docs/BRAND.md) · [Decisions](docs/DECISIONS.md) · [Architecture](docs/ARCHITECTURE.md) · [Design](docs/DESIGN.md) · [What was tested](docs/TESTING.md) · [The ten-day routine](docs/ROUTINE.md) |

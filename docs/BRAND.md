@@ -12,7 +12,7 @@
 | Amber as text on ivory | `#8A5200`, because the beak's own colour would be too pale to read (5.7 : 1) |
 
 The bird is drawn in units of its own head: a circle of radius 1, the eye at (0.094, −0.277) with radius 0.22, the beak from 0.648 to 1.648 and
-0.5 high to each side, with corners of 0.12. `Sahra/Design/Merula.swift` draws it in the app and `site/assets/bird.js` on the web, with the same numbers.
+0.5 high to each side, with corners of 0.12. `Sahra/Design/Merula.swift` draws it.
 
 **Voice.** Short, warm, a little dry. The bird may be funny; error messages and privacy are not.
 

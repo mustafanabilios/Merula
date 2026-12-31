@@ -2,8 +2,8 @@ import SwiftUI
 import UIKit
 
 enum AppLinks {
-    static let help = URL(string: "https://mustafanabilios.github.io/Merula/support/")!
-    static let privacy = URL(string: "https://mustafanabilios.github.io/Merula/privacy/")!
+    static let help = MerulaPages.support
+    static let privacy = MerulaPages.privacy
 }
 
 /// Which screen is showing. One screen at a time, always one tap from home.
