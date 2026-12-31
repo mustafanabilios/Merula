@@ -1,0 +1,76 @@
+---
+Packages/BarqKit/Sources/BarqKit/Vendor/Core/NetworkKit.swift:133:20: warning: capture of 'once' with non-Sendable type 'OnceFlag' in a '@Sendable' closure [#SendableClosureCaptures]
+Packages/BarqKit/Sources/BarqKit/Vendor/Engine/ReceiveSession.swift:297:43: warning: capture of 'self' with non-Sendable type 'ReceiveSession' in a '@Sendable' closure [#SendableClosureCaptures]
+Packages/BarqKit/Sources/BarqKit/Vendor/UI/Pickers.swift:161:28: warning: capture of 'provider' with non-Sendable type 'NSItemProvider' in a '@Sendable' closure [#SendableClosureCaptures]
+---
+1093:135 |                     cont.resume(throwing: BarqError.noRoute)
+1979:SwiftCompile normal arm64 Compiling\ BoundedPlaylistFetch.swift,\ ByteFIFO.swift,\ HLSCarriageProbe.swift,\ HLSIngestError.swift,\ HLSLiveIngestReader.swift,\ HLSPlaylist.swift,\ HLSPlaylistTracker.swift,\ HLSSegmentDecryptor.swift,\ HLSVODIngestReader.swift,\ LiveArrivalCadenceMeter.swift,\ LiveBacklogPacer.swift,\ LiveIngestSourceInfo.swift,\ PackedAudioSegments.swift,\ PersistentHTTP1Transport.swift,\ TransportStreamAudioPresence.swift,\ HTTPDiscIOReader.swift,\ IOReader.swift,\ ProbeIOR
+1993:SwiftCompile normal arm64 /Users/runner/spm/checkouts/AetherEngine/Sources/AetherEngine/IO/HLSIngest/HLSIngestError.swift (in target 'AetherEngine' from project 'AetherEngine')
+2497:SwiftDriverJobDiscovery normal arm64 Compiling BoundedPlaylistFetch.swift, ByteFIFO.swift, HLSCarriageProbe.swift, HLSIngestError.swift, HLSLiveIngestReader.swift, HLSPlaylist.swift, HLSPlaylistTracker.swift, HLSSegmentDecryptor.swift, HLSVODIngestReader.swift, LiveArrivalCadenceMeter.swift, LiveBacklogPacer.swift, LiveIngestSourceInfo.swift, PackedAudioSegments.swift, PersistentHTTP1Transport.swift, TransportStreamAudioPresence.swift, HTTPDiscIOReader.swift, IOReader.swift, ProbeIOReader.s
+2697:SwiftCompile normal arm64 Compiling\ PlaybackErrorInfo.swift,\ PlayerState.swift,\ PresentationAxis.swift,\ PresentationAxisMap.swift,\ ProbeControl.swift,\ RebufferProgress.swift,\ LiveRecordingQueue.swift,\ LiveRecordingSink.swift,\ LiveRecordingTap.swift,\ LiveRecordingWriter.swift,\ RecordingLookbackRing.swift,\ RecordingState.swift,\ PresentationFloor.swift,\ SampleBufferRenderer.swift,\ SubtitleFrameCompositor.swift,\ SeekEvent.swift,\ SessionCacheStatus.swift,\ SessionOptions.swift,\
+2699:SwiftCompile normal arm64 /Users/runner/spm/checkouts/AetherEngine/Sources/AetherEngine/PlaybackErrorInfo.swift (in target 'AetherEngine' from project 'AetherEngine')
+3195:SwiftDriverJobDiscovery normal arm64 Compiling PlaybackErrorInfo.swift, PlayerState.swift, PresentationAxis.swift, PresentationAxisMap.swift, ProbeControl.swift, RebufferProgress.swift, LiveRecordingQueue.swift, LiveRecordingSink.swift, LiveRecordingTap.swift, LiveRecordingWriter.swift, RecordingLookbackRing.swift, RecordingState.swift, PresentationFloor.swift, SampleBufferRenderer.swift, SubtitleFrameCompositor.swift, SeekEvent.swift, SessionCacheStatus.swift, SessionOptions.swift, SharedO
+3697:SwiftCompile normal arm64 Compiling\ ISO9660Reader.swift,\ MPLSParser.swift,\ PlayItemRanges.swift,\ SeparateDolbyVisionLayers.swift,\ UDFReader.swift,\ DisplayCriteriaController.swift,\ DisplayCriteriaOwner.swift,\ DisplayPixelSize.swift,\ FrameRateSnap.swift,\ FFmpegErrorConstants.swift,\ AetherEngine+FrameExtractor.swift,\ DolbyVisionStillConverter.swift,\ FrameCache.swift,\ FrameDecodeContext.swift,\ FrameExtractor.swift,\ FrameTypes.swift,\ HDRToneMapper.swift,\ FrameTimeSequence.swift
+3735:SwiftCompile normal arm64 /Users/runner/spm/checkouts/AetherEngine/Sources/AetherEngine/FFmpegErrorConstants.swift (in target 'AetherEngine' from project 'AetherEngine')
+3895:SwiftDriverJobDiscovery normal arm64 Compiling ISO9660Reader.swift, MPLSParser.swift, PlayItemRanges.swift, SeparateDolbyVisionLayers.swift, UDFReader.swift, DisplayCriteriaController.swift, DisplayCriteriaOwner.swift, DisplayPixelSize.swift, FrameRateSnap.swift, FFmpegErrorConstants.swift, AetherEngine+FrameExtractor.swift, DolbyVisionStillConverter.swift, FrameCache.swift, FrameDecodeContext.swift, FrameExtractor.swift, FrameTypes.swift, HDRToneMapper.swift, FrameTimeSequence.swift, DASHM
+---
+    builtin-infoPlistUtility /Users/runner/dd/Build/Intermediates.noindex/Sahra.build/Debug-iphonesimulator/SahraUITests.build/empty-SahraUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/dd/Build/Intermediates.noindex/Sahra.build/Debug-iphonesimulator/SahraUITests.build/ProductType
+
+CpResource /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/PlugIns/SahraUITests.xctest/Samples SahraUITests/Samples (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks SahraUITests/Samples /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/PlugIns/SahraUITests.xctest
+
+CpResource /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/PlugIns/SahraUITests.xctest/Clips SahraUITests/Clips (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks SahraUITests/Clips /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/PlugIns/SahraUITests.xctest
+
+ExtractAppIntentsMetadata (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.4j1pnX/Metal.xctoolchain --module-name SahraUITests --sdk-root /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimu
+2026-12-31 18:22:13.568 appintentsmetadataprocessor[9173:29220] Starting App Intents metadata extraction
+2026-12-31 18:22:13.569 appintentsmetadataprocessor[9173:29220] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+CopySwiftLibs /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/PlugIns/SahraUITests.xctest (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/PlugIns/SahraUITests.xctest/SahraUITests --scan-folder /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/PlugIns/SahraUITests.xctest/Frameworks --scan-folder /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/PlugIns/SahraUITests.xctest/Info.plist --temp-dir-path /Users/runner/dd/Build/Intermediates.noindex/Sahra.build/Debug-iphonesimulator/SahraUITests.build/ssu --bundle-id com.mustaf
+2026-12-31 18:22:13.596 appintentsnltrainingprocessor[9174:29221] Parsing options for appintentsnltrainingprocessor
+2026-12-31 18:22:13.596 appintentsnltrainingprocessor[9174:29221] Starting AppIntents SSU YAML Generation
+2026-12-31 18:22:13.596 appintentsnltrainingprocessor[9174:29221] No AppShortcuts found - Skipping.
+
+MkDir /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    /bin/mkdir -p /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app
+
+CopyPlistFile /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/Info.plist /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME SahraUITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER com.mustafanabil.sahra.uitests.xctrunner --macro-expansion TESTPRODUCTNAME SahraUITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER com.mustafanabil.sahra.uitests --copy-value UIDeviceFamily /Users/runner/dd/Build/Products/Debug-iphonesimulator
+
+CopyAndPreserveArchs /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/SahraUITests-Runner (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/SahraUITests-Runner -extract arm64
+
+Copy /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/PkgInfo /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app
+
+RegisterExecutionPolicyException /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/PlugIns/SahraUITests.xctest (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    builtin-RegisterExecutionPolicyException /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/PlugIns/SahraUITests.xctest
+
+Touch /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/PlugIns/SahraUITests.xctest (in target 'SahraUITests' from project 'Sahra')
+    cd /Users/runner/work/Merula/Merula
+    /usr/bin/touch -c /Users/runner/dd/Build/Products/Debug-iphonesimulator/SahraUITests-Runner.app/PlugIns/SahraUITests.xctest
+
+PruneExplicitPrecompiledModules /Users/runner/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/dd/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+** TEST BUILD SUCCEEDED **
+

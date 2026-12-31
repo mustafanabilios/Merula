@@ -1,0 +1,115 @@
+◇ Test run started.
+✔ Test aFilmIsSentFromWhereItIs() passed after 0.111 seconds.
+✔ Test cleaningUpNeverReachesTheFilm() passed after 0.013 seconds.
+✔ Test subtitlesGoAlong() passed after 1.548 seconds.
+✔ Test picturesGoToPhotosAndFilmsStay() passed after 0.005 seconds.
+✔ Test whatArrivesIsInTheLibrary() passed after 0.122 seconds.
+✔ Test thePageForBrowsersIsThere() passed after 0.182 seconds.
+✔ Suite BarqTests passed after 2.356 seconds.
+✔ Test findsFilmsInAFolderWithoutAddingThem() passed after 0.092 seconds.
+✔ Test thePagesOfTheWebsite() passed after 0.001 seconds.
+✔ Test theNewsAreAboutThisVersion() passed after 0.001 seconds.
+✔ Suite FileSearchTests passed after 0.432 seconds.
+✔ Test readsWhatIsInsideAFile() passed after 1.056 seconds.
+✔ Test readsSongDetailsAndCover() passed after 0.180 seconds.
+✔ Test aWrongExtensionIsSeenThrough() passed after 0.248 seconds.
+✔ Test theSameFileIsRecognisedUnderAnotherName() passed after 0.063 seconds.
+✔ Test removingNeverTouchesTheOriginal() passed after 0.041 seconds.
+✔ Test rubbishIsTurnedAway() passed after 0.020 seconds.
+✔ Test aSharedCopyMovesInsteadOfDoubling() passed after 0.064 seconds.
+✔ Test aLinkedFolderIsKeptInStep() passed after 0.042 seconds.
+◇ Test aCrashDoesNotLoseThePosition() started.
+✔ Test aCrashDoesNotLoseThePosition() passed after 0.078 seconds.
+✔ Test settingsSurviveAnUpdateThatAddsNewOnes() passed after 0.010 seconds.
+✔ Suite LibraryTests passed after 1.808 seconds.
+NOW|mp4-h264-aac.mp4
+MATRIX|mp4-h264-aac.mp4|MP4|H.264|AAC|apple|yes|yes|0.21|0.03
+NOW|mov-h264-alac.mov
+MATRIX|mov-h264-alac.mov|QuickTime|H.264|ALAC|apple|yes|yes|0.10|0.02
+NOW|mov-prores-pcm.mov
+MATRIX|mov-prores-pcm.mov|QuickTime|ProRes|PCM|universal|yes|yes|0.53|0.02
+NOW|mkv-h264-aac.mkv
+MATRIX|mkv-h264-aac.mkv|MKV|H.264|AAC|universal|yes|yes|0.99|0.02
+NOW|mkv-hevc-ac3-subs.mkv
+MATRIX|mkv-hevc-ac3-subs.mkv|MKV|HEVC|Dolby Digital|universal|yes|yes|0.40|0.02
+NOW|mkv-h264-dts.mkv
+MATRIX|mkv-h264-dts.mkv|MKV|H.264|DTS|universal|yes|yes|0.22|0.02
+NOW|mkv-h264-truehd.mkv
+MATRIX|mkv-h264-truehd.mkv|MKV|H.264|Dolby TrueHD|universal|yes|yes|0.35|0.03
+NOW|mkv-av1-opus.mkv
+MATRIX|mkv-av1-opus.mkv|MKV|AV1|Opus|universal|yes|yes|0.28|0.02
+NOW|webm-vp9-opus.webm
+MATRIX|webm-vp9-opus.webm|WebM|VP9|Opus|universal|yes|yes|0.19|0.02
+NOW|avi-mpeg4-mp3.avi
+MATRIX|avi-mpeg4-mp3.avi|AVI|MPEG-4|MP3|universal|yes|yes|0.86|0.02
+NOW|ts-mpeg2-mp2.ts
+MATRIX|ts-mpeg2-mp2.ts|MPEG-TS|MPEG-2|MP2|universal|yes|yes|0.13|0.02
+NOW|vob-mpeg2-ac3.vob
+MATRIX|vob-mpeg2-ac3.vob|MPEG|MPEG-2|Dolby Digital|universal|yes|yes|0.09|0.02
+NOW|wmv-wmv2-wmav2.wmv
+MATRIX|wmv-wmv2-wmav2.wmv|WMV|WMV 8|WMA|universal|yes|yes|0.31|0.02
+NOW|flv-flv1-mp3.flv
+MATRIX|flv-flv1-mp3.flv|FLV|Sorenson|MP3|universal|yes|yes|0.09|0.02
+NOW|ogv-theora-vorbis.ogv
+MATRIX|ogv-theora-vorbis.ogv|Ogg|Theora|Vorbis|universal|yes|yes|0.24|0.03
+NOW|mp3.mp3
+MATRIX|mp3.mp3|MP3|–|MP3|apple|yes|yes|0.12|0.00
+NOW|flac.flac
+MATRIX|flac.flac|FLAC|–|FLAC|apple|yes|yes|0.08|0.00
+NOW|m4a-aac.m4a
+MATRIX|m4a-aac.m4a|MP4|–|AAC|apple|yes|yes|0.12|0.00
+NOW|m4a-alac.m4a
+MATRIX|m4a-alac.m4a|MP4|–|ALAC|apple|yes|yes|0.10|0.00
+NOW|wav.wav
+MATRIX|wav.wav|WAV|–|PCM|apple|yes|yes|0.10|0.00
+NOW|aiff.aiff
+MATRIX|aiff.aiff|AIFF|–|PCM|apple|yes|yes|0.10|0.00
+NOW|opus.opus
+MATRIX|opus.opus|Ogg|–|Opus|universal|yes|yes|0.05|0.01
+NOW|ogg-vorbis.ogg
+MATRIX|ogg-vorbis.ogg|Ogg|–|Vorbis|universal|yes|yes|0.05|0.02
+​✔ Test plays(file:engine:) with 23 test cases passed after 62.884 seconds.
+MATRIX|mp4-av1-aac.mp4|MP4|AV1|AAC|universal|yes|–|0.10|–
+✔ Test playsAV1InMP4WhateverTheHardware() passed after 1.790 seconds.
+JUMPS|mp4-h264-aac.mp4|slowest 0.80 s|pushes 0
+JUMPS|mkv-h264-aac.mkv|slowest 1.21 s|pushes 0
+JUMPS|mkv-h264-dts.mkv|slowest 1.20 s|pushes 0
+JUMPS|mkv-h264-truehd.mkv|slowest 1.25 s|pushes 0
+JUMPS|webm-vp9-opus.webm|slowest 0.94 s|pushes 0
+JUMPS|avi-mpeg4-mp3.avi|slowest 0.77 s|pushes 0
+​✔ Test survivesJumpingAround(file:) with 6 test cases passed after 46.721 seconds.
+RESUME|long-film.mkv|yes|3.8 s for 3 s|pushes 0|stalls 1
+RESUME|silent.mkv|yes|4.0 s for 3 s|pushes 0|stalls 0
+RESUME|slides.mkv|yes|5.6 s for 3 s|pushes 0|stalls 1
+RESUME|low-rate-sound.mkv|yes|4.0 s for 3 s|pushes 0|stalls 1
+​✔ Test startsInTheMiddleOfUnusualFiles(file:position:) with 4 test cases passed after 19.092 seconds.
+✔ Test fallsBackToTheOtherEngine() passed after 1.495 seconds.
+✔ Test aBrokenFileFailsCalmly() passed after 0.350 seconds.
+✔ Test aMissingFileSaysSo() passed after 0.443 seconds.
+​✔ Test resumesWhereItStopped(file:) with 2 test cases passed after 3.723 seconds.
+✔ Test theQueueMovesOn() passed after 2.250 seconds.
+​✔ Test canGoBackAfterTheEnd(file:) with 2 test cases passed after 4.458 seconds.
+✔ Test repeatsBetweenTwoPoints() passed after 2.046 seconds.
+​✔ Test speedAndFrameSteps(file:) with 2 test cases passed after 5.839 seconds.
+✔ Test switchesAudioTracks() passed after 1.749 seconds.
+MATRIX|http: mp4-h264-aac.mp4|stream|–|–|apple|yes|–|0.19|–
+MATRIX|http: mkv-h264-aac.mkv|stream|–|–|universal|yes|–|0.58|–
+MATRIX|http: hls/index.m3u8|stream|–|–|apple|yes|–|0.26|–
+​✔ Test playsFromAServer(path:engine:) with 3 test cases passed after 5.923 seconds.
+✔ Test aDeadServerIsReported() passed after 0.806 seconds.
+✔ Suite PlaybackTests passed after 159.584 seconds.
+SUBS|SRT + ASS in MKV|universal|yes
+✔ Test theRightEmbeddedTrackComesOnByItself() passed after 2.125 seconds.
+SUBS|mkv-h264-pgs.mkv|universal|yes
+SUBS|mkv-h264-vobsub.mkv|universal|yes
+​✔ Test pictureSubtitlesAreShown(file:) with 2 test cases passed after 2.300 seconds.
+​✔ Test aFileBesideTheVideoIsFound(file:) with 2 test cases passed after 0.913 seconds.
+✔ Test aSureMatchLoadsWithoutAsking() passed after 0.262 seconds.
+✔ Test theMainLanguageFromOnlineReplacesTheSecondOne() passed after 0.494 seconds.
+✔ Test withoutAnAnswerTheSecondLanguageStays() passed after 0.382 seconds.
+✔ Test nothingIsSentBeforeTheQuestionIsAnswered() passed after 0.315 seconds.
+✔ Test anUnsureMatchIsOfferedInstead() passed after 0.433 seconds.
+✔ Test servicesAreLeftAloneAfterTooManyRequests() passed after 0.014 seconds.
+✔ Suite SubtitleTests passed after 7.246 seconds.
+✔ Test run with 43 tests in 5 suites passed after 171.437 seconds.
+** TEST EXECUTE SUCCEEDED **

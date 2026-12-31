@@ -1,0 +1,6 @@
+Test Case '-[SahraUITests.TourTests testSendingFromTheLibrary]' started.
+Test Case '-[SahraUITests.TourTests testSendingFromTheLibrary]' passed (65.103 seconds).
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[SahraUITests.TourTests testSendingFromTheLibrary]' started.
+Test Case '-[SahraUITests.TourTests testSendingFromTheLibrary]' passed (65.078 seconds).
+** TEST EXECUTE SUCCEEDED **
